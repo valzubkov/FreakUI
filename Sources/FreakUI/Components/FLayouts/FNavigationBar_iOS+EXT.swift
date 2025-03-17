@@ -1,6 +1,6 @@
 //
 //  FNavigationBar_iOS+EXT.swift
-//  ConsistentUI
+//  FreakUI
 //
 //  Created by Valentine Zubkov on 16.03.2025.
 //

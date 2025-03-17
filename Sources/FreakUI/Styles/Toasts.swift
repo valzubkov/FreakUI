@@ -46,7 +46,7 @@ public struct ToastView: View {
 
     public var body: some View {
         if toastManager.isDisplayed {
-//            ConsistentPosition(alignment: .toast) {
+            FPosition(alignment: .toast) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 16)
                         .frame(width: 240.0, height: 200.0)
@@ -63,7 +63,7 @@ public struct ToastView: View {
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 16))
-//            }
+            }
         }
     }
 }

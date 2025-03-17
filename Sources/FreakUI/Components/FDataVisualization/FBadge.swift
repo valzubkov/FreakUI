@@ -105,7 +105,7 @@ extension FBadgeSize: CaseIterable {
 
 /// Badge with 32 appearances
 ///
-///``ConsistentValueType``:
+///``FValueType``:
 /// - int, double, doubleSigned, string
 ///
 /// ``FBadgeType``:
@@ -157,7 +157,7 @@ public struct FBadge: View {
         self.color = color
     }
     
-    /// Defines ``label`` value type based on ``ConsistentValueType``
+    /// Defines ``label`` value type based on ``FValueType``
     /// - Returns: ``String``
     private func getLabel() -> String {
         if shortenLabel {

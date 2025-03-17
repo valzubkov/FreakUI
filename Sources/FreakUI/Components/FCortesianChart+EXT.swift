@@ -18,14 +18,14 @@ extension View {
     /// ViewExtension for convenient usage
     ///
     /// - Parameters:
-    ///   - size: ``ConsistentCortesianChart``
+    ///   - size: ``FCortesianChart``
     ///   - height: ``CGFloat``
     ///   - chartVisibleDomain: ``Int``
     ///   - initialScrollPosition: ``UnitPoint``
     ///   - xAxisMarksValues: ``[String]``
     ///   - showYAxisValues: ``Bool``
     ///   - backgroundColor: ``Color``
-    public func consistentCortesianChart(
+    public func fCortesianChart(
         size: FCortesianChartSize,
         height: CGFloat,
         chartVisibleDomain: Int,

@@ -1,5 +1,5 @@
 //
-//  ConsistentInfoSection.swift
+//  FWrapper.swift
 //  FreakUI
 //
 //  Created by Valentine Zubkov on 16.02.2025.

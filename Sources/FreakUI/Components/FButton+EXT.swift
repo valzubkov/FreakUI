@@ -1,6 +1,6 @@
 //
-//  ConsistentButton.swift
-//  learn-word
+//  FButton+EXT.swift
+//  FreakUI
 //
 //  Created by Valentine Zubkov on 15.02.2025.
 //
@@ -423,7 +423,7 @@ public struct FButtonLabel: View {
 /// If you use .fillContainer as ``FButtonSizingMode``, set paddings to 0
 ///
 /// ```swift
-///  ConsistentButton(
+///  FButton(
 ///    style: .primary,
 ///    size: .large,
 ///    sizingMode: .hugContents,
