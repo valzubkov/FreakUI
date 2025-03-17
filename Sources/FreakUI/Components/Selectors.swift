@@ -1,0 +1,100 @@
+//
+//  Selectors.swift
+//  FreakUI
+//
+//  Created by Valentine Zubkov on 09.03.2025.
+//
+
+import SwiftUI
+
+public struct SelectionRow: View {
+    private let label: String
+    private let isSelected: Bool
+    private let toggleSelection: () -> Void
+    
+    public init(
+        label: String,
+        isSelected: Bool,
+        toggleSelection: @escaping () -> Void
+    ) {
+        self.label = label
+        self.isSelected = isSelected
+        self.toggleSelection = toggleSelection
+    }
+
+    public var body: some View {
+        Button(action: toggleSelection) {
+            HStack {
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .foregroundColor(isSelected ? .primaryAccent : .secondaryFont)
+                Spacer().frame(width: 16)
+                Text(label)
+                Spacer()
+            }
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+public enum FSelectorSize {
+    case large
+    case medium
+    case small
+}
+
+public struct FSelector: View {
+    private let size: FSelectorSize
+    private let selectorLabel: String
+    private let selection: Bool
+    private let toggleSelection: () -> Void
+    
+    public init(
+        size: FSelectorSize,
+        selectorLabel: String,
+        selection: Bool,
+        toggleSelection: @escaping () -> Void
+    ) {
+        self.size = size
+        self.selectorLabel = selectorLabel
+        self.selection = selection
+        self.toggleSelection = toggleSelection
+    }
+    
+    private func getLabelFont() -> Font {
+        switch size {
+        case .small:
+            return .bodyMD
+        case .medium:
+            return .bodyXL
+        case .large:
+            return .bodyXXL
+        }
+    }
+    
+    private func getGap() -> CGFloat {
+        switch size {
+        case .small:
+            return 4
+        case .medium:
+            return 6
+        case .large:
+            return 8
+        }
+    }
+    
+    public var body: some View {
+        Button {
+            toggleSelection()
+        } label: {
+            HStack(spacing: getGap()) {
+                Image(systemName: selection ? "checkmark.circle.fill" : "circle")
+                    .foregroundColor(selection ? .primaryAccent : .secondaryFont)
+                Text(selectorLabel)
+                    .font(getLabelFont())
+                    .foregroundColor(selection ? .primaryAccent : .secondaryFont)
+                Spacer()
+            }
+        }
+        .buttonStyle(.plain)
+    }
+}

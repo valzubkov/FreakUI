@@ -1,0 +1,422 @@
+//
+//  FBadge.swift
+//  FreakUI
+//
+//  Created by Valentine Zubkov on 15.11.2024.
+//
+
+import SwiftUI
+
+public enum FBadgeType {
+    case circle
+    case rectangle
+}
+
+extension FBadgeType: CaseIterable {
+    public static var allCases: [FBadgeType] = [
+        .rectangle,
+        .circle
+    ]
+    
+    public var displayName: String {
+        switch self {
+        case .rectangle:
+            return "Rectangle"
+        case .circle:
+            return "Circle"
+        }
+    }
+}
+
+public enum FBadgeStyle {
+    case solid
+    case outlinedFilled
+}
+
+extension FBadgeStyle: CaseIterable {
+    public static var allCases: [FBadgeStyle] = [
+        .solid,
+        .outlinedFilled
+    ]
+    
+    public var displayName: String {
+        switch self {
+        case .solid:
+            return "Solid"
+        case .outlinedFilled:
+            return "Outlined Filled"
+        }
+    }
+}
+
+public enum FBadgeSizingMode {
+    case fillContainer
+    case hugContents
+}
+
+extension FBadgeSizingMode: CaseIterable {
+    public static var allCases: [FBadgeSizingMode] = [
+        .hugContents,
+        .fillContainer
+    ]
+    
+    public var displayName: String {
+        switch self {
+        case .hugContents:
+            return "Hug"
+        case .fillContainer:
+            return "Fill"
+        }
+    }
+}
+
+public enum FBadgeSize {
+    case large
+    case medium
+    case small
+    case extraSmall
+    case chartMarker
+}
+
+extension FBadgeSize: CaseIterable {
+    public static var allCases: [FBadgeSize] = [
+        .large,
+        .medium,
+        .small,
+        .extraSmall,
+        .chartMarker
+    ]
+    
+    public var displayName: String {
+        switch self {
+        case .large:
+            return "Large"
+        case .medium:
+            return "Medium"
+        case .small:
+            return "Small"
+        case .extraSmall:
+            return "Extra Small"
+        case .chartMarker:
+            return "Chart Marker"
+        }
+    }
+}
+
+/// Badge with 32 appearances
+///
+///``ConsistentValueType``:
+/// - int, double, doubleSigned, string
+///
+/// ``FBadgeType``:
+/// - circle, rectangle
+///
+/// ``FBadgeStyle``:
+/// - solid, outlinedFilled
+///
+/// ``FBadgeSizingMode``:
+/// - fillContainer, hugContents
+///
+/// > Note:
+/// ``.fillContainer`` ``FBadgeSizingMode`` will not be applied to ``.cirlce`` ``FBadgeType``
+///
+/// ```swift
+/// FBadge(
+///    type: .rectangle,
+///    style: .outlinedFilled,
+///    size: .medium,
+///    sizingMode: .hugContents,
+///    label: "Label",
+///    color: .primaryAccent
+/// )
+///```
+public struct FBadge: View {
+    private let label: FValueType
+    private let shortenLabel: Bool
+    private let type: FBadgeType
+    private let style: FBadgeStyle
+    private let size: FBadgeSize
+    private let sizingMode: FBadgeSizingMode
+    private let color: Color
+    
+    public init(
+        label: FValueType,
+        shortenLabel: Bool,
+        type: FBadgeType,
+        style: FBadgeStyle,
+        size: FBadgeSize,
+        sizingMode: FBadgeSizingMode,
+        color: Color
+    ) {
+        self.label = label
+        self.shortenLabel = shortenLabel
+        self.type = type
+        self.style = style
+        self.size = size
+        self.sizingMode = sizingMode
+        self.color = color
+    }
+    
+    /// Defines ``label`` value type based on ``ConsistentValueType``
+    /// - Returns: ``String``
+    private func getLabel() -> String {
+        if shortenLabel {
+            return label.formattedValue()
+        }
+        return label.plainValue()
+    }
+    
+    /// In ``.circle`` ``FBadgeType``, the first two letters of the label will be placed in the circle
+    private var firstTwoLettersOfLabel: String {
+        return String(getLabel().prefix(2))
+    }
+    
+    /// Defines label font size based on ``FBadgeSize``
+    /// - Returns: ``Font``
+    private func getLabelFont() -> Font {
+        switch label {
+        case .int:
+            switch size {
+            case .large:
+                return .numberXL
+            case .medium:
+                return .numberLG
+            case .small:
+                return .numberMD
+            case .extraSmall:
+                return .numberSM
+            case .chartMarker:
+                return .numberXS
+            }
+        case .signedInt:
+            switch size {
+            case .large:
+                return .numberXL
+            case .medium:
+                return .numberLG
+            case .small:
+                return .numberMD
+            case .extraSmall:
+                return .numberSM
+            case .chartMarker:
+                return .numberXS
+            }
+        case .double:
+            switch size {
+            case .large:
+                return .numberXL
+            case .medium:
+                return .numberLG
+            case .small:
+                return .numberMD
+            case .extraSmall:
+                return .numberSM
+            case .chartMarker:
+                return .numberXS
+            }
+        case .signedDouble:
+            switch size {
+            case .large:
+                return .numberXL
+            case .medium:
+                return .numberLG
+            case .small:
+                return .numberMD
+            case .extraSmall:
+                return .numberSM
+            case .chartMarker:
+                return .numberXS
+            }
+        case .string:
+            switch size {
+            case .large:
+                return .titleLG
+            case .medium:
+                return .titleMD
+            case .small:
+                return .titleSM
+            case .extraSmall:
+                return .titleXS
+            case .chartMarker:
+                return .numberXS
+            }
+        case .date:
+            switch size {
+            case .large:
+                return .titleLG
+            case .medium:
+                return .titleMD
+            case .small:
+                return .titleSM
+            case .extraSmall:
+                return .titleXS
+            case .chartMarker:
+                return .numberXS
+            }
+        }
+        
+    }
+    
+    /// Defines horizontal padding values based on ``FBadgeSize``
+    /// - Returns: ``CGFloat``
+    private func getHorizontalPaddings() -> CGFloat {
+        switch size {
+        case .large:
+            return 14
+        case .medium:
+            return 12
+        case .small:
+            return 10
+        case .extraSmall:
+            return 8
+        case .chartMarker:
+            return 4
+        }
+    }
+    
+    /// Defines vertical padding values based on ``FBadgeSize``
+    /// - Returns: ``CGFloat``
+    private func getVerticalPaddings() -> CGFloat {
+        switch size {
+        case .large:
+            return 6
+        case .medium:
+            return 4
+        case .small:
+            return 2
+        case .extraSmall:
+            return 1
+        case .chartMarker:
+            return 1
+        }
+    }
+    
+    /// Defines corner radius based on ``FBadgeSize``
+    /// - Returns: ``CGFloat``
+    private func getCornerRadius() -> CGFloat {
+        switch size {
+        case .large:
+            return 6
+        case .medium:
+            return 4
+        case .small:
+            return 2
+        case .extraSmall:
+            return 2
+        case .chartMarker:
+            return 1
+        }
+    }
+    
+    /// Defines stroke width based on ``FBadgeSize``
+    /// - Returns: ``CGFloat``
+    private func getOutlineWidth() -> CGFloat {
+        switch size {
+        case .large:
+            return 0.8
+        case .medium:
+            return 0.6
+        case .small:
+            return 0.4
+        case .extraSmall:
+            return 0.2
+        case .chartMarker:
+            return 0.1
+        }
+    }
+    
+    /// Defines the diameter of the circle based on ``FBadgeSize``
+    /// - Returns: ``CGFloat``
+    private func getCircleSize() -> CGFloat {
+        switch size {
+        case .large:
+            return 50
+        case .medium:
+            return 45
+        case .small:
+            return 40
+        case .extraSmall:
+            return 35
+        case .chartMarker:
+            return 30
+        }
+    }
+    
+    @ViewBuilder
+    private var content: some View {
+        switch type {
+        case .circle:
+            switch style {
+            case .solid:
+                VStack {
+                    Text(firstTwoLettersOfLabel)
+                        .font(getLabelFont())
+                }
+                .frame(width: getCircleSize(), height: getCircleSize())
+                .foregroundStyle(.white)
+                .background(Color(color))
+                .cornerRadius(50)
+            case .outlinedFilled:
+                VStack {
+                    Text(firstTwoLettersOfLabel)
+                        .font(getLabelFont())
+                }
+                .frame(width: getCircleSize(), height: getCircleSize())
+                .foregroundStyle(color)
+                .background(Color(color).opacity(0.1))
+                .cornerRadius(50)
+            }
+        case .rectangle:
+            switch style {
+            case .solid:
+                VStack {
+                    HStack(alignment: .center) {
+                        Text(getLabel())
+                            .font(getLabelFont())
+                            .singleLineLimit()
+                        if sizingMode == .fillContainer {
+                            Spacer()
+                        }
+                    }
+                    .foregroundStyle(.white)
+                    .paddings(
+                        left: getHorizontalPaddings(),
+                        right: getHorizontalPaddings(),
+                        top: getVerticalPaddings(),
+                        bottom: getVerticalPaddings()
+                    )
+                }
+                .background(Color(color))
+                .cornerRadius(getCornerRadius())
+            case .outlinedFilled:
+                VStack {
+                    HStack(alignment: .center) {
+                        Text(getLabel())
+                            .font(getLabelFont())
+                            .singleLineLimit()
+                        if sizingMode == .fillContainer {
+                            Spacer()
+                        }
+                    }
+                    .foregroundStyle(color)
+                    .paddings(
+                        left: getHorizontalPaddings(),
+                        right: getHorizontalPaddings(),
+                        top: getVerticalPaddings(),
+                        bottom: getVerticalPaddings()
+                    )
+                }
+                .background(Color(color).opacity(0.1))
+                .cornerRadius(getCornerRadius())
+                .overlay(
+                    RoundedRectangle(cornerRadius: getCornerRadius())
+                        .stroke(Color(color), lineWidth: getOutlineWidth())
+                )
+            }
+        }
+    }
+    
+    public var body: some View {
+        content
+    }
+}

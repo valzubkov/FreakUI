@@ -1,0 +1,148 @@
+//
+//  Indicators.swift
+//  FreakUI
+//
+//  Created by Valentine Zubkov on 15.12.2024.
+//
+
+import SwiftUI
+
+public enum SessionStatusIndicatorStates {
+    case active
+    case finished
+}
+
+public enum SessionStatusIndicatorStyle {
+    case text
+    case badge
+}
+
+public struct SessionStatusIndicator: View {
+    private let style: SessionStatusIndicatorStyle
+    private let state: SessionStatusIndicatorStates
+    
+    public init(
+        style: SessionStatusIndicatorStyle,
+        state: SessionStatusIndicatorStates
+    ) {
+        self.style = style
+        self.state = state
+    }
+    
+    @ViewBuilder
+    private var content: some View {
+        switch style {
+        case .text:
+            switch state {
+            case .active:
+                HStack(alignment: .center, spacing: 6) {
+                    Text("Active")
+                        .font(.captionLG)
+
+                    Ellipse()
+                        .frame(width: 12, height: 12)
+                }
+                .foregroundStyle(.greenFont)
+            case .finished:
+                HStack(alignment: .center, spacing: 6) {
+                    Text("Finished")
+                        .font(.captionLG)
+
+                    Ellipse()
+                        .frame(width: 12, height: 12)
+                }
+                .foregroundStyle(.primaryAccent)
+            }
+        case .badge:
+            switch state {
+            case .active:
+                HStack {
+                    Text("Active")
+                        .font(.captionLG)
+                        .foregroundStyle(.white)
+                        .paddings(left: 8, right: 8, top: 4, bottom: 4)
+                }
+//                .cornerRadius(2, corners: .allCorners)
+                .background(.greenFont)
+            case .finished:
+                HStack {
+                    Text("Finished")
+                        .font(.captionLG)
+                        .foregroundStyle(.white)
+                        .paddings(left: 8, right: 8, top: 4, bottom: 4)
+                }
+//                .cornerRadius(2, corners: .allCorners)
+                .background(.primaryAccent)
+            }
+        }
+    }
+    
+    public var body: some View {
+        content
+    }
+}
+
+public enum WordStatusIndicatorStates {
+    case learned
+    case difficult
+}
+
+public enum WordStatusIndicatorStyle {
+    case icon
+    case text
+}
+
+public struct WordStatusIndictor: View {
+    private let style: WordStatusIndicatorStyle
+    private let status: WordStatusIndicatorStates
+    
+    public init(
+        style: WordStatusIndicatorStyle,
+        status: WordStatusIndicatorStates
+    ) {
+        self.style = style
+        self.status = status
+    }
+    
+    @ViewBuilder
+    private var content: some View {
+        switch style {
+        case .icon:
+            switch status {
+            case .learned:
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.bodyMD)
+                    .foregroundStyle(.greenFont)
+            case .difficult:
+                Image(systemName: "exclamationmark.circle.fill")
+                    .font(.bodyMD)
+                    .foregroundStyle(.redFont)
+            }
+        case .text:
+            switch status {
+            case .learned:
+                HStack {
+                    Text("Mastered")
+                        .font(.system(size: 10, weight: .semibold, design: .default))
+                        .paddings(left: 6, right: 6, top: 2, bottom: 2)
+                        .foregroundStyle(.white)
+                }
+                .background(.greenFont)
+                .cornerRadius(2)
+            case .difficult:
+                HStack {
+                    Text("D")
+                        .font(.system(size: 10, weight: .semibold, design: .default))
+                        .paddings(left: 6, right: 6, top: 2, bottom: 2)
+                        .foregroundStyle(.redFont)
+                }
+                .background(.redFont)
+                .cornerRadius(2)
+            }
+        }
+    }
+    
+    public var body: some View {
+        content
+    }
+}
