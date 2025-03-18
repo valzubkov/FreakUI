@@ -53,6 +53,35 @@ extension FDashboardCellSize: CaseIterable {
     }
 }
 
+public enum FDashboardCellAlignment {
+    case left
+    case center
+    case right
+    case balanced
+}
+
+extension FDashboardCellAlignment: CaseIterable {
+    public static var allCases: [FDashboardCellAlignment] = [
+        .left,
+        .center,
+        .right,
+        .balanced
+    ]
+    
+    public var displayName: String {
+        switch self {
+        case .left:
+            return "Left"
+        case .center:
+            return "Center"
+        case .right:
+            return "Right"
+        case .balanced:
+            return "Balanced"
+        }
+    }
+}
+
 public enum FDashboardCellCaptionType {
     case plain
     case badge
@@ -79,8 +108,11 @@ extension FDashboardCellCaptionType: CaseIterable {
 /// ``FDashboardCellType``:
 /// - plain, withNavigation
 ///
-/// ``FDashboardCellType``:
-/// - int, double, doubleSigned, string
+/// ``FDashboardCellSize``:
+/// - large, medium, small
+///
+/// ``FDashboardCellAlignment``:
+/// - left, center, right, balanced
 ///
 /// ``FDashboardCellCaptionType``:
 /// - plain, badge
@@ -92,6 +124,7 @@ extension FDashboardCellCaptionType: CaseIterable {
 /// FDashboardCell(
 ///    type: .plain,
 ///    size: .medium,
+///    alignment: .left,
 ///    label: "Protein",
 ///    valueType: .int,
 ///    value: 120,
@@ -108,6 +141,7 @@ extension FDashboardCellCaptionType: CaseIterable {
 ///FDashboardCell(
 ///    type: .withNavigation,
 ///    size: .large,
+///    alignment: .right,
 ///    label: "Protein",
 ///    valueType: .int,
 ///    value: 120,
@@ -127,6 +161,7 @@ extension FDashboardCellCaptionType: CaseIterable {
 public struct FDashboardCell: View {
     private let type: FDashboardCellType
     private let size: FDashboardCellSize
+    private let alignment: FDashboardCellAlignment
     private let label: String
     
     private let value: FValueType
@@ -150,6 +185,7 @@ public struct FDashboardCell: View {
     public init(
         type: FDashboardCellType,
         size: FDashboardCellSize,
+        alignment: FDashboardCellAlignment,
         label: String,
         value: FValueType,
         shortenValue: Bool,
@@ -166,6 +202,7 @@ public struct FDashboardCell: View {
     ) {
         self.type = type
         self.size = size
+        self.alignment = alignment
         self.label = label
         self.value = value
         self.shortenValue = shortenValue
@@ -185,6 +222,7 @@ public struct FDashboardCell: View {
     public init(
         type: FDashboardCellType,
         size: FDashboardCellSize,
+        alignment: FDashboardCellAlignment,
         label: String,
         value: FValueType,
         shortenValue: Bool,
@@ -199,6 +237,7 @@ public struct FDashboardCell: View {
     ) {
         self.type = type
         self.size = size
+        self.alignment = alignment
         self.label = label
         self.value = value
         self.shortenValue = shortenValue
@@ -226,7 +265,6 @@ public struct FDashboardCell: View {
                 Image(systemName: "chevron.right")
                     .font(getChevronFont())
                     .foregroundStyle(.secondaryFont)
-                Spacer()
             }
             
         } else {
@@ -235,7 +273,6 @@ public struct FDashboardCell: View {
                     .font(getLabelFont())
                     .textCase(.uppercase)
                     .foregroundStyle(.secondaryFont)
-                Spacer()
             }
         }
     }
@@ -305,7 +342,7 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines an appropriate value type for caption of based on ``FValueType``
+    /// Defines an appropriate value type for caption based on ``FValueType``
     /// - Returns: ``String``
     private func getCaption() -> String {
         if shortenCaption {
@@ -327,9 +364,9 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines the padding between the caption and the right side of the cell based on ``FDashboardCellSize``
+    /// Defines the padding between the caption and the horizontal seides of the cell based on ``FDashboardCellSize``
     /// - Returns: ``CGFloat``
-    private func getCaptionPadding() -> CGFloat {
+    private func getHorizontalCellPaddings() -> CGFloat {
         switch size {
         case .large:
             return 6
@@ -366,60 +403,221 @@ public struct FDashboardCell: View {
         }
     }
     
+    /// Defines the content alignment of the dashboard cell based on ``FDashboardCellAlignment``
     @ViewBuilder
-    private var content: some View {
-        VStack(alignment: .leading, spacing: getMainPadding()) {
-            labelContent
-
-            VStack(alignment: .leading) {
-                FDataLabel(
-                    value: value,
-                    shortenValue: shortenValue,
-                    size: getDataLabelSize(),
-                    withLabel: showValueCaption,
-                    label: valueCaption,
-                    valueColor: valueColor,
-                    alignment: .left
-                )
-                .paddings(left: 8, right: 6, top: 0, bottom: 0)
-                
-                Spacer()
-
-                HStack {
+    private var mainCellContent: some View {
+        switch alignment {
+        case .left:
+            HStack {
+                VStack(alignment: .leading) {
+                    FDataLabel(
+                        value: value,
+                        shortenValue: shortenValue,
+                        size: getDataLabelSize(),
+                        withLabel: showValueCaption,
+                        label: valueCaption,
+                        valueColor: valueColor,
+                        alignment: .left
+                    )
                     Spacer()
-                    
-                    if captionType == .plain {
-                        Text(getCaption())
-                            .font(getCaptionFont())
-                            .foregroundStyle(.secondaryFont)
-                    }
-                    
-                    if captionType == .badge {
-                        FBadge(
-                            label: caption,
-                            shortenLabel: shortenCaption,
-                            type: .rectangle,
-                            style: .outlinedFilled,
-                            size: getBadgeSize(),
-                            sizingMode: .hugContents,
-                            color: valueColor
-                        )
+                    HStack {
+                        if captionType == .plain {
+                            Text(getCaption())
+                                .font(getCaptionFont())
+                                .foregroundStyle(.secondaryFont)
+                        } else {
+                            FBadge(
+                                label: caption,
+                                shortenLabel: shortenCaption,
+                                type: .rectangle,
+                                style: .outlinedFilled,
+                                size: getBadgeSize(),
+                                sizingMode: .hugContents,
+                                color: valueColor
+                            )
+                        }
                     }
                 }
-                .paddings(left: 0, right: getCaptionPadding(), top: 0, bottom: 0)
+                .paddings(
+                    left: getHorizontalCellPaddings(),
+                    right: getHorizontalCellPaddings(),
+                    top: 0,
+                    bottom: 0
+                )
+                Spacer()
             }
-            .asBlock(
-                topPadding: 8,
-                leftPadding: 0,
-                rightPadding: 0,
-                bottomPadding: 6,
-                cornerRadius: getCornerRadius(),
-                backgroundColor: backgroundColor,
-                strokeColor: .clear,
-                lineWidth: 1,
-                strokeSides: [.all]
-            )
-            .frame(height: height)
+        case .center:
+            HStack {
+                Spacer()
+                VStack(alignment: .center) {
+                    FDataLabel(
+                        value: value,
+                        shortenValue: shortenValue,
+                        size: getDataLabelSize(),
+                        withLabel: showValueCaption,
+                        label: valueCaption,
+                        valueColor: valueColor,
+                        alignment: .left
+                    )
+                    Spacer()
+                    HStack {
+                        if captionType == .plain {
+                            Text(getCaption())
+                                .font(getCaptionFont())
+                                .foregroundStyle(.secondaryFont)
+                        } else {
+                            FBadge(
+                                label: caption,
+                                shortenLabel: shortenCaption,
+                                type: .rectangle,
+                                style: .outlinedFilled,
+                                size: getBadgeSize(),
+                                sizingMode: .hugContents,
+                                color: valueColor
+                            )
+                        }
+                    }
+                }
+                .paddings(
+                    left: getHorizontalCellPaddings(),
+                    right: getHorizontalCellPaddings(),
+                    top: 0,
+                    bottom: 0
+                )
+                Spacer()
+            }
+        case .right:
+            HStack {
+                Spacer()
+                VStack(alignment: .trailing) {
+                    FDataLabel(
+                        value: value,
+                        shortenValue: shortenValue,
+                        size: getDataLabelSize(),
+                        withLabel: showValueCaption,
+                        label: valueCaption,
+                        valueColor: valueColor,
+                        alignment: .right
+                    )
+                    Spacer()
+                    HStack {
+                        if captionType == .plain {
+                            Text(getCaption())
+                                .font(getCaptionFont())
+                                .foregroundStyle(.secondaryFont)
+                        } else {
+                            FBadge(
+                                label: caption,
+                                shortenLabel: shortenCaption,
+                                type: .rectangle,
+                                style: .outlinedFilled,
+                                size: getBadgeSize(),
+                                sizingMode: .hugContents,
+                                color: valueColor
+                            )
+                        }
+                    }
+                   
+                }
+                .paddings(
+                    left: getHorizontalCellPaddings(),
+                    right: getHorizontalCellPaddings(),
+                    top: 0,
+                    bottom: 0
+                )
+            }
+        case .balanced:
+            HStack {
+                VStack(alignment: .center) {
+                    HStack {
+                        FDataLabel(
+                            value: value,
+                            shortenValue: shortenValue,
+                            size: getDataLabelSize(),
+                            withLabel: showValueCaption,
+                            label: valueCaption,
+                            valueColor: valueColor,
+                            alignment: .left
+                        )
+                        Spacer()
+                    }
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        if captionType == .plain {
+                            Text(getCaption())
+                                .font(getCaptionFont())
+                                .foregroundStyle(.secondaryFont)
+                        } else {
+                            FBadge(
+                                label: caption,
+                                shortenLabel: shortenCaption,
+                                type: .rectangle,
+                                style: .outlinedFilled,
+                                size: getBadgeSize(),
+                                sizingMode: .hugContents,
+                                color: valueColor
+                            )
+                        }
+                    }
+                }
+                .paddings(
+                    left: getHorizontalCellPaddings(),
+                    right: getHorizontalCellPaddings(),
+                    top: 0,
+                    bottom: 0
+                )
+            }
+        }
+    }
+    
+    /// Defines the content alignment of the label based on ``FDashboardCellAlignment``
+    @ViewBuilder
+    private var labelContentPlacement: some View {
+        switch alignment {
+        case .left:
+            HStack {
+                labelContent
+                Spacer()
+            }
+        case .center:
+            HStack {
+                Spacer()
+                labelContent
+                Spacer()
+            }
+        case .right:
+            HStack {
+                Spacer()
+                labelContent
+            }
+        case .balanced:
+            HStack {
+                labelContent
+                Spacer()
+            }
+        }
+    }
+    
+    /// Combines dashboard cell and label
+    @ViewBuilder
+    private var content: some View {
+        VStack(spacing: getMainPadding()) {
+            labelContentPlacement
+            
+            mainCellContent
+                .asBlock(
+                    topPadding: 8,
+                    leftPadding: 0,
+                    rightPadding: 0,
+                    bottomPadding: 6,
+                    cornerRadius: getCornerRadius(),
+                    backgroundColor: backgroundColor,
+                    strokeColor: .clear,
+                    lineWidth: 1,
+                    strokeSides: [.all]
+                )
+                .frame(height: height)
         }
     }
     

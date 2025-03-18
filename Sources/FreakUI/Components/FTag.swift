@@ -28,27 +28,6 @@ extension FTagStyle: CaseIterable {
     }
 }
 
-public enum FTagSizingMode {
-    case fillContainer
-    case hugContents
-}
-
-extension FTagSizingMode: CaseIterable {
-    public static var allCases: [FTagSizingMode] = [
-        .hugContents,
-        .fillContainer
-    ]
-    
-    public var displayName: String {
-        switch self {
-        case .hugContents:
-            return "Hug"
-        case .fillContainer:
-            return "Fill"
-        }
-    }
-}
-
 public enum FTagSize {
     case large
     case medium
@@ -74,10 +53,34 @@ extension FTagSize: CaseIterable {
     }
 }
 
+public enum FTagSizingMode {
+    case fillContainer
+    case hugContents
+}
+
+extension FTagSizingMode: CaseIterable {
+    public static var allCases: [FTagSizingMode] = [
+        .hugContents,
+        .fillContainer
+    ]
+    
+    public var displayName: String {
+        switch self {
+        case .hugContents:
+            return "Hug"
+        case .fillContainer:
+            return "Fill"
+        }
+    }
+}
+
 /// Tag with 24 appearances and optional ``XMark``
 ///
 /// ``FTagStyle``:
 /// - solid, outlinedFilled
+///
+/// ``FTagSize``:
+/// - large, medium, small
 ///
 /// ``FTagSizingMode``:
 /// - fillContainer, hugContents

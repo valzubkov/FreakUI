@@ -7,6 +7,13 @@
 
 import SwiftUI
 
+public enum ValueType {
+    case int
+    case double
+    case string
+    case date
+}
+
 public struct DataRowSpaced: View {
     private let type: ValueType
     private let value: Any
@@ -88,21 +95,21 @@ public struct BalanceRow: View {
             }
             
             HStack(spacing: 6) {
-                TableDataCell(
-                    value: earnings,
-                    label: "Earned",
-                    currencyLabel: displayedEarningsCurrency
-                )
-                TableDataCell(
-                    value: spendings,
-                    label: "Spent",
-                    currencyLabel: displayedSpendingsCurrency
-                )
-                TableDataCell(
-                    value: savings,
-                    label: "Saved",
-                    currencyLabel: displayedSavingsCurrency
-                )
+//                TableDataCell(
+//                    value: earnings,
+//                    label: "Earned",
+//                    currencyLabel: displayedEarningsCurrency
+//                )
+//                TableDataCell(
+//                    value: spendings,
+//                    label: "Spent",
+//                    currencyLabel: displayedSpendingsCurrency
+//                )
+//                TableDataCell(
+//                    value: savings,
+//                    label: "Saved",
+//                    currencyLabel: displayedSavingsCurrency
+//                )
             }
         }
     }

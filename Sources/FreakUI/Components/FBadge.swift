@@ -49,27 +49,6 @@ extension FBadgeStyle: CaseIterable {
     }
 }
 
-public enum FBadgeSizingMode {
-    case fillContainer
-    case hugContents
-}
-
-extension FBadgeSizingMode: CaseIterable {
-    public static var allCases: [FBadgeSizingMode] = [
-        .hugContents,
-        .fillContainer
-    ]
-    
-    public var displayName: String {
-        switch self {
-        case .hugContents:
-            return "Hug"
-        case .fillContainer:
-            return "Fill"
-        }
-    }
-}
-
 public enum FBadgeSize {
     case large
     case medium
@@ -103,16 +82,37 @@ extension FBadgeSize: CaseIterable {
     }
 }
 
-/// Badge with 32 appearances
-///
-///``FValueType``:
-/// - int, double, doubleSigned, string
+public enum FBadgeSizingMode {
+    case fillContainer
+    case hugContents
+}
+
+extension FBadgeSizingMode: CaseIterable {
+    public static var allCases: [FBadgeSizingMode] = [
+        .hugContents,
+        .fillContainer
+    ]
+    
+    public var displayName: String {
+        switch self {
+        case .hugContents:
+            return "Hug"
+        case .fillContainer:
+            return "Fill"
+        }
+    }
+}
+
+/// Badge with 40 appearances
 ///
 /// ``FBadgeType``:
 /// - circle, rectangle
 ///
 /// ``FBadgeStyle``:
 /// - solid, outlinedFilled
+///
+/// ``FBadgeSize``:
+/// - large, medium, small, extraSmall, chartMarker
 ///
 /// ``FBadgeSizingMode``:
 /// - fillContainer, hugContents
@@ -274,7 +274,7 @@ public struct FBadge: View {
         }
     }
     
-    /// Defines vertical padding values based on ``FBadgeSize``
+    /// Defines vertical padding size based on ``FBadgeSize``
     /// - Returns: ``CGFloat``
     private func getVerticalPaddings() -> CGFloat {
         switch size {
@@ -342,6 +342,7 @@ public struct FBadge: View {
         }
     }
     
+    /// Defines the type of the ``FBadge`` based on ``FBadgeType``
     @ViewBuilder
     private var content: some View {
         switch type {
