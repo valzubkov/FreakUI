@@ -418,7 +418,6 @@ public struct FDashboardCell: View {
                         value: value,
                         shortenValue: shortenValue,
                         valueColor: valueColor,
-                        withLabel: showValueCaption,
                         label: valueCaption
                     )
                     Spacer()
@@ -460,7 +459,6 @@ public struct FDashboardCell: View {
                         value: value,
                         shortenValue: shortenValue,
                         valueColor: valueColor,
-                        withLabel: showValueCaption,
                         label: valueCaption
                     )
                     Spacer()
@@ -502,7 +500,6 @@ public struct FDashboardCell: View {
                         value: value,
                         shortenValue: shortenValue,
                         valueColor: valueColor,
-                        withLabel: showValueCaption,
                         label: valueCaption
                     )
                     Spacer()
@@ -544,7 +541,6 @@ public struct FDashboardCell: View {
                             value: value,
                             shortenValue: shortenValue,
                             valueColor: valueColor,
-                            withLabel: showValueCaption,
                             label: valueCaption
                         )
                         Spacer()

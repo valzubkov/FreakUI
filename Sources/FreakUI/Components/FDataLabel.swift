@@ -133,8 +133,8 @@ public struct FDataLabel: View {
     private let shortenValue: Bool
     private let valueColor: Color
     
-    private let withLabel: Bool
-    private let label: String
+//    private let withLabel: Bool
+    private let label: String?
     
     private let icon: String?
     private let iconColor: Color?
@@ -150,8 +150,8 @@ public struct FDataLabel: View {
         value: FValueType,
         shortenValue: Bool,
         valueColor: Color,
-        withLabel: Bool,
-        label: String,
+//        withLabel: Bool,
+        label: String? = nil,
         icon: String? = nil,
         iconColor: Color? = nil,
         height: CGFloat? = nil,
@@ -164,7 +164,7 @@ public struct FDataLabel: View {
         self.value = value
         self.shortenValue = shortenValue
         self.valueColor = valueColor
-        self.withLabel = withLabel
+//        self.withLabel = withLabel
         self.label = label
         self.icon = icon
         self.iconColor = iconColor
@@ -292,7 +292,7 @@ public struct FDataLabel: View {
                         .font(getValueFont())
                         .foregroundStyle(valueColor)
 
-                    if withLabel {
+                    if let label {
                         Text(label)
                             .font(getLabelFont())
                             .foregroundStyle(.secondaryFont)
@@ -310,7 +310,7 @@ public struct FDataLabel: View {
                 }
                 
                 HStack(alignment: .firstTextBaseline, spacing: getLabelPadding()) {
-                    if withLabel {
+                    if let label {
                         Text(label)
                             .font(getLabelFont())
                             .foregroundStyle(.secondaryFont)
