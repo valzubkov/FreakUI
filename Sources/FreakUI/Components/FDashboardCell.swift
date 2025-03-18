@@ -410,16 +410,28 @@ public struct FDashboardCell: View {
         case .left:
             HStack {
                 VStack(alignment: .leading) {
-                    FDataLabel(
-                        style: .plain,
-                        size: getDataLabelSize(),
-                        sizingMode: .hugContents,
-                        alignment: .left,
-                        value: value,
-                        shortenValue: shortenValue,
-                        valueColor: valueColor,
-                        label: valueCaption
-                    )
+                    if showValueCaption == true {
+                        FDataLabel(
+                            style: .plain,
+                            size: getDataLabelSize(),
+                            sizingMode: .hugContents,
+                            alignment: .left,
+                            value: value,
+                            shortenValue: shortenValue,
+                            valueColor: valueColor,
+                            label: valueCaption
+                        )
+                    } else {
+                        FDataLabel(
+                            style: .plain,
+                            size: getDataLabelSize(),
+                            sizingMode: .hugContents,
+                            alignment: .left,
+                            value: value,
+                            shortenValue: shortenValue,
+                            valueColor: valueColor
+                        )
+                    }
                     Spacer()
                     HStack {
                         if captionType == .plain {
@@ -451,16 +463,28 @@ public struct FDashboardCell: View {
             HStack {
                 Spacer()
                 VStack(alignment: .center) {
-                    FDataLabel(
-                        style: .plain,
-                        size: getDataLabelSize(),
-                        sizingMode: .hugContents,
-                        alignment: .left,
-                        value: value,
-                        shortenValue: shortenValue,
-                        valueColor: valueColor,
-                        label: valueCaption
-                    )
+                    if showValueCaption == true {
+                        FDataLabel(
+                            style: .plain,
+                            size: getDataLabelSize(),
+                            sizingMode: .hugContents,
+                            alignment: .left,
+                            value: value,
+                            shortenValue: shortenValue,
+                            valueColor: valueColor,
+                            label: valueCaption
+                        )
+                    } else {
+                        FDataLabel(
+                            style: .plain,
+                            size: getDataLabelSize(),
+                            sizingMode: .hugContents,
+                            alignment: .left,
+                            value: value,
+                            shortenValue: shortenValue,
+                            valueColor: valueColor
+                        )
+                    }
                     Spacer()
                     HStack {
                         if captionType == .plain {
@@ -492,16 +516,28 @@ public struct FDashboardCell: View {
             HStack {
                 Spacer()
                 VStack(alignment: .trailing) {
-                    FDataLabel(
-                        style: .plain,
-                        size: getDataLabelSize(),
-                        sizingMode: .hugContents,
-                        alignment: .right,
-                        value: value,
-                        shortenValue: shortenValue,
-                        valueColor: valueColor,
-                        label: valueCaption
-                    )
+                    if showValueCaption == true {
+                        FDataLabel(
+                            style: .plain,
+                            size: getDataLabelSize(),
+                            sizingMode: .hugContents,
+                            alignment: .right,
+                            value: value,
+                            shortenValue: shortenValue,
+                            valueColor: valueColor,
+                            label: valueCaption
+                        )
+                    } else {
+                        FDataLabel(
+                            style: .plain,
+                            size: getDataLabelSize(),
+                            sizingMode: .hugContents,
+                            alignment: .right,
+                            value: value,
+                            shortenValue: shortenValue,
+                            valueColor: valueColor
+                        )
+                    }
                     Spacer()
                     HStack {
                         if captionType == .plain {
@@ -533,16 +569,28 @@ public struct FDashboardCell: View {
             HStack {
                 VStack(alignment: .center) {
                     HStack {
-                        FDataLabel(
-                            style: .plain,
-                            size: getDataLabelSize(),
-                            sizingMode: .hugContents,
-                            alignment: .left,
-                            value: value,
-                            shortenValue: shortenValue,
-                            valueColor: valueColor,
-                            label: valueCaption
-                        )
+                        if showValueCaption == true {
+                            FDataLabel(
+                                style: .plain,
+                                size: getDataLabelSize(),
+                                sizingMode: .hugContents,
+                                alignment: .left,
+                                value: value,
+                                shortenValue: shortenValue,
+                                valueColor: valueColor,
+                                label: valueCaption
+                            )
+                        } else {
+                            FDataLabel(
+                                style: .plain,
+                                size: getDataLabelSize(),
+                                sizingMode: .hugContents,
+                                alignment: .left,
+                                value: value,
+                                shortenValue: shortenValue,
+                                valueColor: valueColor
+                            )
+                        }
                         Spacer()
                     }
                     Spacer()
