@@ -155,7 +155,7 @@ public struct FDataLabel: View {
         icon: String? = nil,
         iconColor: Color? = nil,
         height: CGFloat? = nil,
-        backgroundColor: Color? = .secondaryBackground
+        backgroundColor: Color? = .clear
     ) {
         self.style = style
         self.size = size
