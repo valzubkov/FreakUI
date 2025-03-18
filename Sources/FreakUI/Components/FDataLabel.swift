@@ -212,11 +212,11 @@ public struct FDataLabel: View {
     private func getLabelFont() -> Font {
         switch size {
         case .small:
-            return .bodySM
-        case .medium:
             return .bodyMD
-        case .large:
+        case .medium:
             return .bodyLG
+        case .large:
+            return .bodyXXL
         }
     }
     
