@@ -411,13 +411,15 @@ public struct FDashboardCell: View {
             HStack {
                 VStack(alignment: .leading) {
                     FDataLabel(
+                        style: .plain,
+                        size: getDataLabelSize(),
+                        sizingMode: .hugContents,
+                        alignment: .left,
                         value: value,
                         shortenValue: shortenValue,
-                        size: getDataLabelSize(),
-                        withLabel: showValueCaption,
-                        label: valueCaption,
                         valueColor: valueColor,
-                        alignment: .left
+                        withLabel: showValueCaption,
+                        label: valueCaption
                     )
                     Spacer()
                     HStack {
@@ -451,13 +453,15 @@ public struct FDashboardCell: View {
                 Spacer()
                 VStack(alignment: .center) {
                     FDataLabel(
+                        style: .plain,
+                        size: getDataLabelSize(),
+                        sizingMode: .hugContents,
+                        alignment: .left,
                         value: value,
                         shortenValue: shortenValue,
-                        size: getDataLabelSize(),
-                        withLabel: showValueCaption,
-                        label: valueCaption,
                         valueColor: valueColor,
-                        alignment: .left
+                        withLabel: showValueCaption,
+                        label: valueCaption
                     )
                     Spacer()
                     HStack {
@@ -491,13 +495,15 @@ public struct FDashboardCell: View {
                 Spacer()
                 VStack(alignment: .trailing) {
                     FDataLabel(
+                        style: .plain,
+                        size: getDataLabelSize(),
+                        sizingMode: .hugContents,
+                        alignment: .right,
                         value: value,
                         shortenValue: shortenValue,
-                        size: getDataLabelSize(),
-                        withLabel: showValueCaption,
-                        label: valueCaption,
                         valueColor: valueColor,
-                        alignment: .right
+                        withLabel: showValueCaption,
+                        label: valueCaption
                     )
                     Spacer()
                     HStack {
@@ -531,13 +537,15 @@ public struct FDashboardCell: View {
                 VStack(alignment: .center) {
                     HStack {
                         FDataLabel(
+                            style: .plain,
+                            size: getDataLabelSize(),
+                            sizingMode: .hugContents,
+                            alignment: .left,
                             value: value,
                             shortenValue: shortenValue,
-                            size: getDataLabelSize(),
-                            withLabel: showValueCaption,
-                            label: valueCaption,
                             valueColor: valueColor,
-                            alignment: .left
+                            withLabel: showValueCaption,
+                            label: valueCaption
                         )
                         Spacer()
                     }

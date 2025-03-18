@@ -7,6 +7,31 @@
 
 import SwiftUI
 
+public enum FDataLabelStyle {
+    case plain
+    case block
+    case card
+}
+
+extension FDataLabelStyle: CaseIterable {
+    public static var allCases: [FDataLabelStyle] = [
+        .plain,
+        .block,
+        .card
+    ]
+    
+    public var displayName: String {
+        switch self {
+        case .plain:
+            return "Plain"
+        case .block:
+            return "Block"
+        case .card:
+            return "Card"
+        }
+    }
+}
+
 public enum FDataLabelSize {
     case large
     case medium
@@ -32,6 +57,27 @@ extension FDataLabelSize: CaseIterable {
     }
 }
 
+public enum FDataLabelSizingMode {
+    case fillContainer
+    case hugContents
+}
+
+extension FDataLabelSizingMode: CaseIterable {
+    public static var allCases: [FDataLabelSizingMode] = [
+        .hugContents,
+        .fillContainer
+    ]
+    
+    public var displayName: String {
+        switch self {
+        case .hugContents:
+            return "Hug"
+        case .fillContainer:
+            return "Fill"
+        }
+    }
+}
+
 public enum FDataLabelAlignment {
     case left
     case right
@@ -53,7 +99,10 @@ extension FDataLabelAlignment: CaseIterable {
     }
 }
 
-/// Data label with 2 types and 12 appearances
+/// Data label with 2 types and 18 appearances
+///
+/// ``FDataLabelSize``:
+/// - plain, block, card
 ///
 /// ``FDataLabelSize``:
 /// - large, medium, small
@@ -75,9 +124,14 @@ extension FDataLabelAlignment: CaseIterable {
 /// )
 ///```
 public struct FDataLabel: View {
+    private let style: FDataLabelStyle
+    private let size: FDataLabelSize
+    private let sizingMode: FDataLabelSizingMode
+    private let alignment: FDataLabelAlignment
+    
     private let value: FValueType
     private let shortenValue: Bool
-    private let size: FDataLabelSize
+    private let valueColor: Color
     
     private let withLabel: Bool
     private let label: String
@@ -85,29 +139,37 @@ public struct FDataLabel: View {
     private let icon: String?
     private let iconColor: Color?
     
-    private let valueColor: Color
-    private let alignment: FDataLabelAlignment
+    private let height: CGFloat?
+    private let backgroundColor: Color?
     
     public init(
+        style: FDataLabelStyle,
+        size: FDataLabelSize,
+        sizingMode: FDataLabelSizingMode,
+        alignment: FDataLabelAlignment,
         value: FValueType,
         shortenValue: Bool,
-        size: FDataLabelSize,
+        valueColor: Color,
         withLabel: Bool,
         label: String,
         icon: String? = nil,
         iconColor: Color? = nil,
-        valueColor: Color,
-        alignment: FDataLabelAlignment
+        height: CGFloat? = nil,
+        backgroundColor: Color? = .secondaryBackground
     ) {
+        self.style = style
+        self.size = size
+        self.sizingMode = sizingMode
+        self.alignment = alignment
         self.value = value
         self.shortenValue = shortenValue
-        self.size = size
+        self.valueColor = valueColor
         self.withLabel = withLabel
         self.label = label
         self.icon = icon
         self.iconColor = iconColor
-        self.valueColor = valueColor
-        self.alignment = alignment
+        self.height = height
+        self.backgroundColor = backgroundColor
     }
     
     /// Defines an appropriate value type for value based on ``FValueType``
@@ -159,7 +221,7 @@ public struct FDataLabel: View {
     }
     
     /// Defines the padding size between the icon, label and caption based on ``FDataLabelSize``
-    /// - Returns: ``Font``
+    /// - Returns: ``CGFloat``
     private func getLabelPadding() -> CGFloat {
         switch size {
         case .large:
@@ -170,12 +232,55 @@ public struct FDataLabel: View {
             return 4
         }
     }
+    
+    /// Defines the horizontal padding size for ``.card`` and ``.block`` styles of ``FDataLabelStyle`` based on ``FDataLabelSize``
+    /// - Returns: ``CGFloat``
+    private func getHorizontalPaddings() -> CGFloat {
+        switch size {
+        case .large:
+            return 12
+        case .medium:
+            return 10
+        case .small:
+            return 8
+        }
+    }
+    
+    /// Defines the vertical padding size for ``.card`` and ``.block`` styles of ``FDataLabelStyle`` based on ``FDataLabelSize``
+    /// - Returns: ``CGFloat``
+    private func getVerticalPaddings() -> CGFloat {
+        switch size {
+        case .large:
+            return 8
+        case .medium:
+            return 6
+        case .small:
+            return 4
+        }
+    }
+    
+    /// Defines the corner radius for ``.card`` and ``.block`` styles of ``FDataLabelStyle`` based on ``FDataLabelSize``
+    /// - Returns: ``CGFloat``
+    private func getCornerRadiusPaddings() -> CGFloat {
+        switch size {
+        case .large:
+            return 6
+        case .medium:
+            return 5
+        case .small:
+            return 4
+        }
+    }
 
     @ViewBuilder
     private var content: some View {
         switch alignment {
         case .left:
             HStack(alignment: .center, spacing: getLabelPadding()) {
+                if sizingMode == .fillContainer {
+                    Spacer()
+                }
+                
                 if let icon, let iconColor {
                     Image(systemName: icon)
                         .font(getIconFont())
@@ -192,10 +297,18 @@ public struct FDataLabel: View {
                             .font(getLabelFont())
                             .foregroundStyle(.secondaryFont)
                     }
+                }
+                
+                if sizingMode == .fillContainer {
+                    Spacer()
                 }
             }
         case .right:
             HStack(alignment: .center, spacing: getLabelPadding()) {
+                if sizingMode == .fillContainer {
+                    Spacer()
+                }
+                
                 HStack(alignment: .firstTextBaseline, spacing: getLabelPadding()) {
                     if withLabel {
                         Text(label)
@@ -213,12 +326,52 @@ public struct FDataLabel: View {
                         .font(getIconFont())
                         .foregroundStyle(iconColor)
                 }
+                
+                if sizingMode == .fillContainer {
+                    Spacer()
+                }
             }
-            
         }
     }
 
     public var body: some View {
-        content
+        switch style {
+        case .plain:
+            if let backgroundColor {
+                content
+                    .frame(height: height)
+                    .background(backgroundColor)
+            }
+        case .block:
+            if let backgroundColor {
+                content
+                    .frame(height: height)
+                    .asBlock(
+                        topPadding: getVerticalPaddings(),
+                        leftPadding: getHorizontalPaddings(),
+                        rightPadding: getHorizontalPaddings(),
+                        bottomPadding: getVerticalPaddings(),
+                        cornerRadius: getCornerRadiusPaddings(),
+                        backgroundColor: backgroundColor,
+                        strokeColor: .clear,
+                        lineWidth: 0,
+                        strokeSides: [.all]
+                    )
+            }
+        case .card:
+            if let backgroundColor {
+                content
+                    .frame(height: height)
+                    .asCard(
+                        topPadding: getVerticalPaddings(),
+                        leftPadding: getHorizontalPaddings(),
+                        rightPadding: getHorizontalPaddings(),
+                        bottomPadding: getVerticalPaddings(),
+                        cornerRadius: getCornerRadiusPaddings(),
+                        backgroundColor: backgroundColor,
+                        shadowOpacity: 0.1
+                    )
+            }
+        }
     }
 }
