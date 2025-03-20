@@ -128,6 +128,13 @@ extension Date {
         
         return "\(monthString) \(yearString)"
     }
+    
+    /// –> "2 Apr"
+    public func formattedWeekStart() -> String {
+        let calendar = Calendar.current
+        let firstDay = calendar.date(from: calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: self))!
+        return DateFormatter.dateMonth.string(from: firstDay)
+    }
 }
 
 extension DateComponents {
