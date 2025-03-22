@@ -68,6 +68,22 @@ extension DateFormatter {
         formatter.timeStyle = .short
         return formatter
     }()
+    
+    /// –> "Jun"
+    public static let monthShort: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MMM"
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        return formatter
+    }()
+    
+    /// –> "June"
+    public static let monthFull: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MMMM"
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        return formatter
+    }()
 }
 
 extension NumberFormatter {
@@ -134,6 +150,26 @@ extension Date {
         let calendar = Calendar.current
         let firstDay = calendar.date(from: calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: self))!
         return DateFormatter.dateMonth.string(from: firstDay)
+    }
+    
+    /// –> "2 Apr"
+    public func formattedMonthStart() -> String {
+        let calendar = Calendar.current
+        let firstDay = calendar.date(from: calendar.dateComponents([.year, .month], from: self))!
+        return DateFormatter.monthShort.string(from: firstDay)
+    }
+    
+    /// –> "8 Apr"
+    public func formattedWeekEnd() -> String {
+        let calendar = Calendar.current
+        let firstDay = calendar.date(from: calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: self))!
+        let lastDay = calendar.date(byAdding: .day, value: 6, to: firstDay)!
+        return DateFormatter.dateMonth.string(from: lastDay)
+    }
+    
+    /// –> "2 Apr – 8 Apr"
+    public func weekDateRange() -> String {
+        "\(formattedWeekStart()) – \(formattedWeekEnd())"
     }
 }
 

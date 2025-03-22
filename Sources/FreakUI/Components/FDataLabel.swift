@@ -133,11 +133,13 @@ public struct FDataLabel: View {
     private let shortenValue: Bool
     private let valueColor: Color
     
-//    private let withLabel: Bool
     private let label: String?
     
     private let icon: String?
     private let iconColor: Color?
+    
+    private let caption: FValueType?
+    private let captionColor: Color?
     
     private let height: CGFloat?
     private let backgroundColor: Color?
@@ -150,10 +152,11 @@ public struct FDataLabel: View {
         value: FValueType,
         shortenValue: Bool,
         valueColor: Color,
-//        withLabel: Bool,
         label: String? = nil,
         icon: String? = nil,
         iconColor: Color? = nil,
+        caption: FValueType? = nil,
+        captionColor: Color? = nil,
         height: CGFloat? = nil,
         backgroundColor: Color? = .clear
     ) {
@@ -164,10 +167,11 @@ public struct FDataLabel: View {
         self.value = value
         self.shortenValue = shortenValue
         self.valueColor = valueColor
-//        self.withLabel = withLabel
         self.label = label
         self.icon = icon
         self.iconColor = iconColor
+        self.caption = caption
+        self.captionColor = captionColor
         self.height = height
         self.backgroundColor = backgroundColor
     }
@@ -179,6 +183,19 @@ public struct FDataLabel: View {
             return value.formattedValue()
         }
         return value.plainValue()
+    }
+    
+    /// Defines an appropriate value type for caption based on ``FValueType``
+    /// - Returns: ``String``
+    private func getCaption() -> String {
+        guard let caption else {
+            return ""
+        }
+        
+        if shortenValue {
+            return caption.formattedValue()
+        }
+        return caption.plainValue()
     }
     
     /// Defines the value font size based on ``FDataLabelSize``
@@ -220,9 +237,22 @@ public struct FDataLabel: View {
         }
     }
     
-    /// Defines the padding size between the icon, label and caption based on ``FDataLabelSize``
+    /// Defines the padding size between the icon, value and label based on ``FDataLabelSize``
     /// - Returns: ``CGFloat``
     private func getLabelPadding() -> CGFloat {
+        switch size {
+        case .large:
+            return 8
+        case .medium:
+            return 6
+        case .small:
+            return 4
+        }
+    }
+    
+    /// Defines the padding size between the label and caption based on ``FDataLabelSize``
+    /// - Returns: ``CGFloat``
+    private func getCaptionPadding() -> CGFloat {
         switch size {
         case .large:
             return 8
@@ -299,6 +329,13 @@ public struct FDataLabel: View {
                     }
                 }
                 
+                if let captionColor {
+                    Text(getCaption())
+                        .font(getValueFont())
+                        .foregroundStyle(captionColor)
+                        .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
+                }
+                
                 if sizingMode == .fillContainer {
                     Spacer()
                 }
@@ -325,6 +362,13 @@ public struct FDataLabel: View {
                     Image(systemName: icon)
                         .font(getIconFont())
                         .foregroundStyle(iconColor)
+                }
+                
+                if let captionColor {
+                    Text(getCaption())
+                        .font(getValueFont())
+                        .foregroundStyle(captionColor)
+                        .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
                 }
                 
                 if sizingMode == .fillContainer {
