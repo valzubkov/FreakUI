@@ -188,23 +188,6 @@ public struct FDataLabel: View {
         return value.plainValue()
     }
     
-    /// Defines an appropriate value type for caption based on ``FValueType``
-    /// - Returns: ``String``
-    private func getCaption() -> String {
-        guard let caption else {
-            return ""
-        }
-        
-        guard let shortenCaption else {
-            return ""
-        }
-        
-        if shortenCaption {
-            return caption.formattedValue()
-        }
-        return caption.plainValue()
-    }
-    
     /// Defines the value font size based on ``FDataLabelSize``
     /// - Returns: ``Font``
     private func getValueFont() -> Font {
@@ -255,6 +238,24 @@ public struct FDataLabel: View {
         case .small:
             return 4
         }
+    }
+    
+    /// Defines an appropriate value type for caption based on ``FValueType``
+    /// - Returns: ``String``
+    private func getCaption() -> String {
+        guard let caption else {
+            return ""
+        }
+        
+        let shouldShorten = shortenCaption ?? false
+        
+        return shouldShorten ? caption.formattedValue() : caption.plainValue()
+    }
+    
+    /// Returns ``valueColor`` for ``captionColor`` if other is not specified
+    /// - Returns: ``Color``
+    private func getCaptionColor() -> Color {
+        captionColor ?? valueColor
     }
     
     /// Defines the padding size between the label and caption based on ``FDataLabelSize``
@@ -348,12 +349,10 @@ public struct FDataLabel: View {
                     }
                 }
                 
-                if let captionColor {
-                    Text(getCaption())
-                        .font(getValueFont())
-                        .foregroundStyle(captionColor)
-                        .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
-                }
+                Text(getCaption())
+                    .font(getValueFont())
+                    .foregroundStyle(getCaptionColor())
+                    .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
                 
                 if sizingMode == .fillContainer {
                     Spacer()
@@ -383,12 +382,10 @@ public struct FDataLabel: View {
                         .foregroundStyle(iconColor)
                 }
                 
-                if let captionColor {
-                    Text(getCaption())
-                        .font(getValueFont())
-                        .foregroundStyle(captionColor)
-                        .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
-                }
+                Text(getCaption())
+                    .font(getValueFont())
+                    .foregroundStyle(getCaptionColor())
+                    .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
                 
                 if sizingMode == .fillContainer {
                     Spacer()
