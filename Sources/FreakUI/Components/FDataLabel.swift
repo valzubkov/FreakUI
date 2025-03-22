@@ -139,6 +139,7 @@ public struct FDataLabel: View {
     private let iconColor: Color?
     
     private let caption: FValueType?
+    private let shortenCaption: Bool?
     private let captionColor: Color?
     
     private let height: CGFloat?
@@ -156,6 +157,7 @@ public struct FDataLabel: View {
         icon: String? = nil,
         iconColor: Color? = nil,
         caption: FValueType? = nil,
+        shortenCaptoion: Bool? = nil,
         captionColor: Color? = nil,
         height: CGFloat? = nil,
         backgroundColor: Color? = .clear
@@ -171,6 +173,7 @@ public struct FDataLabel: View {
         self.icon = icon
         self.iconColor = iconColor
         self.caption = caption
+        self.shortenCaption = shortenCaptoion
         self.captionColor = captionColor
         self.height = height
         self.backgroundColor = backgroundColor
@@ -192,7 +195,11 @@ public struct FDataLabel: View {
             return ""
         }
         
-        if shortenValue {
+        guard let shortenCaption else {
+            return ""
+        }
+        
+        if shortenCaption {
             return caption.formattedValue()
         }
         return caption.plainValue()
@@ -263,16 +270,28 @@ public struct FDataLabel: View {
         }
     }
     
-    /// Defines the horizontal padding size for ``.card`` and ``.block`` styles of ``FDataLabelStyle`` based on ``FDataLabelSize``
+    /// Defines the horizontal padding size for ``.card`` and ``.block`` styles of ``FDataLabelStyle`` based on ``FDataLabelSize``, always ``0`` for ``.fillContainer`` option of ``FDataLabelSizingMode``
     /// - Returns: ``CGFloat``
     private func getHorizontalPaddings() -> CGFloat {
-        switch size {
-        case .large:
-            return 12
-        case .medium:
-            return 10
-        case .small:
-            return 8
+        switch sizingMode {
+        case .fillContainer:
+            switch size {
+            case .large:
+                return 0
+            case .medium:
+                return 0
+            case .small:
+                return 0
+            }
+        case .hugContents:
+            switch size {
+            case .large:
+                return 12
+            case .medium:
+                return 10
+            case .small:
+                return 8
+            }
         }
     }
     
