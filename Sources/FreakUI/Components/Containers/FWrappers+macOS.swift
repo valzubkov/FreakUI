@@ -9,11 +9,11 @@ import SwiftUI
 
 #if os(macOS)
 
-struct FPreviewWrapper<Content: View>: View {
-    let title: String
-    let content: Content
+public struct FPreviewWrapper<Content: View>: View {
+    private let title: String
+    private let content: Content
     
-    init(
+    public init(
         title: String,
         @ViewBuilder content: () -> Content
     ) {
@@ -21,7 +21,7 @@ struct FPreviewWrapper<Content: View>: View {
         self.content = content()
     }
     
-    var body: some View {
+    public var body: some View {
         NavigationStack {
             FViewLayout(hierarchy: .parent, title: title) {
                 content
