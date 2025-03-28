@@ -53,13 +53,15 @@ public enum FTableHeaderSize {
     case large
     case medium
     case small
+    case extraSmall
 }
 
 extension FTableHeaderSize: CaseIterable {
     public static var allCases: [FTableHeaderSize] = [
         .large,
         .medium,
-        .small
+        .small,
+        .extraSmall
     ]
     
     public var displayName: String {
@@ -70,6 +72,8 @@ extension FTableHeaderSize: CaseIterable {
             return "Medium"
         case .small:
             return "Small"
+        case .extraSmall:
+            return "Extra Small"
         }
     }
 }
@@ -289,6 +293,8 @@ public struct FTableHeader: View {
     /// - Returns: ``Font``
     private func getLabelFont() -> Font {
         switch size {
+        case .extraSmall:
+            return .bodyMD
         case .small:
             return .bodyMD
         case .medium:
@@ -302,6 +308,8 @@ public struct FTableHeader: View {
     /// - Returns: ``Font``
     private func getIconFont() -> Font {
         switch size {
+        case .extraSmall:
+            return .bodySM
         case .small:
             return .bodySM
         case .medium:
@@ -329,6 +337,8 @@ public struct FTableHeader: View {
                 return 5
             case .small:
                 return 4
+            case .extraSmall:
+                return 2
             }
         case .balanced:
             return 0
@@ -345,6 +355,8 @@ public struct FTableHeader: View {
             return 10
         case .small:
             return 8
+        case .extraSmall:
+            return 4
         }
     }
     
@@ -360,6 +372,8 @@ public struct FTableHeader: View {
                 return 0
             case .small:
                 return 0
+            case .extraSmall:
+                return 0
             }
         case .card:
             switch size {
@@ -369,13 +383,15 @@ public struct FTableHeader: View {
                 return 4
             case .small:
                 return 3
+            case .extraSmall:
+                return 2
             }
         }
     }
     
-    /// Defines the content alignment of the table header based on ``FTableHeaderAlignment``
+    /// Defines the content alignment of the table header based on ``FTableHeaderAlignment`` for ``.fillContainer`` and ``.fixedWidth`` options of ``FTableHeaderSizingMode``
     @ViewBuilder
-    private var mainHeaderContent: some View {
+    private var headerContentForFixedWidthAndFillContainer: some View {
         switch alignment {
         case .left:
             HStack {
@@ -451,18 +467,47 @@ public struct FTableHeader: View {
         }
     }
     
+    /// Defines the content alignment of the table cell  for ``.hugContents`` option of ``FTableHeaderSizingMode``
+    @ViewBuilder
+    private var headerContentForHugContents: some View {
+        HStack {
+            HStack(spacing: getValuePaddings()) {
+                Text(getLabel())
+                    .font(getLabelFont())
+                    .foregroundStyle(labelColor)
+                    .singleLineLimit()
+                if let icon {
+                    Image(systemName: icon)
+                        .font(getIconFont())
+                        .foregroundStyle(getIconColor())
+                }
+            }
+            .paddings(left: getHorizontalPadding(), right: getHorizontalPadding(), top: 0, bottom: 0)
+        }
+    }
+    
+    @ViewBuilder
+    private var headerContent: some View {
+        switch sizingMode {
+        case .fillContainer, .fixedWidth:
+            headerContentForFixedWidthAndFillContainer
+        case .hugContents:
+            headerContentForHugContents
+        }
+    }
+    
     public var body: some View {
         if type == .withAction {
             Button {
                 action?()
             } label: {
-                mainHeaderContent
+                headerContent
                     .frame(width: width, height: height)
                     .background(backgroundColor)
                     .cornerRadius(getCornerRadius())
             }
         } else {
-            mainHeaderContent
+            headerContent
                 .frame(width: width, height: height)
                 .background(backgroundColor)
                 .cornerRadius(getCornerRadius())
