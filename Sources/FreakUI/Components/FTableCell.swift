@@ -53,13 +53,15 @@ public enum FTableCellSize {
     case large
     case medium
     case small
+    case extraSmall
 }
 
 extension FTableCellSize: CaseIterable {
     public static var allCases: [FTableCellSize] = [
         .large,
         .medium,
-        .small
+        .small,
+        .extraSmall
     ]
     
     public var displayName: String {
@@ -70,6 +72,8 @@ extension FTableCellSize: CaseIterable {
             return "Medium"
         case .small:
             return "Small"
+        case .extraSmall:
+            return "Extra Small"
         }
     }
 }
@@ -311,6 +315,8 @@ public struct FTableCell: View {
     /// - Returns: ``Font``
     private func getValueFont() -> Font {
         switch size {
+        case .extraSmall:
+            return .bodySM
         case .small:
             return .bodySM
         case .medium:
@@ -336,6 +342,8 @@ public struct FTableCell: View {
     /// - Returns: ``Font``
     private func getLabelFont() -> Font {
         switch size {
+        case .extraSmall:
+            return .bodySM
         case .small:
             return .bodySM
         case .medium:
@@ -355,6 +363,8 @@ public struct FTableCell: View {
     /// - Returns: ``Font``
     private func getIconFont() -> Font {
         switch size {
+        case .extraSmall:
+            return .bodySM
         case .small:
             return .bodySM
         case .medium:
@@ -382,6 +392,8 @@ public struct FTableCell: View {
                 return 5
             case .small:
                 return 4
+            case .extraSmall:
+                return 2
             }
         case .balanced:
             return 0
@@ -398,6 +410,8 @@ public struct FTableCell: View {
             return 10
         case .small:
             return 8
+        case .extraSmall:
+            return 4
         }
     }
     
@@ -413,6 +427,8 @@ public struct FTableCell: View {
                 return 0
             case .small:
                 return 0
+            case .extraSmall:
+                return 0
             }
         case .card:
             switch size {
@@ -422,13 +438,15 @@ public struct FTableCell: View {
                 return 4
             case .small:
                 return 3
+            case .extraSmall:
+                return 2
             }
         }
     }
     
-    /// Defines the content alignment of the table cell based on ``FTableCellAlignment``
+    /// Defines the content alignment of the table cell based on ``FTableCellAlignment`` for ``.fillContainer`` and ``.fixedWidth`` options of ``FTableCellSizingMode``
     @ViewBuilder
-    private var mainCellContent: some View {
+    private var cellContentForFixedWidthAndFillContainer: some View {
         switch alignment {
         case .left:
             HStack {
@@ -515,18 +533,51 @@ public struct FTableCell: View {
         }
     }
     
+    /// Defines the content alignment of the table cell  for ``.hugContents`` option of ``FTableCellSizingMode``
+    @ViewBuilder
+    private var cellContentForHugContents: some View {
+        HStack {
+            HStack(spacing: getValuePaddings()) {
+                if let icon {
+                    Image(systemName: icon)
+                        .font(getIconFont())
+                        .foregroundStyle(getIconColor())
+                }
+                Text(getValue())
+                    .font(getValueFont())
+                    .foregroundStyle(valueColor)
+                    .singleLineLimit()
+                Text(getLabel())
+                    .font(getLabelFont())
+                    .foregroundStyle(getLabelColor())
+                    .singleLineLimit()
+            }
+            .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
+        }
+    }
+    
+    @ViewBuilder
+    private var cellContent: some View {
+        switch sizingMode {
+        case .fillContainer, .fixedWidth:
+            cellContentForFixedWidthAndFillContainer
+        case .hugContents:
+            cellContentForHugContents
+        }
+    }
+    
     public var body: some View {
         if type == .withAction {
             Button {
                 action?()
             } label: {
-                mainCellContent
+                cellContent
                     .frame(width: width, height: height)
                     .background(backgroundColor)
                     .cornerRadius(getCornerRadius())
             }
         } else {
-            mainCellContent
+            cellContent
                 .frame(width: width, height: height)
                 .background(backgroundColor)
                 .cornerRadius(getCornerRadius())
