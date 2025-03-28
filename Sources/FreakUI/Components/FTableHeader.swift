@@ -294,7 +294,7 @@ public struct FTableHeader: View {
     private func getLabelFont() -> Font {
         switch size {
         case .extraSmall:
-            return .bodyMD
+            return .bodySM
         case .small:
             return .bodyMD
         case .medium:
