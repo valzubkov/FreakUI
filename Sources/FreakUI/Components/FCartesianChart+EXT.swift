@@ -1,5 +1,5 @@
 //
-//  FCortesianChart+EXT.swift
+//  FCartesianChart+EXT.swift
 //  FreakUI
 //
 //  Created by Valentine Zubkov on 13.03.2025.
@@ -8,7 +8,7 @@
 import SwiftUI
 import Charts
 
-public enum FCortesianChartSize {
+public enum FCartesianChartSize {
     case large
     case medium
     case small
@@ -18,15 +18,15 @@ extension View {
     /// ViewExtension for convenient usage
     ///
     /// - Parameters:
-    ///   - size: ``FCortesianChart``
+    ///   - size: ``FCartesianChart``
     ///   - height: ``CGFloat``
     ///   - chartVisibleDomain: ``Int``
     ///   - initialScrollPosition: ``UnitPoint``
     ///   - xAxisMarksValues: ``[String]``
     ///   - showYAxisValues: ``Bool``
     ///   - backgroundColor: ``Color``
-    public func fCortesianChart(
-        size: FCortesianChartSize,
+    public func fCartesianChart(
+        size: FCartesianChartSize,
         height: CGFloat,
         chartVisibleDomain: Int,
         initialScrollPosition: UnitPoint,
@@ -34,7 +34,7 @@ extension View {
         showYAxisValues: Bool,
         backgroundColor: Color
     ) -> some View {
-        self.modifier(FCortesianChart(
+        self.modifier(FCartesianChart(
             size: size,
             height: height,
             visibleDomain: chartVisibleDomain,
@@ -47,8 +47,8 @@ extension View {
 }
 
 /// Chart design for cortesian charts with 3 appearances
-public struct FCortesianChart: ViewModifier {
-    private let size: FCortesianChartSize
+public struct FCartesianChart: ViewModifier {
+    private let size: FCartesianChartSize
     private let height: CGFloat
     private let visibleDomain: Int
     private let initialScrollPosition: UnitPoint
@@ -57,7 +57,7 @@ public struct FCortesianChart: ViewModifier {
     private let backgroundColor: Color
     
     public init(
-        size: FCortesianChartSize,
+        size: FCartesianChartSize,
         height: CGFloat,
         visibleDomain: Int,
         initialScrollPosition: UnitPoint,
@@ -74,7 +74,7 @@ public struct FCortesianChart: ViewModifier {
         self.backgroundColor = backgroundColor
     }
     
-    /// Defines the label fint size based on ``FCortesianChartSize``
+    /// Defines the label fint size based on ``FCartesianChartSize``
     /// - Returns: ``Font``
     private func getLabelsFont() -> Font {
         switch size {
@@ -87,7 +87,7 @@ public struct FCortesianChart: ViewModifier {
         }
     }
     
-    /// Defines corner radius based on ``FCortesianChartSize``
+    /// Defines corner radius based on ``FCartesianChartSize``
     /// - Returns: ``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch size {
@@ -100,7 +100,7 @@ public struct FCortesianChart: ViewModifier {
         }
     }
     
-    /// Defines vertical spacing between labels of the XAxis and lowest YAxis grid line based on ``FCortesianChartSize``
+    /// Defines vertical spacing between labels of the XAxis and lowest YAxis grid line based on ``FCartesianChartSize``
     /// - Returns: ``CGFloat``
     private func getVerticalXLabelSpacing() -> CGFloat {
         switch size {
@@ -113,7 +113,7 @@ public struct FCortesianChart: ViewModifier {
         }
     }
     
-    /// Defines vertical spacing between labels of the YAxis and YAxis grid lines based on ``FCortesianChartSize``
+    /// Defines vertical spacing between labels of the YAxis and YAxis grid lines based on ``FCartesianChartSize``
     /// - Returns: ``CGFloat``
     private func getVerticalYLabelSpacing() -> CGFloat {
         switch size {
@@ -126,7 +126,7 @@ public struct FCortesianChart: ViewModifier {
         }
     }
     
-    /// Defines horizontal spacing between labels of the YAxis and first XAxis grid line based on ``FCortesianChartSize``
+    /// Defines horizontal spacing between labels of the YAxis and first XAxis grid line based on ``FCartesianChartSize``
     /// - Returns: ``CGFloat``
     private func getHorizontalYLabelSpacing() -> CGFloat {
         switch size {
@@ -139,7 +139,7 @@ public struct FCortesianChart: ViewModifier {
         }
     }
     
-    /// Defines spacing between labels of the XAxis and lower side of the chart frame based on ``FCortesianChartSize``
+    /// Defines spacing between labels of the XAxis and lower side of the chart frame based on ``FCartesianChartSize``
     /// - Returns: ``CGFloat``
     private func getVerticalOffset() -> CGFloat {
         switch size {
@@ -152,7 +152,7 @@ public struct FCortesianChart: ViewModifier {
         }
     }
     
-    /// Defines spacing between labels of the YAxis and left side of the chart frame based on ``FCortesianChartSize``
+    /// Defines spacing between labels of the YAxis and left side of the chart frame based on ``FCartesianChartSize``
     /// - Returns: ``CGFloat``
     private func getHorizontalOffset() -> CGFloat {
         switch size {
@@ -165,7 +165,7 @@ public struct FCortesianChart: ViewModifier {
         }
     }
     
-    /// Defines width of the grid lines based on ``FCortesianChartSize``
+    /// Defines width of the grid lines based on ``FCartesianChartSize``
     /// - Returns: ``CGFloat``
     private func getGridLineWidth() -> CGFloat {
         switch size {
@@ -178,7 +178,7 @@ public struct FCortesianChart: ViewModifier {
         }
     }
     
-    /// Defines dash appearance of the grid lines based on ``FCortesianChartSize``
+    /// Defines dash appearance of the grid lines based on ``FCartesianChartSize``
     /// - Returns: ``CGFloat``
     private func getDash() -> [CGFloat] {
         switch size {
