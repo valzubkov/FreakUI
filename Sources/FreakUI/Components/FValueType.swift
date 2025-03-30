@@ -12,6 +12,7 @@ public enum FValueType {
     case signedInt(Int)
     case double(Double)
     case signedDouble(Double)
+    case twoDigitsDouble(Double)
     case string(String)
     case date(Date)
     
@@ -27,6 +28,8 @@ public enum FValueType {
             return NumberFormatter.basicDouble.string(from: NSNumber(value: number)) ?? "\(number)"
         case let .signedDouble(number):
             return NumberFormatter.signedDouble.string(from: NSNumber(value: number)) ?? "\(number)"
+        case let .twoDigitsDouble(number):
+                return NumberFormatter.twoDigitsDouble.string(from: NSNumber(value: number)) ?? "\(number)"
         case let .string(text):
             return text
         case let .date(date):
@@ -82,6 +85,15 @@ public enum FValueType {
                 return "\(sign)\(formatted)"
             } else {
                 return NumberFormatter.signedDouble.string(from: NSNumber(value: number)) ?? "\(number)"
+            }
+            
+        case .twoDigitsDouble(let number):
+            if number >= 1_000_000 {
+                return Formatter.annotationValueInMillions.string(from: NSNumber(value: number)) ?? "\(number)"
+            } else if number >= 1_000 {
+                return Formatter.annotationValueInThousands.string(from: NSNumber(value: number)) ?? "\(number)"
+            } else {
+                return NumberFormatter.twoDigitsDouble.string(from: NSNumber(value: number)) ?? "\(number)"
             }
             
         case .string(let text):

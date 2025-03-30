@@ -103,6 +103,14 @@ extension NumberFormatter {
        formatter.positivePrefix = "+"
        return formatter
     }()
+    
+    /// –> "12.45"
+    public static let twoDigitsDouble: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.maximumFractionDigits = 2
+        return formatter
+    }()
 
     /// –> "+12" or "-12"
     public static let signedInt: NumberFormatter = {
