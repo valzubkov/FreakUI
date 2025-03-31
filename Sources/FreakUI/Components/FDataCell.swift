@@ -302,16 +302,28 @@ public struct FDataCell: View {
         }
     }
     
-    /// Defines padding sizes between the content and horizontal sides of the cell based on ``FDataCellSize``
+    /// Defines padding sizes between the content and horizontal sides of the cell based on ``FDataCellSize``, returns ``0`` for ``.fillContainer`` option of ``FDataCellSizingMode``
     /// - Returns: ``CGFloat``
     private func getHorizontalPaddings() -> CGFloat {
-        switch size {
-        case .small:
-            return 8
-        case .medium:
-            return 10
-        case .large:
-            return 12
+        switch sizingMode {
+        case .fillContainer:
+            switch size {
+            case .small:
+                return 0
+            case .medium:
+                return 0
+            case .large:
+                return 0
+            }
+        case .hugContents:
+            switch size {
+            case .small:
+                return 8
+            case .medium:
+                return 10
+            case .large:
+                return 12
+            }
         }
     }
     
