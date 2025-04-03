@@ -42,19 +42,27 @@ public enum FSelectorSize {
     case small
 }
 
+public enum FSelectorSizingMode {
+    case hugContents
+    case fillContainer
+}
+
 public struct FSelector: View {
     private let size: FSelectorSize
+    private let sizingMode: FSelectorSizingMode
     private let selectorLabel: String
     private let selection: Bool
     private let toggleSelection: () -> Void
     
     public init(
         size: FSelectorSize,
+        sizingMode: FSelectorSizingMode,
         selectorLabel: String,
         selection: Bool,
         toggleSelection: @escaping () -> Void
     ) {
         self.size = size
+        self.sizingMode = sizingMode
         self.selectorLabel = selectorLabel
         self.selection = selection
         self.toggleSelection = toggleSelection
@@ -92,7 +100,9 @@ public struct FSelector: View {
                 Text(selectorLabel)
                     .font(getLabelFont())
                     .foregroundColor(selection ? .primaryAccent : .secondaryFont)
-                Spacer()
+                if sizingMode == .fillContainer {
+                    Spacer()
+                }
             }
         }
         .buttonStyle(.plain)
