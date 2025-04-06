@@ -349,10 +349,12 @@ public struct FDataLabel: View {
                     }
                 }
                 
-                Text(getCaption())
-                    .font(getValueFont())
-                    .foregroundStyle(getCaptionColor())
-                    .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
+                if caption != nil {
+                    Text(getCaption())
+                        .font(getValueFont())
+                        .foregroundStyle(getCaptionColor())
+                        .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
+                }
                 
                 if sizingMode == .fillContainer {
                     Spacer()
@@ -382,10 +384,12 @@ public struct FDataLabel: View {
                         .foregroundStyle(iconColor)
                 }
                 
-                Text(getCaption())
-                    .font(getValueFont())
-                    .foregroundStyle(getCaptionColor())
-                    .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
+                if caption != nil {
+                    Text(getCaption())
+                        .font(getValueFont())
+                        .foregroundStyle(getCaptionColor())
+                        .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
+                }
                 
                 if sizingMode == .fillContainer {
                     Spacer()
