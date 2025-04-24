@@ -279,7 +279,7 @@ public struct FSlider: View {
         case .large:
             return .small
         case .medium:
-            return .small
+            return .extraSmall
         case .small:
             return .extraSmall
         }
