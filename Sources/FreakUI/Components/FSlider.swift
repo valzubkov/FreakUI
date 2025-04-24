@@ -191,7 +191,7 @@ public struct FSlider: View {
         displayedValueColor: Color,
         badgeStyle: FBadgeStyle,
         caption: String? = nil,
-        captionColor: Color?,
+        captionColor: Color? = nil,
         label: String?,
         labelUppercased: Bool?,
         labelColor: Color?,
@@ -229,7 +229,7 @@ public struct FSlider: View {
         displayedValueColor: Color,
         badgeStyle: FBadgeStyle,
         caption: String? = nil,
-        captionColor: Color?,
+        captionColor: Color? = nil,
         width: CGFloat? = nil
     ) {
         self._value = value
