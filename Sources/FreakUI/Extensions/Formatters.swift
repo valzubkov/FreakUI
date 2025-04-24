@@ -290,7 +290,7 @@ extension Decimal {
 }
 
 extension Binding where Value == String {
-    static func doubleToStringForUserInput(_ double: Binding<Double>) -> Binding<String> {
+    public static func doubleToStringForUserInput(_ double: Binding<Double>) -> Binding<String> {
         Binding<String>(
             get: {
                 let formatter = NumberFormatter()
