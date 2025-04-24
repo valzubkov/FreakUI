@@ -104,7 +104,12 @@ extension FSliderValueStyle: CaseIterable {
 /// - fixedWidth, fillContainer
 ///
 /// ``FSliderAlignment``:
-/// - left, right
+/// - ``.left``: Label on the left, displayed value on the right
+/// - ``.right``: Label on the right, displayed value on the left
+///
+/// > Note:
+/// The alignment refers to the label position, with the displayed value
+/// taking the opposite position.
 ///
 /// ``FSliderValueStyle``:
 /// - plain, badge
@@ -164,6 +169,9 @@ public struct FSlider: View {
     private let displayedValueColor: Color
     private let badgeStyle: FBadgeStyle
     
+    private let caption: String?
+    private let captionColor: Color?
+    
     private let label: String?
     private let labelUppercased: Bool?
     private let labelColor: Color?
@@ -182,6 +190,8 @@ public struct FSlider: View {
         shortenDisplayedValue: Bool,
         displayedValueColor: Color,
         badgeStyle: FBadgeStyle,
+        caption: String? = nil,
+        captionColor: Color?,
         label: String?,
         labelUppercased: Bool?,
         labelColor: Color?,
@@ -198,6 +208,8 @@ public struct FSlider: View {
         self.shortenDisplayedValue = shortenDisplayedValue
         self.displayedValueColor = displayedValueColor
         self.badgeStyle = badgeStyle
+        self.caption = caption
+        self.captionColor = captionColor
         self.label = label
         self.labelUppercased = labelUppercased
         self.labelColor = labelColor
@@ -216,6 +228,8 @@ public struct FSlider: View {
         shortenDisplayedValue: Bool,
         displayedValueColor: Color,
         badgeStyle: FBadgeStyle,
+        caption: String? = nil,
+        captionColor: Color?,
         width: CGFloat? = nil
     ) {
         self._value = value
@@ -229,6 +243,8 @@ public struct FSlider: View {
         self.shortenDisplayedValue = shortenDisplayedValue
         self.displayedValueColor = displayedValueColor
         self.badgeStyle = badgeStyle
+        self.caption = caption
+        self.captionColor = captionColor
         self.label = nil
         self.labelUppercased = nil
         self.labelColor = nil
@@ -236,9 +252,9 @@ public struct FSlider: View {
     }
     
     /// Defines label size based on ``FSliderSize``
-    /// - Returns: ``FTitleSize``
-    private var labelFont: Font {
-        if let labelUppercased {
+    /// - Returns: ``Font``
+    private func getLabelFont() -> Font {
+        if labelUppercased == true {
             switch size {
             case .small:
                 return .labelSM
@@ -259,9 +275,22 @@ public struct FSlider: View {
         }
     }
     
+    /// Defines caption size based on ``FSliderSize``
+    /// - Returns: ``Font``
+    private func getCaptionFont() -> Font {
+        switch size {
+        case .small:
+            return .numberMD
+        case .medium:
+            return .numberLG
+        case .large:
+            return .numberXL
+        }
+    }
+    
     /// Defines data label size based on ``FSliderSize``
     /// - Returns: ``FDataLabelSize``
-    private var dataLabelSize: FDataLabelSize {
+    private func getFDataLabelSize() -> FDataLabelSize {
         switch size {
         case .large:
             return .medium
@@ -274,7 +303,7 @@ public struct FSlider: View {
     
     /// Defines badge size based on ``FSliderSize``
     /// - Returns: ``FBadgeSize``
-    private var badgeSize: FBadgeSize {
+    private func getBadgeSize() -> FBadgeSize {
         switch size {
         case .large:
             return .small
@@ -311,24 +340,49 @@ public struct FSlider: View {
         }
     }
     
-    /// Label placement
+    /// Defines padding size between the caption and the displayedValue based on ``FSliderSize``
+    /// - Returns: ``CGFloat``
+    private func getCaptionPadding() -> CGFloat {
+        switch size {
+        case .small:
+            return 4
+        case .medium:
+            return 6
+        case .large:
+            return 8
+        }
+    }
+    
+    /// Displays ``label`` with properties in case of the second initializer being selected
     @ViewBuilder
     private var labelContent: some View {
         if let label, let labelUppercased, let labelColor {
             Text(labelUppercased ? label.uppercased() : label)
-                .font(labelFont)
+                .font(getLabelFont())
                 .foregroundStyle(labelColor)
         }
     }
     
-    /// Displayed value placement
+    /// If alignemnt of ``FSliderAlignment`` selected to ``.left``, then ``FDataLabel`` should be placed on the right side
     @ViewBuilder
-    private var displayedValueContent: some View {
-        switch displayedValueStyle {
-        case .plain:
+    private var rightDataLabelDisplayedValuePosition: some View {
+        if let caption, let captionColor {
             FDataLabel(
                 style: .plain,
-                size: dataLabelSize,
+                size: getFDataLabelSize(),
+                sizingMode: .hugContents,
+                alignment: .right,
+                value: displayedValue,
+                shortenValue: shortenDisplayedValue,
+                valueColor: displayedValueColor,
+                caption: .string(caption),
+                captionColor: captionColor,
+                backgroundColor: .clear
+            )
+        } else {
+            FDataLabel(
+                style: .plain,
+                size: getFDataLabelSize(),
                 sizingMode: .hugContents,
                 alignment: .right,
                 value: displayedValue,
@@ -336,20 +390,123 @@ public struct FSlider: View {
                 valueColor: displayedValueColor,
                 backgroundColor: .clear
             )
-        case .badge:
+        }
+    }
+    
+    /// If alignemnt of ``FSliderAlignment`` selected to ``.right``, then ``FDataLabel`` should be placed on the left side
+    @ViewBuilder
+    private var leftDataLabelDisplayedValuePosition: some View {
+        if let caption, let captionColor {
+            FDataLabel(
+                style: .plain,
+                size: getFDataLabelSize(),
+                sizingMode: .hugContents,
+                alignment: .left,
+                value: displayedValue,
+                shortenValue: shortenDisplayedValue,
+                valueColor: displayedValueColor,
+                caption: .string(caption),
+                captionColor: captionColor,
+                backgroundColor: .clear
+            )
+        } else {
+            FDataLabel(
+                style: .plain,
+                size: getFDataLabelSize(),
+                sizingMode: .hugContents,
+                alignment: .left,
+                value: displayedValue,
+                shortenValue: shortenDisplayedValue,
+                valueColor: displayedValueColor,
+                backgroundColor: .clear
+            )
+        }
+    }
+    
+    /// If alignemnt of ``FSliderAlignment`` selected to ``.left``, then ``FBadge`` should be placed on the right side
+    @ViewBuilder
+    private var rightBadgeDisplayedValuePosition: some View {
+        if let caption, let captionColor {
+            HStack(alignment: .firstTextBaseline, spacing: getCaptionPadding()) {
+                Text(caption)
+                    .font(getCaptionFont())
+                    .foregroundStyle(captionColor)
+                
+                FBadge(
+                    label: displayedValue,
+                    shortenLabel: shortenDisplayedValue,
+                    type: .rectangle,
+                    style: badgeStyle,
+                    size: getBadgeSize(),
+                    sizingMode: .hugContents,
+                    color: displayedValueColor
+                )
+            }
+        } else {
             FBadge(
                 label: displayedValue,
                 shortenLabel: shortenDisplayedValue,
                 type: .rectangle,
                 style: badgeStyle,
-                size: badgeSize,
+                size: getBadgeSize(),
                 sizingMode: .hugContents,
                 color: displayedValueColor
             )
         }
     }
     
-    /// Slider placement
+    /// If alignemnt of ``FSliderAlignment`` selected to ``.right``, then ``FBadge`` should be placed on the left side
+    @ViewBuilder
+    private var leftBadgeDisplayedValuePosition: some View {
+        if let caption, let captionColor {
+            HStack(alignment: .firstTextBaseline, spacing: getCaptionPadding()) {
+                FBadge(
+                    label: displayedValue,
+                    shortenLabel: shortenDisplayedValue,
+                    type: .rectangle,
+                    style: badgeStyle,
+                    size: getBadgeSize(),
+                    sizingMode: .hugContents,
+                    color: displayedValueColor
+                )
+                
+                Text(caption)
+                    .font(getCaptionFont())
+                    .foregroundStyle(captionColor)
+            }
+        } else {
+            FBadge(
+                label: displayedValue,
+                shortenLabel: shortenDisplayedValue,
+                type: .rectangle,
+                style: badgeStyle,
+                size: getBadgeSize(),
+                sizingMode: .hugContents,
+                color: displayedValueColor
+            )
+        }
+    }
+    
+    @ViewBuilder
+    private var displayedValueContent: some View {
+        switch displayedValueStyle {
+        case .plain:
+            switch alignment {
+            case .left:
+                leftDataLabelDisplayedValuePosition
+            case .right:
+                rightDataLabelDisplayedValuePosition
+            }
+        case .badge:
+            switch alignment {
+            case .left:
+                leftBadgeDisplayedValuePosition
+            case .right:
+                rightBadgeDisplayedValuePosition
+            }
+        }
+    }
+    
     @ViewBuilder
     private var sliderContent: some View {
         Slider(
