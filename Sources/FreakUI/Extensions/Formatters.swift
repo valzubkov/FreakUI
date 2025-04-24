@@ -219,8 +219,6 @@ extension DateComponents {
     }
 }
 
-// MARK: - Date, Time & Numbers
-
 public struct Formatter {
     private init() {}
     
@@ -288,5 +286,31 @@ public struct Formatter {
 extension Decimal {
     public var doubleValue:Double {
         NSDecimalNumber(decimal:self).doubleValue
+    }
+}
+
+extension Binding where Value == String {
+    static func doubleToStringForUserInput(_ double: Binding<Double>) -> Binding<String> {
+        Binding<String>(
+            get: {
+                let formatter = NumberFormatter()
+                formatter.numberStyle = .decimal
+                formatter.locale = Locale.current
+                return formatter.string(from: NSNumber(value: double.wrappedValue)) ?? ""
+            },
+            set: { newValue in
+                let filtered = newValue.filter { "0123456789.,".contains($0) }
+                let components = filtered.components(separatedBy: CharacterSet(charactersIn: ".,"))
+                
+                let integerPart = components[0]
+                let decimalPart = components.count > 1 ? components[1] : ""
+                
+                let normalized = integerPart + (decimalPart.isEmpty ? "" : "." + decimalPart)
+                
+                if let number = Double(normalized) {
+                    double.wrappedValue = number
+                }
+            }
+        )
     }
 }
