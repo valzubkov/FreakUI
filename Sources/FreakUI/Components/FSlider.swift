@@ -238,13 +238,24 @@ public struct FSlider: View {
     /// Defines label size based on ``FSliderSize``
     /// - Returns: ``FTitleSize``
     private var labelFont: Font {
-        switch size {
-        case .small:
-            return .bodyMD
-        case .medium:
-            return .bodyLG
-        case .large:
-            return .bodyXL
+        if let labelUppercased {
+            switch size {
+            case .small:
+                return .labelSM
+            case .medium:
+                return .labelMD
+            case .large:
+                return .labelLG
+            }
+        } else {
+            switch size {
+            case .small:
+                return .bodyMD
+            case .medium:
+                return .bodyLG
+            case .large:
+                return .bodyXL
+            }
         }
     }
     
