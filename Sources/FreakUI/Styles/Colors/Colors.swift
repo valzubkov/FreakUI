@@ -9,12 +9,20 @@ import SwiftUI
 
 @MainActor
 extension ShapeStyle where Self == AdaptiveColor {
+    
     public static var primaryAccent: Self {
         AdaptiveColor(
-            light: AccentColors.LightAccent,
-            dark: AccentColors.DarkAccent
+            light: ThemeManager.shared.currentTheme?.lightAccent ?? AccentColors.LightAccent,
+            dark: ThemeManager.shared.currentTheme?.darkAccent ?? AccentColors.DarkAccent
         )
     }
+    
+//    public static var primaryAccent: Self {
+//        AdaptiveColor(
+//            light: AccentColors.LightAccent,
+//            dark: AccentColors.DarkAccent
+//        )
+//    }
     
     public static var primaryBackground: Self {
         AdaptiveColor(
@@ -108,11 +116,19 @@ extension ShapeStyle where Self == AdaptiveColor {
 
 extension Color {
     public static var primaryAccent: Self {
-        Self (
-            light: AccentColors.LightAccent,
-            dark: AccentColors.DarkAccent
+        Self(
+            light: ThemeManager.shared.currentTheme?.lightAccent ?? AccentColors.LightAccent,
+            dark: ThemeManager.shared.currentTheme?.darkAccent ?? AccentColors.DarkAccent
         )
     }
+    
+    
+//    public static var primaryAccent: Self {
+//        Self (
+//            light: AccentColors.LightAccent,
+//            dark: AccentColors.DarkAccent
+//        )
+//    }
     
     public static var primaryBackground: Self {
         Self (
