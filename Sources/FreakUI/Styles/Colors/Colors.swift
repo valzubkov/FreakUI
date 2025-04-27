@@ -12,8 +12,8 @@ extension ShapeStyle where Self == AdaptiveColor {
     
     public static var primaryAccent: Self {
         AdaptiveColor(
-            light: ThemeManager.shared.currentTheme?.lightAccent ?? AccentColors.LightAccent,
-            dark: ThemeManager.shared.currentTheme?.darkAccent ?? AccentColors.DarkAccent
+            light: ThemeManager.shared.lightAccent,
+            dark: ThemeManager.shared.darkAccent
         )
     }
     
@@ -117,11 +117,11 @@ extension ShapeStyle where Self == AdaptiveColor {
 extension Color {
     public static var primaryAccent: Self {
         Self(
-            light: ThemeManager.shared.currentTheme?.lightAccent ?? AccentColors.LightAccent,
-            dark: ThemeManager.shared.currentTheme?.darkAccent ?? AccentColors.DarkAccent
+            light: ThemeManager.shared.lightAccent,
+            dark: ThemeManager.shared.darkAccent
         )
     }
-    
+
     
 //    public static var primaryAccent: Self {
 //        Self (
