@@ -29,6 +29,8 @@ public protocol FreakUITheme {
 public final class ThemeManager {
     public static let shared = ThemeManager()
     
+    private init() {}
+    
     public private(set) var currentTheme: FreakUITheme?
     
     public var lightAccent: Color {
@@ -52,22 +54,30 @@ public final class ThemeManager {
     public var radiusScale: RadiusScale {
         currentTheme?.radiusScale ?? .medium
     }
-    
-    private init() {}
-    
-    private func isValidHex(_ hex: String) -> Bool {
-        let hexPattern = "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
-        let hexPredicate = NSPredicate(format: "SELF MATCHES %@", hexPattern)
-        return hexPredicate.evaluate(with: hex)
-    }
-    
+}
+
+extension ThemeManager {
     public func configure(with theme: FreakUITheme) {
         guard isValidHex(theme.lightAccentHex),
               isValidHex(theme.darkAccentHex) else {
-            print("FreakUI Warning: Invalid hex color format provided. Using default colors.")
+            
+            print("--------------------------------")
+            print("----------- FreakUI ------------")
+            print("⚠️ Problem              : String HEX values provided for accent colors are invalid (\(theme.lightAccentHex), \(theme.darkAccentHex))")
+            print("✅ Temporary solution   : Default accent colors from FreakUI library are being used.")
+            print("💡 What to do           : Provide correct String HEX values for accent color (format: #RRGGBB or #RGB).")
+            print("--------------------------------")
+            
             return
         }
         self.currentTheme = theme
     }
 }
 
+extension ThemeManager {
+    private func isValidHex(_ hex: String) -> Bool {
+        let hexPattern = "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+        let hexPredicate = NSPredicate(format: "SELF MATCHES %@", hexPattern)
+        return hexPredicate.evaluate(with: hex)
+    }
+}
