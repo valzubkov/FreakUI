@@ -19,9 +19,9 @@ public enum RadiusScale {
     case large
 }
 
-public protocol ThemeProtocol {
-    var lightAccent: Color { get }
-    var darkAccent: Color { get }
+public protocol FreakUITheme {
+    var lightAccentHex: String { get }
+    var darkAccentHex: String { get }
     var spacingScale: SpacingScale { get }
     var radiusScale: RadiusScale { get }
 }
@@ -29,7 +29,21 @@ public protocol ThemeProtocol {
 public final class ThemeManager {
     public static let shared = ThemeManager()
     
-    public private(set) var currentTheme: ThemeProtocol?
+    public private(set) var currentTheme: FreakUITheme?
+    
+    public var lightAccent: Color {
+        guard let theme = currentTheme else {
+            return AccentColors.LightAccent
+        }
+        return Color(hex: theme.lightAccentHex)
+    }
+    
+    public var darkAccent: Color {
+        guard let theme = currentTheme else {
+            return AccentColors.DarkAccent
+        }
+        return Color(hex: theme.darkAccentHex)
+    }
     
     public var spacingScale: SpacingScale {
         currentTheme?.spacingScale ?? .medium
@@ -41,7 +55,19 @@ public final class ThemeManager {
     
     private init() {}
     
-    public func configure(with theme: ThemeProtocol) {
+    private func isValidHex(_ hex: String) -> Bool {
+        let hexPattern = "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+        let hexPredicate = NSPredicate(format: "SELF MATCHES %@", hexPattern)
+        return hexPredicate.evaluate(with: hex)
+    }
+    
+    public func configure(with theme: FreakUITheme) {
+        guard isValidHex(theme.lightAccentHex),
+              isValidHex(theme.darkAccentHex) else {
+            print("FreakUI Warning: Invalid hex color format provided. Using default colors.")
+            return
+        }
         self.currentTheme = theme
     }
 }
+
