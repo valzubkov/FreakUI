@@ -119,7 +119,7 @@ public struct FButtonModifier: ViewModifier {
     
     public func body(content: Content) -> some View {
         content
-            .paddings(left: paddings, right: paddings, top: 0, bottom: 0)
+            .paddings(left: paddings, right: paddings, top: verticalPaddings, bottom: verticalPaddings)
             .background(backgroundForStyle)
             .foregroundStyle(foregroundForStyle)
             .cornerRadius(cornerRadius)
