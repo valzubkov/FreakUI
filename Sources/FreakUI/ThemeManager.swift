@@ -7,15 +7,23 @@
 
 import SwiftUI
 
-public enum ThemeStyle {
-    case solid
-    case smooth
+public enum SpacingScale {
+    case small
+    case medium
+    case large
+}
+
+public enum RadiusScale {
+    case small
+    case medium
+    case large
 }
 
 public protocol ThemeProtocol {
-    var style: ThemeStyle { get }
     var lightAccent: Color { get }
     var darkAccent: Color { get }
+    var spacingScale: SpacingScale { get }
+    var radiusScale: RadiusScale { get }
 }
 
 public final class ThemeManager {
@@ -23,8 +31,12 @@ public final class ThemeManager {
     
     public private(set) var currentTheme: ThemeProtocol?
     
-    public var style: ThemeStyle {
-        currentTheme?.style ?? .solid
+    public var spacingScale: SpacingScale {
+        currentTheme?.spacingScale ?? .medium
+    }
+    
+    public var radiusScale: RadiusScale {
+        currentTheme?.radiusScale ?? .medium
     }
     
     private init() {}

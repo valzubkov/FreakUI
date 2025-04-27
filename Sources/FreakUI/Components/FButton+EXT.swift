@@ -350,11 +350,11 @@ public struct FButtonLabel: View {
     private func getHeight() -> CGFloat {
         switch size {
         case .small:
-            return .heightS
+            return .height2XS
         case .medium:
             return .heightM
         case .large:
-            return .heightL
+            return .height2XL
         }
     }
     

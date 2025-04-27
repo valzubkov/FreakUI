@@ -343,15 +343,15 @@ public struct FBadge: View {
     private func getCircleSize() -> CGFloat {
         switch size {
         case .large:
-            return 50
+            return .heightXL
         case .medium:
-            return 45
+            return .heightL
         case .small:
-            return 40
+            return .heightM
         case .extraSmall:
-            return 35
+            return .heightS
         case .chartMarker:
-            return 30
+            return .heightXS
         }
     }
     
