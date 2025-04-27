@@ -24,36 +24,56 @@ public enum FTitleSize {
     case small
 }
 
-public enum FTitleLabelColor {
-    case primaryFont
-    case primaryAccent
-    case secondaryFont
-}
-
+/// Title with 2 types and 9 appearances
+///
+/// ``FTitleStyle``:
+/// - title, subtitle, label
+///
+/// ``FTitleType``:
+/// - plain, withNavigation
+///
+/// ``FTitleSize``:
+/// - large, medium, small
+///
+/// > Tip:
+/// If you choose ``.withNavigation`` type of ``FTitleType``, wrap ``FTitle`` with ``Button`` to apply navigation logic.
+///
+/// ```swift
+/// FTitle(
+///    style: .title,
+///    type: .plain,
+///    size: .medium,
+///    uppercased: false,
+///    label: "Title",
+///    labelColor: .primaryFont
+/// )
+///```
 public struct FTitle: View {
     private let style: FTitleStyle
     private let type: FTitleType
     private let size: FTitleSize
     private let uppercased: Bool
-    private let color: FTitleLabelColor
     private let label: String
+    private let labelColor: Color
     
     public init(
         style: FTitleStyle,
         type: FTitleType,
         size: FTitleSize,
         uppercased: Bool,
-        color: FTitleLabelColor,
-        label: String
+        label: String,
+        labelColor: Color
     ) {
         self.style = style
         self.type = type
         self.size = size
         self.uppercased = uppercased
-        self.color = color
         self.label = label
+        self.labelColor = labelColor
     }
     
+    /// Defines label font based on ``FTitleSize``
+    /// - Returns: ``CGFloat``
     private func getLabelFont() -> Font {
         switch style {
         case .title:
@@ -86,6 +106,8 @@ public struct FTitle: View {
         }
     }
     
+    /// Defines the icon font based on ``FTitleSize``
+    /// - Returns: ``CGFloat``
     private func getIconFont() -> Font {
         switch size {
         case .small:
@@ -97,14 +119,16 @@ public struct FTitle: View {
         }
     }
     
-    private func getLabelColor() -> Color {
-        switch color {
-        case .primaryFont:
-            return .primaryFont
-        case .primaryAccent:
-            return .primaryAccent
-        case .secondaryFont:
-            return .secondaryFont
+    /// Defines the spacing between the title label and the chevron icon based on ``FTitleSize``
+    /// - Returns: ``CGFloat``
+    private func getChevronPadding() -> CGFloat {
+        switch size {
+        case .small:
+            return .padding2XS
+        case .medium:
+            return .paddingXS
+        case .large:
+            return .paddingS
         }
     }
     
@@ -116,7 +140,7 @@ public struct FTitle: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(label.uppercased())
                         .font(getLabelFont())
-                        .foregroundColor(getLabelColor())
+                        .foregroundColor(labelColor)
                         .multilineTextAlignment(.leading)
                     Spacer()
                 }
@@ -124,17 +148,17 @@ public struct FTitle: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(label)
                         .font(getLabelFont())
-                        .foregroundColor(getLabelColor())
+                        .foregroundColor(labelColor)
                         .multilineTextAlignment(.leading)
                     Spacer()
                 }
             }
         case .withNavigation:
             if uppercased {
-                HStack(alignment: .center, spacing: 8) {
+                HStack(alignment: .center, spacing: getChevronPadding()) {
                     Text(label.uppercased())
                         .font(getLabelFont())
-                        .foregroundColor(getLabelColor())
+                        .foregroundColor(labelColor)
                         .multilineTextAlignment(.leading)
                     Image(systemName: "chevron.right")
                         .font(getIconFont())
@@ -142,10 +166,10 @@ public struct FTitle: View {
                     Spacer()
                 }
             } else {
-                HStack(alignment: .center, spacing: 8) {
+                HStack(alignment: .center, spacing: getChevronPadding()) {
                     Text(label)
                         .font(getLabelFont())
-                        .foregroundColor(getLabelColor())
+                        .foregroundColor(labelColor)
                         .multilineTextAlignment(.leading)
                     Image(systemName: "chevron.right")
                         .font(getIconFont())

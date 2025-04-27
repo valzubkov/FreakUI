@@ -281,11 +281,11 @@ public struct FDataCell: View {
     private func getVerticalPadding() -> CGFloat {
         switch size {
         case .small:
-            return 4
+            return .padding3XS
         case .medium:
-            return 6
+            return .padding2XS
         case .large:
-            return 8
+            return .paddingXS
         }
     }
     
@@ -294,11 +294,11 @@ public struct FDataCell: View {
     private func getLabelsPadding() -> CGFloat {
         switch size {
         case .small:
-            return 4
+            return .padding3XS
         case .medium:
-            return 6
+            return .padding2XS
         case .large:
-            return 8
+            return .paddingXS
         }
     }
     
@@ -309,20 +309,20 @@ public struct FDataCell: View {
         case .fillContainer:
             switch size {
             case .small:
-                return 0
+                return .paddingNone
             case .medium:
-                return 0
+                return .paddingNone
             case .large:
-                return 0
+                return .paddingNone
             }
         case .hugContents:
             switch size {
             case .small:
-                return 8
+                return .paddingXS
             case .medium:
-                return 10
+                return .paddingS
             case .large:
-                return 12
+                return .paddingM
             }
         }
     }
@@ -332,11 +332,11 @@ public struct FDataCell: View {
     private func getVerticalPaddings() -> CGFloat {
         switch size {
         case .small:
-            return 6
+            return .padding2XS
         case .medium:
-            return 8
+            return .paddingXS
         case .large:
-            return 10
+            return .paddingS
         }
     }
     
@@ -345,11 +345,11 @@ public struct FDataCell: View {
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .small:
-            return 4
+            return .radius4XS
         case .medium:
-            return 5
+            return .radius3XS
         case .large:
-            return 6
+            return .radius2XS
         }
     }
     

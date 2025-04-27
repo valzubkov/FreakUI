@@ -43,42 +43,26 @@ public struct FViewLayout<Content: View>: View {
     private let heirarchy: FViewLayoutHierarchy
     private let title: String
     private let content: Content
-    private let refresh: (() -> Void)?
     
     public init(
         hierarchy: FViewLayoutHierarchy,
         title: String,
-        @ViewBuilder content: () -> Content,
-        refresh: (() -> Void)? = nil
+        @ViewBuilder content: () -> Content
     ) {
         self.heirarchy = hierarchy
         self.title = title
         self.content = content()
-        self.refresh = refresh
     }
     
     @ViewBuilder
     private var contentPlacement: some View {
         switch heirarchy {
         case .parent:
-            VStack {
-                ZStack {
-                    Color.primaryBackground.ignoresSafeArea(.all)
-                    
-                    if let refresh {
-                        ScrollView {
-                            content
-                            Spacer()
-                        }
-                        .refreshable {
-                            refresh()
-                        }
-                    } else {
-                        ScrollView {
-                            content
-                            Spacer()
-                        }
-                    }
+            ZStack {
+                Color.primaryBackground.ignoresSafeArea(.all)
+                
+                VStack {
+                    content
                 }
             }
             .navigationTitle(title)
@@ -94,8 +78,8 @@ public struct FViewLayout<Content: View>: View {
                     type: .plain,
                     size: .medium,
                     uppercased: false,
-                    color: .primaryAccent,
-                    label: title
+                    label: title,
+                    labelColor: .primaryAccent
                 )
                 content
             }
@@ -114,7 +98,7 @@ public struct AsPopUp: ViewModifier {
     
     public func body(content: Content) -> some View {
         content
-            .paddings(left: 72, right: 72, top: 32, bottom: 48)
+            .paddings(left: .paddingFixed72, right: .paddingFixed72, top: .paddingFixed32, bottom: .paddingFixed48)
     }
 }
 

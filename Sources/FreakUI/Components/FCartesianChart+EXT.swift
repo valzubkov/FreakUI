@@ -92,11 +92,11 @@ public struct FCartesianChart: ViewModifier {
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .large:
-            return 8
+            return .radiusXS
         case .medium:
-            return 6
+            return .radius2XS
         case .small:
-            return 4
+            return .radius3XS
         }
     }
     
@@ -105,11 +105,11 @@ public struct FCartesianChart: ViewModifier {
     private func getVerticalXLabelSpacing() -> CGFloat {
         switch size {
         case .large:
-            return 2
+            return .padding4XS
         case .medium:
-            return 1
+            return .paddingFixed1
         case .small:
-            return 0
+            return .paddingNone
         }
     }
     
@@ -118,11 +118,11 @@ public struct FCartesianChart: ViewModifier {
     private func getVerticalYLabelSpacing() -> CGFloat {
         switch size {
         case .large:
-            return 8
+            return .paddingXS
         case .medium:
-            return 10
+            return .paddingS
         case .small:
-            return 12
+            return .paddingM
         }
     }
     
@@ -131,11 +131,11 @@ public struct FCartesianChart: ViewModifier {
     private func getHorizontalYLabelSpacing() -> CGFloat {
         switch size {
         case .large:
-            return 4
+            return .padding3XS
         case .medium:
-            return 2
+            return .padding4XS
         case .small:
-            return 0
+            return .paddingNone
         }
     }
     

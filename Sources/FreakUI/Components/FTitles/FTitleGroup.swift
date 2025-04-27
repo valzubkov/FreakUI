@@ -17,6 +17,22 @@ public enum FTitleGroupSize {
     case medium
 }
 
+/// Group of title and subtitle with 2 types and 2 sizes
+///
+/// ``FTitleGroupType``:
+/// - plain, withNavigation
+///
+/// ``FTitleGroupSize``:
+/// - large, medium
+///
+/// ```swift
+/// FTitleGroup(
+///    type: .plain,
+///    size: .medium,
+///    titleLabel: ""Title,
+///    subtitleLabel: "Subtitle",
+/// )
+///```
 public struct FTitleGroup: View {
     private let type: FTitleGroupType
     private let size: FTitleGroupSize
@@ -35,90 +51,89 @@ public struct FTitleGroup: View {
         self.subtitleLabel = subtitleLabel
     }
     
-    @ViewBuilder
-    private var content: some View {
+    /// Defines verticval padding size based on ``FTitleGroupSize``
+    /// - Returns: ``CGFloat``
+    private func getVerticalPadding() -> CGFloat {
         switch type {
         case .plain:
             switch size {
             case .large:
-                VStack(spacing: 6) {
-                    FTitle(
-                        style: .title,
-                        type: .plain,
-                        size: .large,
-                        uppercased: false,
-                        color: .primaryFont,
-                        label: titleLabel
-                    )
-                    FTitle(
-                        style: .subtitle,
-                        type: .plain,
-                        size: .medium,
-                        uppercased: false,
-                        color: .secondaryFont,
-                        label: subtitleLabel
-                    )
-                }
+                return .padding3XS
             case .medium:
-                VStack(spacing: 4) {
-                    FTitle(
-                        style: .title,
-                        type: .plain,
-                        size: .medium,
-                        uppercased: false,
-                        color: .primaryFont,
-                        label: titleLabel
-                    )
-                    FTitle(
-                        style: .subtitle,
-                        type: .plain,
-                        size: .small,
-                        uppercased: false,
-                        color: .secondaryFont,
-                        label: subtitleLabel
-                    )
-                }
+                return .padding4XS
             }
         case .withNavigation:
             switch size {
             case .large:
-                VStack(spacing: 4) {
-                    FTitle(
-                        style: .title,
-                        type: .withNavigation,
-                        size: .large,
-                        uppercased: false,
-                        color: .primaryFont,
-                        label: titleLabel
-                    )
-                    FTitle(
-                        style: .subtitle,
-                        type: .plain,
-                        size: .medium,
-                        uppercased: false,
-                        color: .secondaryFont,
-                        label: subtitleLabel
-                    )
-                }
+                return .padding3XS
             case .medium:
-                VStack(spacing: 2) {
-                    FTitle(
-                        style: .title,
-                        type: .withNavigation,
-                        size: .medium,
-                        uppercased: false,
-                        color: .primaryFont,
-                        label: titleLabel
-                    )
-                    FTitle(
-                        style: .subtitle,
-                        type: .plain,
-                        size: .small,
-                        uppercased: false,
-                        color: .secondaryFont,
-                        label: subtitleLabel
-                    )
-                }
+                return .padding4XS
+            }
+        }
+    }
+    
+    /// Defines ``FTitle`` size for ``titleLabel`` based on ``FTitleGroupSize``
+    /// - Returns: ``FTitleSize``
+    private func getTitleSize() -> FTitleSize {
+        switch size {
+        case .large:
+            return .large
+        case .medium:
+            return .medium
+        }
+    }
+    
+    /// Defines ``FTitle`` size for ``subtitleLabel`` based on ``FTitleGroupSize``
+    /// - Returns: ``FTitleSize``
+    private func getSubtitleSize() -> FTitleSize {
+        switch size {
+        case .large:
+            return .medium
+        case .medium:
+            return .small
+        }
+    }
+    
+    @ViewBuilder
+    private var content: some View {
+        switch type {
+        case .plain:
+            VStack(spacing: getVerticalPadding()) {
+                FTitle(
+                    style: .title,
+                    type: .plain,
+                    size: getTitleSize(),
+                    uppercased: false,
+                    label: titleLabel,
+                    labelColor: .primaryFont
+                )
+                FTitle(
+                    style: .subtitle,
+                    type: .plain,
+                    size: getSubtitleSize(),
+                    uppercased: false,
+                    label: subtitleLabel,
+                    labelColor: .secondaryFont
+                )
+            }
+        case .withNavigation:
+            VStack(spacing: getVerticalPadding()) {
+                FTitle(
+                    style: .title,
+                    type: .withNavigation,
+                    size: getTitleSize(),
+                    uppercased: false,
+                    label: titleLabel,
+                    labelColor: .primaryFont
+                )
+                FTitle(
+                    style: .subtitle,
+                    type: .plain,
+                    size: getSubtitleSize(),
+                    uppercased: false,
+                    label: subtitleLabel,
+                    labelColor: .secondaryFont
+                )
             }
         }
     }

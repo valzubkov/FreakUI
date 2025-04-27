@@ -333,15 +333,15 @@ public struct FButtonLabel: View {
     }
     
     /// Defines the corner radius based on ``FButtonSize``
-    /// - Returns: ``CGFloat``
+    /// - Returns:``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .small:
-            return 2
+            return .radius4XS
         case .medium:
-            return 4
+            return .radius3XS
         case .large:
-            return 6
+            return .radius2XS
         }
     }
     
@@ -350,11 +350,11 @@ public struct FButtonLabel: View {
     private func getHeight() -> CGFloat {
         switch size {
         case .small:
-            return 26
+            return .heightS
         case .medium:
-            return 34
+            return .heightM
         case .large:
-            return 48
+            return .heightL
         }
     }
     
@@ -363,11 +363,11 @@ public struct FButtonLabel: View {
     private func getGap() -> CGFloat {
         switch size {
         case .small:
-            return 4
+            return .padding3XS
         case .medium:
-            return 6
+            return .padding2XS
         case .large:
-            return 8
+            return .paddingXS
         }
     }
     

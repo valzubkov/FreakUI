@@ -308,11 +308,11 @@ public struct FDashboardCell: View {
     private func getLabelPadding() -> CGFloat {
         switch size {
         case .large:
-            return 6
+            return .padding2XS
         case .medium:
-            return 5
+            return .padding3XS
         case .small:
-            return 4
+            return .padding4XS
         }
     }
     
@@ -321,11 +321,11 @@ public struct FDashboardCell: View {
     private func getMainPadding() -> CGFloat {
         switch size {
         case .large:
-            return 10
+            return .paddingS
         case .medium:
-            return 8
+            return .paddingXS
         case .small:
-            return 6
+            return .padding2XS
         }
     }
     
@@ -369,11 +369,11 @@ public struct FDashboardCell: View {
     private func getHorizontalCellPaddings() -> CGFloat {
         switch size {
         case .large:
-            return 6
+            return .padding2XS
         case .medium:
-            return 5
+            return .padding3XS
         case .small:
-            return 4
+            return .padding4XS
         }
     }
     
@@ -395,11 +395,11 @@ public struct FDashboardCell: View {
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .large:
-            return 4
+            return .radius2XS
         case .medium:
-            return 3
+            return .radius3XS
         case .small:
-            return 2
+            return .radius4XS
         }
     }
     

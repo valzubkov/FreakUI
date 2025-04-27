@@ -151,11 +151,11 @@ public struct FTag: View {
     private func getHorizontalPaddings() -> CGFloat {
         switch size {
         case .large:
-            return 14
+            return .paddingL
         case .medium:
-            return 12
+            return .paddingM
         case .small:
-            return 10
+            return .paddingS
         }
     }
     
@@ -164,11 +164,11 @@ public struct FTag: View {
     private func getVerticalPaddings() -> CGFloat {
         switch size {
         case .large:
-            return 6
+            return .padding2XS
         case .medium:
-            return 4
+            return .padding3XS
         case .small:
-            return 2
+            return .padding4XS
         }
     }
     
@@ -177,11 +177,11 @@ public struct FTag: View {
     private func getGap() -> CGFloat {
         switch size {
         case .large:
-            return 8
+            return .paddingS
         case .medium:
-            return 7
+            return .paddingXS
         case .small:
-            return 6
+            return .padding2XS
         }
     }
     
@@ -190,11 +190,11 @@ public struct FTag: View {
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .large:
-            return 6
+            return .radius2XS
         case .medium:
-            return 4
+            return .radius3XS
         case .small:
-            return 2
+            return .radius4XS
         }
     }
     

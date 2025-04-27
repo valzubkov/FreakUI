@@ -21,8 +21,8 @@ public struct TableHeading: View {
                         type: .plain,
                         size: .medium,
                         uppercased: false,
-                        color: .primaryAccent,
-                        label: "Category"
+                        label: "Category",
+                        labelColor: .primaryAccent
                     )
                     .paddings(left: 8, right: 0, top: 0, bottom: 0)
                     .frame(height: 45.0)
@@ -35,8 +35,8 @@ public struct TableHeading: View {
                         type: .plain,
                         size: .medium,
                         uppercased: false,
-                        color: .primaryAccent,
-                        label: "Name"
+                        label: "Name",
+                        labelColor: .primaryAccent
                     )
                     .paddings(left: 8, right: 0, top: 0, bottom: 0)
                     .frame(height: 45.0)
@@ -49,8 +49,8 @@ public struct TableHeading: View {
                         type: .plain,
                         size: .medium,
                         uppercased: false,
-                        color: .primaryAccent,
-                        label: "Price"
+                        label: "Price",
+                        labelColor: .primaryAccent
                     )
                     .paddings(left: 8, right: 0, top: 0, bottom: 0)
                     .frame(height: 45.0)
@@ -63,8 +63,8 @@ public struct TableHeading: View {
                         type: .plain,
                         size: .medium,
                         uppercased: false,
-                        color: .primaryAccent,
-                        label: "Date"
+                        label: "Date",
+                        labelColor: .primaryAccent
                     )
                     .paddings(left: 8, right: 0, top: 0, bottom: 0)
                     .frame(height: 45.0)

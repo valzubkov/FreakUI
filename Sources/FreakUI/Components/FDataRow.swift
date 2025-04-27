@@ -190,24 +190,24 @@ public struct FDataRow: View {
         case .fillContainer:
             switch size {
             case .extraSmall:
-                return 0
+                return .paddingNone
             case .small:
-                return 0
+                return .paddingNone
             case .medium:
-                return 0
+                return .paddingNone
             case .large:
-                return 0
+                return .paddingNone
             }
         case .hugContents:
             switch size {
             case .extraSmall:
-                return 6
+                return .paddingXS
             case .small:
-                return 8
+                return .paddingS
             case .medium:
-                return 12
+                return .paddingM
             case .large:
-                return 16
+                return .paddingL
             }
         }
     }
@@ -217,13 +217,13 @@ public struct FDataRow: View {
     private func getCaptionPadding() -> CGFloat {
         switch size {
         case .extraSmall:
-            return 2
+            return .padding4XS
         case .small:
-            return 3
+            return .padding3XS
         case .medium:
-            return 4
+            return .padding2XS
         case .large:
-            return 5
+            return .paddingXS
         }
     }
     
@@ -234,24 +234,24 @@ public struct FDataRow: View {
         case .plain:
             switch size {
             case .extraSmall:
-                return 0
+                return .paddingNone
             case .small:
-                return 0
+                return .paddingNone
             case .medium:
-                return 0
+                return .paddingNone
             case .large:
-                return 0
+                return .paddingNone
             }
         case .card:
             switch size {
             case .extraSmall:
-                return 2
+                return .padding4XS
             case .small:
-                return 4
+                return .padding3XS
             case .medium:
-                return 6
+                return .padding2XS
             case .large:
-                return 8
+                return .paddingXS
             }
         }
     }
@@ -263,24 +263,24 @@ public struct FDataRow: View {
         case .plain:
             switch size {
             case .extraSmall:
-                return 0
+                return .paddingNone
             case .small:
-                return 0
+                return .paddingNone
             case .medium:
-                return 0
+                return .paddingNone
             case .large:
-                return 0
+                return .paddingNone
             }
         case .card:
             switch size {
             case .extraSmall:
-                return 2
+                return .padding4XS
             case .small:
-                return 4
+                return .padding3XS
             case .medium:
-                return 6
+                return .padding2XS
             case .large:
-                return 8
+                return .paddingXS
             }
         }
     }
@@ -290,13 +290,13 @@ public struct FDataRow: View {
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .extraSmall:
-            return 2
+            return .radius4XS
         case .small:
-            return 4
+            return .radius3XS
         case .medium:
-            return 5
+            return .radius2XS
         case .large:
-            return 6
+            return .radiusXS
         }
     }
     

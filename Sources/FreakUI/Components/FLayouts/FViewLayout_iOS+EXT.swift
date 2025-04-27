@@ -22,9 +22,6 @@ public enum FViewLayoutHierarchy {
 ///
 /// Choose ``.parent`` for main views, it can be easily wrapped with  ``NavigationStack``. Choose ``.child`` for views, which are accessed form parent view. Choose ``.sheet`` for sheet views.
 ///
-/// > Note:
-/// Refresh is optional.
-///
 /// ```swift
 /// NavigationStack(path: $path) {
 ///  FViewLayout(
@@ -45,44 +42,28 @@ public struct FViewLayout<Content: View>: View {
     private let title: String
     private let displayMode: NavigationBarItem.TitleDisplayMode
     private let content: Content
-    private let refresh: (() -> Void)?
     
     public init(
         hierarchy: FViewLayoutHierarchy,
         title: String,
         displayMode: NavigationBarItem.TitleDisplayMode,
-        @ViewBuilder content: () -> Content,
-        refresh: (() -> Void)? = nil
+        @ViewBuilder content: () -> Content
     ) {
         self.heirarchy = hierarchy
         self.title = title
         self.displayMode = displayMode
         self.content = content()
-        self.refresh = refresh
     }
     
     @ViewBuilder
     private var contentPlacement: some View {
         switch heirarchy {
         case .parent:
-            VStack {
-                ZStack {
-                    Color.primaryBackground.ignoresSafeArea(.all)
-                    
-                    if let refresh {
-                        ScrollView {
-                            content
-                            Spacer()
-                        }
-                        .refreshable {
-                            refresh()
-                        }
-                    } else {
-                        ScrollView {
-                            content
-                            Spacer()
-                        }
-                    }
+            ZStack {
+                Color.primaryBackground.ignoresSafeArea(.all)
+                
+                VStack {
+                    content
                 }
             }
             .navigationBarParentView(title: title, displayMode: displayMode)
@@ -95,7 +76,6 @@ public struct FViewLayout<Content: View>: View {
             NavigationView {
                 VStack {
                     content
-                    Spacer()
                 }
                 .navigationBarSheetView(title: title, displayMode: displayMode)
             }

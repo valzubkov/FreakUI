@@ -232,11 +232,11 @@ public struct FDataLabel: View {
     private func getLabelPadding() -> CGFloat {
         switch size {
         case .large:
-            return 8
+            return .paddingXS
         case .medium:
-            return 6
+            return .padding2XS
         case .small:
-            return 4
+            return .padding3XS
         }
     }
     
@@ -263,11 +263,11 @@ public struct FDataLabel: View {
     private func getCaptionPadding() -> CGFloat {
         switch size {
         case .large:
-            return 8
+            return .paddingXS
         case .medium:
-            return 6
+            return .padding2XS
         case .small:
-            return 4
+            return .padding4XS
         }
     }
     
@@ -278,20 +278,20 @@ public struct FDataLabel: View {
         case .fillContainer:
             switch size {
             case .large:
-                return 0
+                return .paddingNone
             case .medium:
-                return 0
+                return .paddingNone
             case .small:
-                return 0
+                return .paddingNone
             }
         case .hugContents:
             switch size {
             case .large:
-                return 12
+                return .paddingM
             case .medium:
-                return 10
+                return .paddingS
             case .small:
-                return 8
+                return .paddingXS
             }
         }
     }
@@ -301,11 +301,11 @@ public struct FDataLabel: View {
     private func getVerticalPaddings() -> CGFloat {
         switch size {
         case .large:
-            return 8
+            return .paddingXS
         case .medium:
-            return 6
+            return .padding2XS
         case .small:
-            return 4
+            return .padding3XS
         }
     }
     
@@ -314,11 +314,11 @@ public struct FDataLabel: View {
     private func getCornerRadiusPaddings() -> CGFloat {
         switch size {
         case .large:
-            return 6
+            return .padding2XS
         case .medium:
-            return 5
+            return .padding3XS
         case .small:
-            return 4
+            return .padding4XS
         }
     }
 

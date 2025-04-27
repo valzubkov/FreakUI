@@ -387,16 +387,16 @@ public struct FTableCell: View {
         case .left, .center, .right:
             switch size {
             case .large:
-                return 6
+                return .paddingXS
             case .medium:
-                return 5
+                return .padding2XS
             case .small:
-                return 4
+                return .padding3XS
             case .extraSmall:
-                return 2
+                return .padding4XS
             }
         case .balanced:
-            return 0
+            return .paddingNone
         }
     }
     
@@ -405,13 +405,13 @@ public struct FTableCell: View {
     private func getHorizontalPaddings() -> CGFloat {
         switch size {
         case .large:
-            return 12
+            return .paddingM
         case .medium:
-            return 10
+            return .paddingS
         case .small:
-            return 8
+            return .paddingXS
         case .extraSmall:
-            return 4
+            return .padding2XS
         }
     }
     
@@ -422,24 +422,24 @@ public struct FTableCell: View {
         case .plain:
             switch size {
             case .large:
-                return 0
+                return .radiusNone
             case .medium:
-                return 0
+                return .radiusNone
             case .small:
-                return 0
+                return .radiusNone
             case .extraSmall:
-                return 0
+                return .radiusNone
             }
         case .card:
             switch size {
             case .large:
-                return 5
+                return .radiusXS
             case .medium:
-                return 4
+                return .radius2XS
             case .small:
-                return 3
+                return .radius3XS
             case .extraSmall:
-                return 2
+                return .radius4XS
             }
         }
     }

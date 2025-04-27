@@ -114,8 +114,8 @@ public struct FSection<Content: View>: View {
                     type: .withNavigation,
                     size: .medium,
                     uppercased: false,
-                    color: .primaryFont,
-                    label: title
+                    label: title,
+                    labelColor: .primaryFont
                 )
             } else {
                 FTitle(
@@ -123,8 +123,8 @@ public struct FSection<Content: View>: View {
                     type: .plain,
                     size: .medium,
                     uppercased: false,
-                    color: .primaryFont,
-                    label: title
+                    label: title,
+                    labelColor: .primaryFont
                 )
             }
         case .titleAndSubtitle:
@@ -135,8 +135,8 @@ public struct FSection<Content: View>: View {
                         type: .withNavigation,
                         size: .medium,
                         uppercased: false,
-                        color: .primaryFont,
-                        label: title
+                        label: title,
+                        labelColor: .primaryFont
                     )
                 } else {
                     FTitle(
@@ -144,8 +144,8 @@ public struct FSection<Content: View>: View {
                         type: .plain,
                         size: .medium,
                         uppercased: false,
-                        color: .primaryFont,
-                        label: title
+                        label: title,
+                        labelColor: .primaryFont
                     )
                 }
                 FTitle(
@@ -153,8 +153,8 @@ public struct FSection<Content: View>: View {
                     type: .plain,
                     size: .small,
                     uppercased: false,
-                    color: .secondaryFont,
-                    label: subtitle ?? ""
+                    label: subtitle ?? "",
+                    labelColor: .primaryFont
                 )
             }
         case .label:
@@ -164,8 +164,8 @@ public struct FSection<Content: View>: View {
                     type: .withNavigation,
                     size: .medium,
                     uppercased: true,
-                    color: .primaryFont,
-                    label: title
+                    label: title,
+                    labelColor: .primaryFont
                 )
             } else {
                 FTitle(
@@ -173,8 +173,8 @@ public struct FSection<Content: View>: View {
                     type: .plain,
                     size: .medium,
                     uppercased: true,
-                    color: .primaryFont,
-                    label: title
+                    label: title,
+                    labelColor: .primaryFont
                 )
             }
         }
@@ -201,7 +201,7 @@ public struct FSection<Content: View>: View {
         if isHorizontalScroll {
             VStack(spacing: spacing) {
                 heading
-                    .paddings(left: 16, right: 0, top: 0, bottom: 0)
+                    .paddings(left: .paddingStandard, right: .paddingNone, top: .paddingNone, bottom: .paddingNone)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack {
                         content
@@ -209,7 +209,7 @@ public struct FSection<Content: View>: View {
                     .scrollTargetLayout()
                 }
                 .scrollClipDisabled()
-                .contentMargins(.horizontal, 16.0, for: .scrollContent)
+                .contentMargins(.horizontal, .paddingStandard, for: .scrollContent)
                 .scrollTargetBehavior(.viewAligned)
             }
         } else {

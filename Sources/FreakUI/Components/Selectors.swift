@@ -82,11 +82,11 @@ public struct FSelector: View {
     private func getGap() -> CGFloat {
         switch size {
         case .small:
-            return 4
+            return .padding3XS
         case .medium:
-            return 6
+            return .padding2XS
         case .large:
-            return 8
+            return .paddingXS
         }
     }
     
