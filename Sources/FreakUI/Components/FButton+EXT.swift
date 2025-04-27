@@ -349,11 +349,11 @@ public struct FButtonLabel: View {
     private func getVerticalPaddings() -> CGFloat {
         switch size {
         case .large:
-            return .paddingS
+            return .paddingL
         case .medium:
-            return .paddingXS
+            return .paddingS
         case .small:
-            return .padding2XS
+            return .padding3XS
         }
     }
     
