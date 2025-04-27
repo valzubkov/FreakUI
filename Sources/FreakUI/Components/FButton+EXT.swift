@@ -331,19 +331,6 @@ public struct FButtonLabel: View {
         }
     }
     
-//    /// Defines the height based on ``FButtonSize``
-//    /// - Returns: ``CGFloat``
-//    private func getHeight() -> CGFloat {
-//        switch size {
-//        case .small:
-//            return .height2XS
-//        case .medium:
-//            return .heightM
-//        case .large:
-//            return .height2XL
-//        }
-//    }
-    
     /// Defines the spacing between icon and title based on ``FButtonSize``
     /// - Returns: ``CGFloat``
     private func getGap() -> CGFloat {
@@ -362,11 +349,11 @@ public struct FButtonLabel: View {
     private func getVerticalPaddings() -> CGFloat {
         switch size {
         case .large:
-            return .padding2XS
+            return .paddingS
         case .medium:
-            return .padding3XS
+            return .paddingXS
         case .small:
-            return .padding4XS
+            return .padding2XS
         }
     }
     
