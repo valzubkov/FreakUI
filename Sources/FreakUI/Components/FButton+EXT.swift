@@ -353,7 +353,7 @@ public struct FButtonLabel: View {
         case .medium:
             return .paddingS
         case .small:
-            return .padding3XS
+            return .padding4XS
         }
     }
     
