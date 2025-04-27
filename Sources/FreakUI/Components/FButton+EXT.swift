@@ -98,21 +98,21 @@ public struct FButtonModifier: ViewModifier {
     @Environment(\.isEnabled) private var isEnabled: Bool
     
     private let style: FButtonStyle
-    private let height: CGFloat
     private let paddings: CGFloat
+    private let verticalPaddings: CGFloat
     private let cornerRadius: CGFloat
     private let customColor: Color?
     
     public init(
         style: FButtonStyle,
-        height: CGFloat,
         paddings: CGFloat,
+        verticalPaddings: CGFloat,
         cornerRadius: CGFloat,
         customColor: Color? = nil
     ) {
         self.style = style
-        self.height = height
         self.paddings = paddings
+        self.verticalPaddings = verticalPaddings
         self.cornerRadius = cornerRadius
         self.customColor = customColor
     }
@@ -120,7 +120,6 @@ public struct FButtonModifier: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .paddings(left: paddings, right: paddings, top: 0, bottom: 0)
-            .frame(height: height)
             .background(backgroundForStyle)
             .foregroundStyle(foregroundForStyle)
             .cornerRadius(cornerRadius)
@@ -260,15 +259,15 @@ extension View {
     ///   - customColor: ``Color``
     public func fButtonModifier(
         style: FButtonStyle,
-        height: CGFloat,
         paddings: CGFloat,
+        verticalPaddings: CGFloat,
         cornerRadius: CGFloat,
         customColor: Color? = nil
     ) -> some View {
         modifier(FButtonModifier(
             style: style,
-            height: height,
             paddings: paddings,
+            verticalPaddings: verticalPaddings,
             cornerRadius: cornerRadius,
             customColor: customColor
         ))
@@ -332,31 +331,18 @@ public struct FButtonLabel: View {
         }
     }
     
-    /// Defines the corner radius based on ``FButtonSize``
-    /// - Returns:``CGFloat``
-    private func getCornerRadius() -> CGFloat {
-        switch size {
-        case .small:
-            return .radius4XS
-        case .medium:
-            return .radius3XS
-        case .large:
-            return .radius2XS
-        }
-    }
-    
-    /// Defines the height based on ``FButtonSize``
-    /// - Returns: ``CGFloat``
-    private func getHeight() -> CGFloat {
-        switch size {
-        case .small:
-            return .height2XS
-        case .medium:
-            return .heightM
-        case .large:
-            return .height2XL
-        }
-    }
+//    /// Defines the height based on ``FButtonSize``
+//    /// - Returns: ``CGFloat``
+//    private func getHeight() -> CGFloat {
+//        switch size {
+//        case .small:
+//            return .height2XS
+//        case .medium:
+//            return .heightM
+//        case .large:
+//            return .height2XL
+//        }
+//    }
     
     /// Defines the spacing between icon and title based on ``FButtonSize``
     /// - Returns: ``CGFloat``
@@ -368,6 +354,32 @@ public struct FButtonLabel: View {
             return .padding2XS
         case .large:
             return .paddingXS
+        }
+    }
+    
+    /// Defines the vertical padding based on ``FButtonSize``
+    /// - Returns: ``CGFloat``
+    private func getVerticalPaddings() -> CGFloat {
+        switch size {
+        case .large:
+            return .padding2XS
+        case .medium:
+            return .padding3XS
+        case .small:
+            return .padding4XS
+        }
+    }
+    
+    /// Defines the corner radius based on ``FButtonSize``
+    /// - Returns:``CGFloat``
+    private func getCornerRadius() -> CGFloat {
+        switch size {
+        case .small:
+            return .radius4XS
+        case .medium:
+            return .radius3XS
+        case .large:
+            return .radius2XS
         }
     }
     
@@ -394,8 +406,8 @@ public struct FButtonLabel: View {
         }
         .fButtonModifier(
             style: style,
-            height: getHeight(),
             paddings: paddings,
+            verticalPaddings: getVerticalPaddings(),
             cornerRadius: getCornerRadius(),
             customColor: customColor
         )
