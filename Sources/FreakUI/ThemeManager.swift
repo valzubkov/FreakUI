@@ -61,7 +61,6 @@ extension ThemeManager {
         guard isValidHex(theme.lightAccentHex),
               isValidHex(theme.darkAccentHex) else {
             
-            print("--------------------------------")
             print("----------- FreakUI ------------")
             print("⚠️ Problem              : String HEX values provided for accent colors are invalid (\(theme.lightAccentHex), \(theme.darkAccentHex))")
             print("✅ Temporary solution   : Default accent colors from FreakUI library are being used.")
