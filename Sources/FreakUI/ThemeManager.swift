@@ -65,7 +65,7 @@ extension ThemeManager {
             print("----------- FreakUI ------------")
             print("⚠️ Problem              : String HEX values provided for accent colors are invalid (\(theme.lightAccentHex), \(theme.darkAccentHex))")
             print("✅ Temporary solution   : Default accent colors from FreakUI library are being used.")
-            print("💡 What to do           : Provide correct String HEX values for accent color (format: #RRGGBB or #RGB).")
+            print("💡 What to do           : Provide correct String HEX values for accent colors (format: #RRGGBB or #RGB).")
             print("--------------------------------")
             
             return
