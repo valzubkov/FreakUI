@@ -311,7 +311,7 @@ public struct FDataLabel: View {
     
     /// Defines the corner radius for ``.card`` and ``.block`` styles of ``FDataLabelStyle`` based on ``FDataLabelSize``
     /// - Returns: ``CGFloat``
-    private func getCornerRadiusPaddings() -> CGFloat {
+    private func getCornerRadius() -> CGFloat {
         switch size {
         case .large:
             return .padding2XS
@@ -413,31 +413,31 @@ public struct FDataLabel: View {
         case .block:
             if let backgroundColor {
                 content
-                    .frame(height: height)
                     .asBlock(
                         topPadding: getVerticalPaddings(),
                         leftPadding: getHorizontalPaddings(),
                         rightPadding: getHorizontalPaddings(),
                         bottomPadding: getVerticalPaddings(),
-                        cornerRadius: getCornerRadiusPaddings(),
+                        cornerRadius: getCornerRadius(),
                         backgroundColor: backgroundColor,
                         strokeColor: .clear,
                         lineWidth: 0
                     )
+                    .frame(height: height)
             }
         case .card:
             if let backgroundColor {
                 content
-                    .frame(height: height)
                     .asCard(
                         topPadding: getVerticalPaddings(),
                         leftPadding: getHorizontalPaddings(),
                         rightPadding: getHorizontalPaddings(),
                         bottomPadding: getVerticalPaddings(),
-                        cornerRadius: getCornerRadiusPaddings(),
+                        cornerRadius: getCornerRadius(),
                         backgroundColor: backgroundColor,
                         shadowOpacity: 0.1
                     )
+                    .frame(height: height)
             }
         }
     }
