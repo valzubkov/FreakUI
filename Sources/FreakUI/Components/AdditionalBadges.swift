@@ -17,7 +17,7 @@ public struct BigCheckmark: View {
                 .foregroundStyle(.white)
         }
         .frame(width: 70, height: 70)
-        .background(.greenFont)
+        .background(.primaryGreen)
         .cornerRadius(70)
     }
 }
@@ -32,7 +32,7 @@ public struct BigXmark: View {
                 .foregroundStyle(.white)
         }
         .frame(width: 70, height: 70)
-        .background(.redFont)
+        .background(.primaryRed)
         .cornerRadius(70)
     }
 }

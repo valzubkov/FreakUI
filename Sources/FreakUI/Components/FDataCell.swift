@@ -397,8 +397,7 @@ public struct FDataCell: View {
                     cornerRadius: getCornerRadius(),
                     backgroundColor: backgroundColor,
                     strokeColor: .clear,
-                    lineWidth: 0,
-                    strokeSides: [.all]
+                    lineWidth: 0
                 )
         case .card:
             cellContent

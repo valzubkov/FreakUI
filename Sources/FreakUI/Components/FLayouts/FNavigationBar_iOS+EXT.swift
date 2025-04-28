@@ -11,7 +11,7 @@ import SwiftUI
 
 /// Custom navigation bar
 ///
-/// Allows to apply background and foreground colors for navigation bar title, tint color for actions and define separator visibility
+/// Allows to apply background and foreground colors for navigation bar title, tint color for actions, and define separator visibility
 public struct NavigationBarModifier: ViewModifier {
     public init(
         backgroundColor: Color = .primaryBackground,

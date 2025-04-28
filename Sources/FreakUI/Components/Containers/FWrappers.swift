@@ -68,8 +68,7 @@ public struct FInfoWrapper: View {
             cornerRadius: 4,
             backgroundColor: .secondaryBackground,
             strokeColor: .clear,
-            lineWidth: 0,
-            strokeSides: [.all]
+            lineWidth: 0
         )
     }
 }

@@ -86,22 +86,22 @@ extension ShapeStyle where Self == AdaptiveColor {
         )
     }
     
-    public static var redFont: Self {
+    public static var primaryGreen: Self {
         AdaptiveColor(
-            light: AccentColors.LightRed,
-            dark: AccentColors.DarkRed
+            light: ThemeManager.shared.lightGreen,
+            dark: ThemeManager.shared.darkGreen
         )
     }
-    public static var greenFont: Self {
+    public static var primaryYellow: Self {
         AdaptiveColor(
-            light: AccentColors.LightGreen,
-            dark: AccentColors.DarkGreen
+            light: ThemeManager.shared.lightYellow,
+            dark: ThemeManager.shared.darkYellow
         )
     }
-    public static var yellowFont: Self {
+    public static var primaryRed: Self {
         AdaptiveColor(
-            light: AccentColors.LightYellow,
-            dark: AccentColors.DarkYellow
+            light: ThemeManager.shared.lightRed,
+            dark: ThemeManager.shared.darkRed
         )
     }
 }
@@ -184,22 +184,22 @@ extension Color {
         )
     }
     
-    public static var redFont: Self {
+    public static var primaryGreen: Self {
         Self (
-            light: AccentColors.LightRed,
-            dark: AccentColors.DarkRed
+            light: ThemeManager.shared.lightGreen,
+            dark: ThemeManager.shared.darkGreen
         )
     }
-    public static var greenFont: Self {
+    public static var primaryYellow: Self {
         Self (
-            light: AccentColors.LightGreen,
-            dark: AccentColors.DarkGreen
+            light: ThemeManager.shared.lightYellow,
+            dark: ThemeManager.shared.darkYellow
         )
     }
-    public static var yellowFont: Self {
+    public static var primaryRed: Self {
         Self (
-            light: AccentColors.LightYellow,
-            dark: AccentColors.DarkYellow
+            light: ThemeManager.shared.lightRed,
+            dark: ThemeManager.shared.darkRed
         )
     }
 }

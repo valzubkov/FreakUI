@@ -42,7 +42,7 @@ public struct SessionStatusIndicator: View {
                     Ellipse()
                         .frame(width: 12, height: 12)
                 }
-                .foregroundStyle(.greenFont)
+                .foregroundStyle(.primaryGreen)
             case .finished:
                 HStack(alignment: .center, spacing: 6) {
                     Text("Finished")
@@ -63,7 +63,7 @@ public struct SessionStatusIndicator: View {
                         .paddings(left: 8, right: 8, top: 4, bottom: 4)
                 }
 //                .cornerRadius(2, corners: .allCorners)
-                .background(.greenFont)
+                .background(.primaryGreen)
             case .finished:
                 HStack {
                     Text("Finished")
@@ -112,11 +112,11 @@ public struct WordStatusIndictor: View {
             case .learned:
                 Image(systemName: "checkmark.seal.fill")
                     .font(.bodyMD)
-                    .foregroundStyle(.greenFont)
+                    .foregroundStyle(.primaryGreen)
             case .difficult:
                 Image(systemName: "exclamationmark.circle.fill")
                     .font(.bodyMD)
-                    .foregroundStyle(.redFont)
+                    .foregroundStyle(.primaryRed)
             }
         case .text:
             switch status {
@@ -127,16 +127,16 @@ public struct WordStatusIndictor: View {
                         .paddings(left: 6, right: 6, top: 2, bottom: 2)
                         .foregroundStyle(.white)
                 }
-                .background(.greenFont)
+                .background(.primaryGreen)
                 .cornerRadius(2)
             case .difficult:
                 HStack {
                     Text("D")
                         .font(.system(size: 10, weight: .semibold, design: .default))
                         .paddings(left: 6, right: 6, top: 2, bottom: 2)
-                        .foregroundStyle(.redFont)
+                        .foregroundStyle(.primaryRed)
                 }
-                .background(.redFont)
+                .background(.primaryRed)
                 .cornerRadius(2)
             }
         }

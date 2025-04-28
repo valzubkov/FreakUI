@@ -418,8 +418,7 @@ public struct FDataLabel: View {
                         cornerRadius: getCornerRadiusPaddings(),
                         backgroundColor: backgroundColor,
                         strokeColor: .clear,
-                        lineWidth: 0,
-                        strokeSides: [.all]
+                        lineWidth: 0
                     )
             }
         case .card:

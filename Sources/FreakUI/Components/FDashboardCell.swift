@@ -666,8 +666,7 @@ public struct FDashboardCell: View {
                     cornerRadius: getCornerRadius(),
                     backgroundColor: backgroundColor,
                     strokeColor: .clear,
-                    lineWidth: 1,
-                    strokeSides: [.all]
+                    lineWidth: 1
                 )
                 .frame(height: height)
         }

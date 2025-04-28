@@ -164,7 +164,7 @@ extension FTableHeaderSizingMode: CaseIterable {
 ///    shortenLabel: false,
 ///    labelColor: .primaryAccent,
 ///    icon: "arrow.up.forward",
-///    iconColor: .greenFont,
+///    iconColor: .primaryGreen,
 ///    width: 120,
 ///    height: 40,
 ///    backgroundColor: .secondaryBackground
@@ -182,7 +182,7 @@ extension FTableHeaderSizingMode: CaseIterable {
 ///    shortenLabel: false,
 ///    labelColor: .primaryFont,
 ///    icon: "arrow.up.forward",
-///    iconColor: .greenFont,
+///    iconColor: .primaryGreen,
 ///    height: 40,
 ///    backgroundColor: .secondaryBackground,
 ///    action: {
