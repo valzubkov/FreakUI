@@ -413,6 +413,7 @@ public struct FDataLabel: View {
         case .block:
             if let backgroundColor {
                 content
+                    .frame(height: height)
                     .asBlock(
                         topPadding: getVerticalPaddings(),
                         leftPadding: getHorizontalPaddings(),
@@ -423,11 +424,11 @@ public struct FDataLabel: View {
                         strokeColor: .clear,
                         lineWidth: 0
                     )
-                    .frame(height: height)
             }
         case .card:
             if let backgroundColor {
                 content
+                    .frame(height: height)
                     .asCard(
                         topPadding: getVerticalPaddings(),
                         leftPadding: getHorizontalPaddings(),
@@ -437,7 +438,6 @@ public struct FDataLabel: View {
                         backgroundColor: backgroundColor,
                         shadowOpacity: 0.1
                     )
-                    .frame(height: height)
             }
         }
     }
