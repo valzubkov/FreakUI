@@ -314,11 +314,11 @@ public struct FDataLabel: View {
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .large:
-            return .padding2XS
+            return .radius2XS
         case .medium:
-            return .padding3XS
+            return .radius3XS
         case .small:
-            return .padding4XS
+            return .radius4XS
         }
     }
 
@@ -419,7 +419,7 @@ public struct FDataLabel: View {
                         leftPadding: getHorizontalPaddings(),
                         rightPadding: getHorizontalPaddings(),
                         bottomPadding: getVerticalPaddings(),
-                        cornerRadius: 120,
+                        cornerRadius: getCornerRadius(),
                         backgroundColor: backgroundColor,
                         strokeColor: .clear,
                         lineWidth: 0
