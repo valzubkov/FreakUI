@@ -341,11 +341,13 @@ public struct FDataLabel: View {
                     Text("\(getValue())")
                         .font(getValueFont())
                         .foregroundStyle(valueColor)
+                        .singleLineLimit()
 
                     if let label {
                         Text(label)
                             .font(getLabelFont())
                             .foregroundStyle(.secondaryFont)
+                            .singleLineLimit()
                     }
                 }
                 
@@ -371,11 +373,13 @@ public struct FDataLabel: View {
                         Text(label)
                             .font(getLabelFont())
                             .foregroundStyle(.secondaryFont)
+                            .singleLineLimit()
                     }
 
                     Text("\(getValue())")
                         .font(getValueFont())
                         .foregroundStyle(valueColor)
+                        .singleLineLimit()
                 }
                 
                 if let icon, let iconColor {
