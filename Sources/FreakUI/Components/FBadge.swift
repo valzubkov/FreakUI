@@ -138,6 +138,7 @@ public struct FBadge: View {
     private let size: FBadgeSize
     private let sizingMode: FBadgeSizingMode
     private let color: Color
+    private let labelColor: Color?
     
     public init(
         label: FValueType,
@@ -146,7 +147,8 @@ public struct FBadge: View {
         style: FBadgeStyle,
         size: FBadgeSize,
         sizingMode: FBadgeSizingMode,
-        color: Color
+        color: Color,
+        labelColor: Color? = nil
     ) {
         self.label = label
         self.shortenLabel = shortenLabel
@@ -155,6 +157,7 @@ public struct FBadge: View {
         self.size = size
         self.sizingMode = sizingMode
         self.color = color
+        self.labelColor = labelColor
     }
     
     /// Defines ``label`` value type based on ``FValueType``
@@ -363,11 +366,17 @@ public struct FBadge: View {
             switch style {
             case .solid:
                 VStack {
-                    Text(firstTwoLettersOfLabel)
-                        .font(getLabelFont())
+                    if let labelColor {
+                        Text(firstTwoLettersOfLabel)
+                            .font(getLabelFont())
+                            .foregroundStyle(labelColor)
+                    } else {
+                        Text(firstTwoLettersOfLabel)
+                            .font(getLabelFont())
+                            .foregroundStyle(.white)
+                    }
                 }
                 .frame(width: getCircleSize(), height: getCircleSize())
-                .foregroundStyle(.white)
                 .background(Color(color))
                 .cornerRadius(50)
             case .outlinedFilled:
@@ -385,14 +394,21 @@ public struct FBadge: View {
             case .solid:
                 VStack {
                     HStack(alignment: .center) {
-                        Text(getLabel())
-                            .font(getLabelFont())
-                            .singleLineLimit()
+                        if let labelColor {
+                            Text(getLabel())
+                                .font(getLabelFont())
+                                .foregroundStyle(labelColor)
+                                .singleLineLimit()
+                        } else {
+                            Text(getLabel())
+                                .font(getLabelFont())
+                                .foregroundStyle(.white)
+                                .singleLineLimit()
+                        }
                         if sizingMode == .fillContainer {
                             Spacer()
                         }
                     }
-                    .foregroundStyle(.white)
                     .paddings(
                         left: getHorizontalPaddings(),
                         right: getHorizontalPaddings(),
