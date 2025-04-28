@@ -419,7 +419,7 @@ public struct FDataLabel: View {
                         leftPadding: getHorizontalPaddings(),
                         rightPadding: getHorizontalPaddings(),
                         bottomPadding: getVerticalPaddings(),
-                        cornerRadius: getCornerRadius(),
+                        cornerRadius: 120,
                         backgroundColor: backgroundColor,
                         strokeColor: .clear,
                         lineWidth: 0
