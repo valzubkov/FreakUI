@@ -7,143 +7,187 @@
 
 import SwiftUI
 
+public enum RadiusScale {
+    case extraSmall
+    case small
+    case medium
+    case large
+    case extraLarge
+}
+
 public extension CGFloat {
-    /// Small: 0, Medium: 0, Large: 0
+    /// XS: 0, S: 0, M: 0, L: 0, XL: 0
     static var radiusNone:        Self {
         switch ThemeManager.shared.radiusScale {
-        case .small, .medium, .large:
+        case .extraSmall, .small, .medium, .large, .extraLarge:
             return 0
         }
     }
     
-    /// Small: 1, Medium: 1, Large: 1
+    /// XS: 1, S: 1, M: 1, L: 1, XL: 1
     static var radiusFixed1:      Self {
         switch ThemeManager.shared.radiusScale {
-        case .small, .medium, .large:
+        case .extraSmall, .small, .medium, .large, .extraLarge:
             return 1
         }
     }
     
-    /// Small: 8, Medium: 16, Large: 24
+    /// XS: 6, S: 8, M: 16, L: 24, XL: 28
     static var radiusStandard:    Self {
         switch ThemeManager.shared.radiusScale {
+        case .extraSmall:
+            return 6
         case .small:
             return 8
         case .medium:
             return 16
         case .large:
             return 24
+        case .extraLarge:
+            return 28
         }
     }
     
-    /// Small: 2, Medium: 4, Large: 6
+    /// XS: 0, S: 2, M: 4, L: 6, XL: 8
     static var radius4XS:         Self {
         switch ThemeManager.shared.radiusScale {
+        case .extraSmall:
+            return 0
         case .small:
             return 2
         case .medium:
             return 4
         case .large:
             return 6
+        case .extraLarge:
+            return 8
         }
     }
-    
-    /// Small: 4, Medium: 6, Large: 8
+
+    /// XS: 2, S: 4, M: 6, L: 8, XL: 10
     static var radius3XS:         Self {
         switch ThemeManager.shared.radiusScale {
+        case .extraSmall:
+            return 2
         case .small:
             return 4
         case .medium:
             return 6
         case .large:
             return 8
+        case .extraLarge:
+            return 10
         }
     }
-    
-    /// Small: 6, Medium: 8, Large: 10
+
+    /// XS: 4, S: 6, M: 8, L: 10, XL: 12
     static var radius2XS:         Self {
         switch ThemeManager.shared.radiusScale {
+        case .extraSmall:
+            return 4
         case .small:
             return 6
         case .medium:
             return 8
         case .large:
             return 10
+        case .extraLarge:
+            return 12
         }
     }
-    
-    /// Small: 8, Medium: 10, Large: 12
+
+    /// XS: 6, S: 8, M: 10, L: 12, XL: 14
     static var radiusXS:          Self {
         switch ThemeManager.shared.radiusScale {
+        case .extraSmall:
+            return 6
         case .small:
             return 8
         case .medium:
             return 10
         case .large:
             return 12
+        case .extraLarge:
+            return 14
         }
     }
-    
-    /// Small: 10, Medium: 12, Large: 14
+
+    /// XS: 8, S: 10, M: 12, L: 14, XL: 16
     static var radiusS:           Self {
         switch ThemeManager.shared.radiusScale {
+        case .extraSmall:
+            return 8
         case .small:
             return 10
         case .medium:
             return 12
         case .large:
             return 14
+        case .extraLarge:
+            return 16
         }
     }
-    
-    /// Small: 12, Medium: 14, Large: 16
+
+    /// XS: 10, S: 12, M: 14, L: 16, XL: 18
     static var radiusM:           Self {
         switch ThemeManager.shared.radiusScale {
+        case .extraSmall:
+            return 10
         case .small:
             return 12
         case .medium:
             return 14
         case .large:
             return 16
+        case .extraLarge:
+            return 18
         }
     }
-    
-    /// Small: 14, Medium: 16, Large: 18
+
+    /// XS: 12, S: 14, M: 16, L: 18, XL: 20
     static var radiusL:           Self {
         switch ThemeManager.shared.radiusScale {
+        case .extraSmall:
+            return 12
         case .small:
             return 14
         case .medium:
             return 16
         case .large:
             return 18
+        case .extraLarge:
+            return 20
         }
     }
-    
-    /// Small: 16, Medium: 18, Large: 20
+
+    /// XS: 14, S: 16, M: 18, L: 20, XL: 22
     static var radiusXL:          Self {
         switch ThemeManager.shared.radiusScale {
+        case .extraSmall:
+            return 14
         case .small:
             return 16
         case .medium:
             return 18
         case .large:
             return 20
+        case .extraLarge:
+            return 22
         }
     }
     
-    /// Small: 32, Medium: 32, Large: 32
+    /// XS: 32, S: 32, M: 32, L: 32, XL: 32
     static var radiusFixed32:     Self {
         switch ThemeManager.shared.radiusScale {
-        case .small, .medium, .large:
+        case .extraSmall, .small, .medium, .large, .extraLarge:
             return 32
         }
     }
     
-    /// Small: 48, Medium: 48, Large: 48
+    /// XS: 48, S: 48, M: 48, L: 48, XL: 48
     static var radiusFixed48:     Self {
         switch ThemeManager.shared.radiusScale {
-        case .small, .medium, .large:
+        case .extraSmall, .small, .medium, .large, .extraLarge:
             return 48
         }
     }

@@ -7,18 +7,6 @@
 
 import SwiftUI
 
-public enum SpacingScale {
-    case small
-    case medium
-    case large
-}
-
-public enum RadiusScale {
-    case small
-    case medium
-    case large
-}
-
 /// Conform your custom theme to this protocol.
 ///
 /// Required parameters:
