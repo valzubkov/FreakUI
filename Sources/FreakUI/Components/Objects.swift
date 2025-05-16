@@ -78,6 +78,14 @@ public struct DiagonalLine: Shape {
 public struct TiledBackground: View {
     private let image: Image
     private let tileSize: CGFloat
+    
+    public init(
+        image: Image,
+        tileSize: CGFloat
+    ) {
+        self.image = image
+        self.tileSize = tileSize
+    }
 
     public var body: some View {
         GeometryReader { geometry in

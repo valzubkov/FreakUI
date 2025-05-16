@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct PoweredByFreakUI: View {
+public struct PoweredByFreakUI: View {
     private var freakUIURL: URL {
         URL(string: "https://freakui.com")!
     }
@@ -32,7 +32,7 @@ struct PoweredByFreakUI: View {
         .foregroundStyle(.white.opacity(0.5))
     }
     
-    var body: some View {
+    public var body: some View {
         poweredByFreakUI
     }
 }
