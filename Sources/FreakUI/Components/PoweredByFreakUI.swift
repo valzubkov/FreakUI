@@ -32,6 +32,8 @@ public struct PoweredByFreakUI: View {
         .foregroundStyle(.white.opacity(0.5))
     }
     
+    public init() {}
+    
     public var body: some View {
         poweredByFreakUI
     }
