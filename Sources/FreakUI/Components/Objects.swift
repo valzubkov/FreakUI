@@ -74,3 +74,28 @@ public struct DiagonalLine: Shape {
         return path
     }
 }
+
+public struct TiledBackground: View {
+    private let image: Image
+    private let tileSize: CGFloat
+
+    public var body: some View {
+        GeometryReader { geometry in
+            let columns = Int(geometry.size.width / tileSize) + 2
+            let rows = Int(geometry.size.height / tileSize) + 2
+
+            ForEach(0..<rows, id: \.self) { row in
+                ForEach(0..<columns, id: \.self) { col in
+                    image
+                        .resizable()
+                        .frame(width: tileSize, height: tileSize)
+                        .position(
+                            x: CGFloat(col) * tileSize + tileSize / 2,
+                            y: CGFloat(row) * tileSize + tileSize / 2
+                        )
+                }
+            }
+        }
+        .ignoresSafeArea()
+    }
+}
