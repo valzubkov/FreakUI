@@ -42,7 +42,20 @@ public enum FViewLayoutHierarchy {
 public struct FViewLayout<Content: View>: View {
     private let heirarchy: FViewLayoutHierarchy
     private let title: String
+    private let closeButton: (() -> Void)?
     private let content: Content
+    
+    public init(
+        hierarchy: FViewLayoutHierarchy,
+        title: String,
+        closeButton: @escaping () -> Void,
+        @ViewBuilder content: () -> Content
+    ) {
+        self.heirarchy = hierarchy
+        self.title = title
+        self.closeButton = closeButton
+        self.content = content()
+    }
     
     public init(
         hierarchy: FViewLayoutHierarchy,
@@ -51,6 +64,7 @@ public struct FViewLayout<Content: View>: View {
     ) {
         self.heirarchy = hierarchy
         self.title = title
+        self.closeButton = nil
         self.content = content()
     }
     
@@ -73,14 +87,27 @@ public struct FViewLayout<Content: View>: View {
             .navigationTitle(title)
         case .popup:
             VStack(alignment: .leading) {
-                FTitle(
-                    style: .title,
-                    type: .plain,
-                    size: .medium,
-                    uppercased: false,
-                    label: title,
-                    labelColor: .primaryAccent
-                )
+                HStack {
+                    FTitle(
+                        style: .title,
+                        type: .plain,
+                        size: .medium,
+                        uppercased: false,
+                        label: title,
+                        labelColor: .primaryAccent
+                    )
+                    if let closeButton {
+                        FButton(
+                            style: .ghost,
+                            size: .large,
+                            sizingMode: .hugContents,
+                            rightIcon: "xmark",
+                            paddings: 0
+                        ) {
+                            closeButton()
+                        }
+                    }
+                }
                 content
             }
             .asPopUp()
