@@ -54,7 +54,9 @@ public struct ToastView: View {
     @ObservedObject private var toastManager = ToastManager.shared
     
     public init() {}
-
+    
+#if os(iOS)
+    
     public var body: some View {
         if toastManager.isDisplayed {
             HStack {
@@ -81,6 +83,36 @@ public struct ToastView: View {
             }
         }
     }
+    
+#elseif os(macOS)
+
+    public var body: some View {
+        if toastManager.isDisplayed {
+            HStack {
+                VStack {
+                    HStack(alignment: .center, spacing: 8) {
+                        Image(systemName: toastManager.icon ?? "checkmark")
+                            .font(.system(size: 14, weight: .black, design: .rounded))
+                            .foregroundStyle(.primaryInvertedFont)
+                        
+                        Text(toastManager.message)
+                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.primaryInvertedFont)
+                    }
+                    .paddings(left: .paddingS, right: .paddingL, top: .padding2XS, bottom: .padding2XS)
+                }
+                .background(.primaryAccent)
+                .cornerRadius(.radius4XS)
+                .offset(x: toastManager.offsetX)
+                
+                Spacer()
+            }
+        }
+    }
+    
+#endif
+
+    
 }
 
 //struct Toast_Previews: PreviewProvider {
