@@ -46,23 +46,22 @@ public struct ToastView: View {
 
     public var body: some View {
         if toastManager.isDisplayed {
-            FPosition(alignment: .toast) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 16)
-                        .frame(width: 240.0, height: 200.0)
-                        .foregroundStyle(.black.opacity(0))
-
-                    VStack(alignment: .center, spacing: 16) {
+            FPosition(alignment: .top) {
+                VStack {
+                    HStack(alignment: .center, spacing: 8) {
                         Image(systemName: "checkmark")
-                            .font(.iconXXL)
-                            .foregroundStyle(.primaryAccent)
-
+                            .font(.titleSM)
+                            .foregroundStyle(.white)
+                        
                         Text(toastManager.message)
-                            .font(.titleMD)
-                            .foregroundStyle(.primaryFont)
+                            .font(.bodyXL)
+                            .foregroundStyle(.white)
+                        Spacer()
                     }
+                    .paddings(left: .paddingL, right: 0, top: .paddingS, bottom: .paddingS)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .background(.primaryGreen.opacity(0.8))
+                .cornerRadius(.radius2XS)
             }
         }
     }
