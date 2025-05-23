@@ -58,20 +58,61 @@ public struct ToastView: View {
                 VStack {
                     HStack(alignment: .center, spacing: 8) {
                         Image(systemName: "checkmark")
-                            .font(.titleSM)
-                            .foregroundStyle(.white)
+                            .font(.system(size: 14, weight: .black, design: .rounded))
+                            .foregroundStyle(.primaryInvertedFont)
                         
                         Text(toastManager.message)
-                            .font(.bodyXL)
-                            .foregroundStyle(.white)
+                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.primaryInvertedFont)
                     }
-                    .paddings(left: .paddingL, right: .paddingL, top: .paddingS, bottom: .paddingS)
+                    .paddings(left: .paddingS, right: .paddingL, top: .padding2XS, bottom: .padding2XS)
                 }
-                .background(.primaryGreen)
-                .cornerRadius(.radius2XS)
+                .background(.primaryAccent)
+                .cornerRadius(.radius4XS)
                 .offset(x: toastManager.offsetX)
                 
                 Spacer()
+            }
+        }
+    }
+}
+
+struct Toast_Previews: PreviewProvider {
+    static var previews: some View {
+        PreviewToast()
+    }
+}
+
+private struct PreviewToast: View {
+    var body: some View {
+        FPreviewWrapper(title: "Toast") {
+            ZStack {
+                // Background
+                Color.secondaryBackground
+                    .ignoresSafeArea()
+                
+                // Demo content
+                VStack(spacing: 20) {
+                    Text("Main Content")
+                    
+                    // Multiple test buttons
+                    VStack(spacing: 12) {
+                        Button("Show Short Toast") {
+                            ToastManager.shared.show("Success!")
+                        }
+                        
+                        Button("Show Long Toast") {
+                            ToastManager.shared.show("This is a longer message that demonstrates how the toast handles multiple lines of text")
+                        }
+                    }
+                }
+                
+                // Toast
+                VStack {
+                    ToastView()
+//                        .padding(.horizontal)
+                    Spacer()
+                }
             }
         }
     }
