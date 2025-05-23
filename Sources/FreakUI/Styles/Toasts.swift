@@ -46,7 +46,7 @@ public struct ToastView: View {
 
     public var body: some View {
         if toastManager.isDisplayed {
-            FPosition(alignment: .top) {
+            FPosition(alignment: .toast) {
                 VStack {
                     HStack(alignment: .center, spacing: 8) {
                         Image(systemName: "checkmark")
@@ -60,7 +60,7 @@ public struct ToastView: View {
                     }
                     .paddings(left: .paddingL, right: 0, top: .paddingS, bottom: .paddingS)
                 }
-                .background(.primaryGreen.opacity(0.8))
+                .background(.primaryGreen)
                 .cornerRadius(.radius2XS)
             }
         }
