@@ -20,18 +20,26 @@ public class ToastManager: ObservableObject {
     
     @Published public private(set) var isDisplayed = false
     @Published public private(set) var message = ""
+    @Published public private(set) var offsetX: CGFloat = -500
     
     public func show(_ message: String) {
         self.message = message
-        withAnimation {
+        
+        withAnimation(.spring(response: 0.3)) {
             isDisplayed = true
+            offsetX = 0
         }
         
         Task {
-            try? await Task.sleep(for: .seconds(1.5))
-            withAnimation {
-                isDisplayed = false
+            try? await Task.sleep(for: .seconds(1.3))
+            
+            withAnimation(.spring(response: 0.7)) {
+                offsetX = -500
             }
+            
+            try? await Task.sleep(for: .seconds(0.3))
+            isDisplayed = false
+            offsetX = -500
         }
     }
 }
@@ -46,7 +54,7 @@ public struct ToastView: View {
 
     public var body: some View {
         if toastManager.isDisplayed {
-            FPosition(alignment: .toast) {
+            HStack {
                 VStack {
                     HStack(alignment: .center, spacing: 8) {
                         Image(systemName: "checkmark")
@@ -56,12 +64,14 @@ public struct ToastView: View {
                         Text(toastManager.message)
                             .font(.bodyXL)
                             .foregroundStyle(.white)
-                        Spacer()
                     }
-                    .paddings(left: .paddingL, right: 0, top: .paddingS, bottom: .paddingS)
+                    .paddings(left: .paddingL, right: .paddingL, top: .paddingS, bottom: .paddingS)
                 }
                 .background(.primaryGreen)
                 .cornerRadius(.radius2XS)
+                .offset(x: toastManager.offsetX)
+                
+                Spacer()
             }
         }
     }
