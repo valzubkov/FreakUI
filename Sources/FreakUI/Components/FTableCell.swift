@@ -484,7 +484,7 @@ public struct FTableCell: View {
         GeometryReader { geometry in
             let availableWidth = geometry.size.width
             
-            HStack(spacing: getValuePaddings()) {
+            HStack(alignment: .center, spacing: getValuePaddings()) {
                 if let icon {
                     Image(systemName: icon)
                         .font(getIconFont())
@@ -515,7 +515,7 @@ public struct FTableCell: View {
     @ViewBuilder
     private var cellContentForHugContents: some View {
         HStack {
-            HStack(spacing: getValuePaddings()) {
+            HStack(alignment: .center, spacing: getValuePaddings()) {
                 if let icon {
                     Image(systemName: icon)
                         .font(getIconFont())

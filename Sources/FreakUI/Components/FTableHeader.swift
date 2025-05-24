@@ -431,7 +431,7 @@ public struct FTableHeader: View {
         GeometryReader { geometry in
             let availableWidth = geometry.size.width
             
-            HStack(spacing: getValuePaddings()) {
+            HStack(alignment: .center, spacing: getValuePaddings()) {
                 switch alignment {
                 case .left:
                     contentStack
@@ -459,7 +459,7 @@ public struct FTableHeader: View {
     @ViewBuilder
     private var headerContentForHugContents: some View {
         HStack {
-            HStack(spacing: getValuePaddings()) {
+            HStack(alignment: .center, spacing: getValuePaddings()) {
                 Text(getLabel())
                     .font(getLabelFont())
                     .foregroundStyle(labelColor)
