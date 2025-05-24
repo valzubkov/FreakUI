@@ -485,7 +485,7 @@ public struct FTableCell: View {
             let availableWidth = geometry.size.width
             
             VStack(spacing: 0) {
-                Spacer()
+                Spacer(minLength: 0)
                 HStack(spacing: getValuePaddings()) {
                     if let icon {
                         Image(systemName: icon)
@@ -510,7 +510,7 @@ public struct FTableCell: View {
                         balancedContentStack(width: availableWidth)
                     }
                 }
-                Spacer()
+                Spacer(minLength: 0)
             }
         }
     }
