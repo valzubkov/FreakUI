@@ -493,20 +493,42 @@ public struct FTableCell: View {
                 
                 switch alignment {
                 case .left:
-                    contentStack
-                        .padding(.leading, getHorizontalPaddings())
+                    HStack(alignment: .center) {
+                        contentStack
+                            .padding(.leading, getHorizontalPaddings())
+                            .frame(alignment: .leading)
+                    }
+                    .frame(width: availableWidth, height: geometry.size.height)
+                    
+//                    contentStack
+//                        .padding(.leading, getHorizontalPaddings())
 //                        .frame(width: availableWidth, alignment: .leading)
-                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
+//                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
+                    
                 case .center:
-                    contentStack
-                        .padding(.horizontal, getHorizontalPaddings())
+                    HStack(alignment: .center) {
+                        contentStack
+                            .padding(.horizontal, getHorizontalPaddings())
+                            .frame(alignment: .center)
+                    }
+                    .frame(width: availableWidth, height: geometry.size.height)
+                    
+//                    contentStack
+//                        .padding(.horizontal, getHorizontalPaddings())
 //                        .frame(width: availableWidth, alignment: .center)
-                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
+//                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
                 case .right:
-                    contentStack
-                        .padding(.trailing, getHorizontalPaddings())
+                    HStack(alignment: .center) {
+                        contentStack
+                            .padding(.trailing, getHorizontalPaddings())
+                            .frame(alignment: .trailing)
+                    }
+                    .frame(width: availableWidth, height: geometry.size.height)
+                    
+//                    contentStack
+//                        .padding(.trailing, getHorizontalPaddings())
 //                        .frame(width: availableWidth, alignment: .trailing)
-                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
+//                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
                 case .balanced:
                     balancedContentStack(width: availableWidth)
                         .frame(height: geometry.size.height, alignment: .center)
