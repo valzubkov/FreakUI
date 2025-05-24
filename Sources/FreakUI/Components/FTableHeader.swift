@@ -431,26 +431,30 @@ public struct FTableHeader: View {
         GeometryReader { geometry in
             let availableWidth = geometry.size.width
             
-            HStack(spacing: getValuePaddings()) {
-                switch alignment {
-                case .left:
-                    contentStack
-                        .padding(.leading, getHorizontalPadding())
-                        .frame(width: availableWidth, alignment: .leading)
-                    
-                case .center:
-                    contentStack
-                        .padding(.horizontal, getHorizontalPadding())
-                        .frame(width: availableWidth, alignment: .center)
-                    
-                case .right:
-                    contentStack
-                        .padding(.trailing, getHorizontalPadding())
-                        .frame(width: availableWidth, alignment: .trailing)
-                    
-                case .balanced:
-                    balancedContentStack(width: availableWidth)
+            VStack(spacing: 0) {
+                Spacer(minLength: 0)
+                HStack(spacing: getValuePaddings()) {
+                    switch alignment {
+                    case .left:
+                        contentStack
+                            .padding(.leading, getHorizontalPadding())
+                            .frame(width: availableWidth, alignment: .leading)
+                        
+                    case .center:
+                        contentStack
+                            .padding(.horizontal, getHorizontalPadding())
+                            .frame(width: availableWidth, alignment: .center)
+                        
+                    case .right:
+                        contentStack
+                            .padding(.trailing, getHorizontalPadding())
+                            .frame(width: availableWidth, alignment: .trailing)
+                        
+                    case .balanced:
+                        balancedContentStack(width: availableWidth)
+                    }
                 }
+                Spacer(minLength: 0)
             }
         }
     }
@@ -458,7 +462,8 @@ public struct FTableHeader: View {
     /// Defines the content alignment of the table cell  for ``.hugContents`` option of ``FTableHeaderSizingMode``
     @ViewBuilder
     private var headerContentForHugContents: some View {
-        HStack {
+        VStack(spacing: 0) {
+            Spacer(minLength: 0)
             HStack(spacing: getValuePaddings()) {
                 Text(getLabel())
                     .font(getLabelFont())
@@ -471,6 +476,7 @@ public struct FTableHeader: View {
                 }
             }
             .paddings(left: getHorizontalPadding(), right: getHorizontalPadding(), top: 0, bottom: 0)
+            Spacer(minLength: 0)
         }
     }
     

@@ -518,7 +518,8 @@ public struct FTableCell: View {
     /// Defines the content alignment of the table cell  for ``.hugContents`` option of ``FTableCellSizingMode``
     @ViewBuilder
     private var cellContentForHugContents: some View {
-        HStack {
+        VStack(spacing: 0) {
+            Spacer(minLength: 0)
             HStack(spacing: getValuePaddings()) {
                 if let icon {
                     Image(systemName: icon)
@@ -535,6 +536,7 @@ public struct FTableCell: View {
                     .singleLineLimit()
             }
             .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
+            Spacer(minLength: 0)
         }
     }
     
