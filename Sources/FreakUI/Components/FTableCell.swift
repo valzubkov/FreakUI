@@ -493,45 +493,24 @@ public struct FTableCell: View {
                 
                 switch alignment {
                 case .left:
-                    HStack(alignment: .center) {
-                        contentStack
-                            .padding(.leading, getHorizontalPaddings())
-                            .frame(alignment: .leading)
-                    }
-                    .frame(width: availableWidth, height: geometry.size.height)
-                    
-//                    contentStack
-//                        .padding(.leading, getHorizontalPaddings())
-//                        .frame(width: availableWidth, alignment: .leading)
+                    contentStack
+                        .padding(.leading, getHorizontalPaddings())
+                        .frame(width: availableWidth, alignment: .leading)
 //                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
                     
                 case .center:
-                    HStack(alignment: .center) {
-                        contentStack
-                            .padding(.horizontal, getHorizontalPaddings())
-                            .frame(alignment: .center)
-                    }
-                    .frame(width: availableWidth, height: geometry.size.height)
-                    
-//                    contentStack
-//                        .padding(.horizontal, getHorizontalPaddings())
-//                        .frame(width: availableWidth, alignment: .center)
+                    contentStack
+                        .padding(.horizontal, getHorizontalPaddings())
+                        .frame(width: availableWidth, alignment: .center)
 //                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
                 case .right:
-                    HStack(alignment: .center) {
-                        contentStack
-                            .padding(.trailing, getHorizontalPaddings())
-                            .frame(alignment: .trailing)
-                    }
-                    .frame(width: availableWidth, height: geometry.size.height)
-                    
-//                    contentStack
-//                        .padding(.trailing, getHorizontalPaddings())
-//                        .frame(width: availableWidth, alignment: .trailing)
+                    contentStack
+                        .padding(.trailing, getHorizontalPaddings())
+                        .frame(width: availableWidth, alignment: .trailing)
 //                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
                 case .balanced:
                     balancedContentStack(width: availableWidth)
-                        .frame(height: geometry.size.height, alignment: .center)
+//                        .frame(height: geometry.size.height, alignment: .center)
                 }
             }
         }
@@ -557,7 +536,7 @@ public struct FTableCell: View {
                     .singleLineLimit()
             }
             .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
-            .frame(height: height, alignment: .center)
+//            .frame(height: height, alignment: .center)
         }
     }
     
