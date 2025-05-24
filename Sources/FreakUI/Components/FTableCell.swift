@@ -496,21 +496,17 @@ public struct FTableCell: View {
                     contentStack
                         .padding(.leading, getHorizontalPaddings())
                         .frame(width: availableWidth, alignment: .leading)
-//                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
                     
                 case .center:
                     contentStack
                         .padding(.horizontal, getHorizontalPaddings())
                         .frame(width: availableWidth, alignment: .center)
-//                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
                 case .right:
                     contentStack
                         .padding(.trailing, getHorizontalPaddings())
                         .frame(width: availableWidth, alignment: .trailing)
-//                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
                 case .balanced:
                     balancedContentStack(width: availableWidth)
-//                        .frame(height: geometry.size.height, alignment: .center)
                 }
             }
         }
@@ -536,7 +532,6 @@ public struct FTableCell: View {
                     .singleLineLimit()
             }
             .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
-//            .frame(height: height, alignment: .center)
         }
     }
     
@@ -562,7 +557,10 @@ public struct FTableCell: View {
                     .cornerRadius(getCornerRadius())
             }
         } else {
-            cellContent
+            HStack(alignment: .center) {
+                cellContent
+            }
+//            cellContent
                 .frame(width: width, height: height)
                 .background(backgroundColor)
                 .cornerRadius(getCornerRadius())
