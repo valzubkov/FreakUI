@@ -444,7 +444,7 @@ public struct FTableCell: View {
         }
     }
     
-    /// Main cell content
+    /// Main cell content stack for ``.left``, ``.center``. ``.right`` alignent of ``FTableCellAlignemnt``
     @ViewBuilder
     private var contentStack: some View {
         HStack(spacing: getValuePaddings()) {
@@ -459,6 +459,7 @@ public struct FTableCell: View {
         }
     }
     
+    /// Main cell content stack for ``.balanced`` alignent of ``FTableCellAlignemnt``
     @ViewBuilder
     private func balancedContentStack(width: CGFloat) -> some View {
         HStack {
@@ -477,6 +478,7 @@ public struct FTableCell: View {
         .padding(.horizontal, getHorizontalPaddings())
     }
     
+    /// Defines the content alignment of the table cell based on ``FTableCellAlignment`` for ``.fillContainer`` and ``.fixedWidth`` options of ``FTableCellSizingMode``
     @ViewBuilder
     private var cellContentForFixedWidthAndFillContainer: some View {
         GeometryReader { geometry in
@@ -494,112 +496,20 @@ public struct FTableCell: View {
                     contentStack
                         .padding(.leading, getHorizontalPaddings())
                         .frame(width: availableWidth, alignment: .leading)
-                    
                 case .center:
                     contentStack
                         .padding(.horizontal, getHorizontalPaddings())
                         .frame(width: availableWidth, alignment: .center)
-                    
                 case .right:
                     contentStack
                         .padding(.trailing, getHorizontalPaddings())
                         .frame(width: availableWidth, alignment: .trailing)
-                    
                 case .balanced:
                     balancedContentStack(width: availableWidth)
                 }
             }
         }
     }
-    
-    /// Defines the content alignment of the table cell based on ``FTableCellAlignment`` for ``.fillContainer`` and ``.fixedWidth`` options of ``FTableCellSizingMode``
-//    @ViewBuilder
-//    private var cellContentForFixedWidthAndFillContainer: some View {
-//        switch alignment {
-//        case .left:
-//            HStack {
-//                HStack(spacing: getValuePaddings()) {
-//                    if let icon {
-//                        Image(systemName: icon)
-//                            .font(getIconFont())
-//                            .foregroundStyle(getIconColor())
-//                    }
-//                    Text(getValue())
-//                        .font(getValueFont())
-//                        .foregroundStyle(valueColor)
-//                        .singleLineLimit()
-//                    Text(getLabel())
-//                        .font(getLabelFont())
-//                        .foregroundStyle(getLabelColor())
-//                        .singleLineLimit()
-//                }
-//                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
-//                
-//                Spacer()
-//            }
-//        case .center:
-//            HStack {
-//                Spacer()
-//                
-//                HStack(spacing: getValuePaddings()) {
-//                    if let icon {
-//                        Image(systemName: icon)
-//                            .font(getIconFont())
-//                            .foregroundStyle(getIconColor())
-//                    }
-//                    Text(getValue())
-//                        .font(getValueFont())
-//                        .foregroundStyle(valueColor)
-//                        .singleLineLimit()
-//                    Text(getLabel())
-//                        .font(getLabelFont())
-//                        .foregroundStyle(getLabelColor())
-//                        .singleLineLimit()
-//                }
-//                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
-//
-//                Spacer()
-//            }
-//        case .right:
-//            HStack {
-//                Spacer()
-//                
-//                HStack(spacing: getValuePaddings()) {
-//                    if let icon {
-//                        Image(systemName: icon)
-//                            .font(getIconFont())
-//                            .foregroundStyle(getIconColor())
-//                    }
-//                    Text(getValue())
-//                        .font(getValueFont())
-//                        .foregroundStyle(valueColor)
-//                        .singleLineLimit()
-//                    Text(getLabel())
-//                        .font(getLabelFont())
-//                        .foregroundStyle(getLabelColor())
-//                        .singleLineLimit()
-//                }
-//                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
-//            }
-//        case .balanced:
-//            HStack {
-//                HStack(spacing: 0) {
-//                    Text(getValue())
-//                        .font(getValueFont())
-//                        .foregroundStyle(valueColor)
-//                        .singleLineLimit()
-//                    
-//                    Spacer()
-//                    
-//                    Text(getLabel())
-//                        .font(getLabelFont())
-//                        .foregroundStyle(getLabelColor())
-//                        .singleLineLimit()
-//                }
-//                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
-//            }
-//        }
-//    }
     
     /// Defines the content alignment of the table cell  for ``.hugContents`` option of ``FTableCellSizingMode``
     @ViewBuilder
@@ -624,6 +534,7 @@ public struct FTableCell: View {
         }
     }
     
+    /// Content placement
     @ViewBuilder
     private var cellContent: some View {
         switch sizingMode {

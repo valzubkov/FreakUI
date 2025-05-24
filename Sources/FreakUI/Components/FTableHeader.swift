@@ -389,80 +389,68 @@ public struct FTableHeader: View {
         }
     }
     
+    /// Main header content stack for ``.left``, ``.center``. ``.right`` alignent of ``FTableHeaderAlignemnt``
+    @ViewBuilder
+    private var contentStack: some View {
+        HStack(spacing: getValuePaddings()) {
+            Text(getLabel())
+                .font(getLabelFont())
+                .foregroundStyle(labelColor)
+                .lineLimit(1)
+            if let icon {
+                Image(systemName: icon)
+                    .font(getIconFont())
+                    .foregroundStyle(getIconColor())
+            }
+        }
+    }
+    
+    /// Main header content stack for ``.balanced`` alignent of ``FTableCellAlignemnt``
+    @ViewBuilder
+    private func balancedContentStack(width: CGFloat) -> some View {
+        HStack {
+            Text(getLabel())
+                .font(getLabelFont())
+                .foregroundStyle(labelColor)
+                .lineLimit(1)
+                .frame(maxWidth: width / 2, alignment: .leading)
+            
+            if let icon {
+                Image(systemName: icon)
+                    .font(getIconFont())
+                    .foregroundStyle(getIconColor())
+                    .frame(maxWidth: width / 2, alignment: .trailing)
+            }
+        }
+        .padding(.horizontal, getHorizontalPadding())
+    }
+    
     /// Defines the content alignment of the table header based on ``FTableHeaderAlignment`` for ``.fillContainer`` and ``.fixedWidth`` options of ``FTableHeaderSizingMode``
     @ViewBuilder
     private var headerContentForFixedWidthAndFillContainer: some View {
-        switch alignment {
-        case .left:
-            HStack {
-                HStack(spacing: getValuePaddings()) {
-                    Text(getLabel())
-                        .font(getLabelFont())
-                        .foregroundStyle(labelColor)
-                        .singleLineLimit()
-                    if let icon {
-                        Image(systemName: icon)
-                            .font(getIconFont())
-                            .foregroundStyle(getIconColor())
-                    }
-                }
-                .paddings(left: getHorizontalPadding(), right: getHorizontalPadding(), top: 0, bottom: 0)
-                
-                Spacer()
-            }
-        case .center:
-            HStack {
-                Spacer()
-                
-                HStack(spacing: getValuePaddings()) {
-                    if let icon {
-                        Image(systemName: icon)
-                            .font(getIconFont())
-                            .foregroundStyle(getIconColor())
-                    }
-                    Text(getLabel())
-                        .font(getLabelFont())
-                        .foregroundStyle(labelColor)
-                        .singleLineLimit()
-                }
-                .paddings(left: getHorizontalPadding(), right: getHorizontalPadding(), top: 0, bottom: 0)
-
-                Spacer()
-            }
-        case .right:
-            HStack {
-                Spacer()
-                
-                HStack(spacing: getValuePaddings()) {
-                    if let icon {
-                        Image(systemName: icon)
-                            .font(getIconFont())
-                            .foregroundStyle(getIconColor())
-                    }
-                    Text(getLabel())
-                        .font(getLabelFont())
-                        .foregroundStyle(labelColor)
-                        .singleLineLimit()
-                }
-                .paddings(left: getHorizontalPadding(), right: getHorizontalPadding(), top: 0, bottom: 0)
-            }
-        case .balanced:
-            HStack {
-                HStack(spacing: 0) {
-                    Text(getLabel())
-                        .font(getLabelFont())
-                        .foregroundStyle(labelColor)
-                        .singleLineLimit()
+        GeometryReader { geometry in
+            let availableWidth = geometry.size.width
+            
+            HStack(spacing: getValuePaddings()) {
+                switch alignment {
+                case .left:
+                    contentStack
+                        .padding(.leading, getHorizontalPadding())
+                        .frame(width: availableWidth, alignment: .leading)
                     
-                    Spacer()
+                case .center:
+                    contentStack
+                        .padding(.horizontal, getHorizontalPadding())
+                        .frame(width: availableWidth, alignment: .center)
                     
-                    if let icon {
-                        Image(systemName: icon)
-                            .font(getIconFont())
-                            .foregroundStyle(getIconColor())
-                    }
+                case .right:
+                    contentStack
+                        .padding(.trailing, getHorizontalPadding())
+                        .frame(width: availableWidth, alignment: .trailing)
+                    
+                case .balanced:
+                    balancedContentStack(width: availableWidth)
                 }
-                .paddings(left: getHorizontalPadding(), right: getHorizontalPadding(), top: 0, bottom: 0)
             }
         }
     }
@@ -486,6 +474,7 @@ public struct FTableHeader: View {
         }
     }
     
+    /// Content placement
     @ViewBuilder
     private var headerContent: some View {
         switch sizingMode {
