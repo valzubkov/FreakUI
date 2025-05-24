@@ -444,94 +444,162 @@ public struct FTableCell: View {
         }
     }
     
-    /// Defines the content alignment of the table cell based on ``FTableCellAlignment`` for ``.fillContainer`` and ``.fixedWidth`` options of ``FTableCellSizingMode``
+    /// Main cell content
+    @ViewBuilder
+    private var contentStack: some View {
+        HStack(spacing: getValuePaddings()) {
+            Text(getValue())
+                .font(getValueFont())
+                .foregroundStyle(valueColor)
+                .singleLineLimit()
+            Text(getLabel())
+                .font(getLabelFont())
+                .foregroundStyle(getLabelColor())
+                .singleLineLimit()
+        }
+    }
+    
+    @ViewBuilder
+    private func balancedContentStack(width: CGFloat) -> some View {
+        HStack {
+            Text(getValue())
+                .font(getValueFont())
+                .foregroundStyle(valueColor)
+                .lineLimit(1)
+                .frame(maxWidth: width / 2, alignment: .leading)
+            
+            Text(getLabel())
+                .font(getLabelFont())
+                .foregroundStyle(getLabelColor())
+                .lineLimit(1)
+                .frame(maxWidth: width / 2, alignment: .trailing)
+        }
+        .padding(.horizontal, getHorizontalPaddings())
+    }
+    
     @ViewBuilder
     private var cellContentForFixedWidthAndFillContainer: some View {
-        switch alignment {
-        case .left:
-            HStack {
-                HStack(spacing: getValuePaddings()) {
-                    if let icon {
-                        Image(systemName: icon)
-                            .font(getIconFont())
-                            .foregroundStyle(getIconColor())
-                    }
-                    Text(getValue())
-                        .font(getValueFont())
-                        .foregroundStyle(valueColor)
-                        .singleLineLimit()
-                    Text(getLabel())
-                        .font(getLabelFont())
-                        .foregroundStyle(getLabelColor())
-                        .singleLineLimit()
+        GeometryReader { geometry in
+            let availableWidth = geometry.size.width
+            
+            HStack(spacing: getValuePaddings()) {
+                if let icon {
+                    Image(systemName: icon)
+                        .font(getIconFont())
+                        .foregroundStyle(getIconColor())
                 }
-                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
                 
-                Spacer()
-            }
-        case .center:
-            HStack {
-                Spacer()
-                
-                HStack(spacing: getValuePaddings()) {
-                    if let icon {
-                        Image(systemName: icon)
-                            .font(getIconFont())
-                            .foregroundStyle(getIconColor())
-                    }
-                    Text(getValue())
-                        .font(getValueFont())
-                        .foregroundStyle(valueColor)
-                        .singleLineLimit()
-                    Text(getLabel())
-                        .font(getLabelFont())
-                        .foregroundStyle(getLabelColor())
-                        .singleLineLimit()
-                }
-                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
-
-                Spacer()
-            }
-        case .right:
-            HStack {
-                Spacer()
-                
-                HStack(spacing: getValuePaddings()) {
-                    if let icon {
-                        Image(systemName: icon)
-                            .font(getIconFont())
-                            .foregroundStyle(getIconColor())
-                    }
-                    Text(getValue())
-                        .font(getValueFont())
-                        .foregroundStyle(valueColor)
-                        .singleLineLimit()
-                    Text(getLabel())
-                        .font(getLabelFont())
-                        .foregroundStyle(getLabelColor())
-                        .singleLineLimit()
-                }
-                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
-            }
-        case .balanced:
-            HStack {
-                HStack(spacing: 0) {
-                    Text(getValue())
-                        .font(getValueFont())
-                        .foregroundStyle(valueColor)
-                        .singleLineLimit()
+                switch alignment {
+                case .left:
+                    contentStack
+                        .padding(.leading, getHorizontalPaddings())
+                        .frame(width: availableWidth, alignment: .leading)
                     
-                    Spacer()
+                case .center:
+                    contentStack
+                        .padding(.horizontal, getHorizontalPaddings())
+                        .frame(width: availableWidth, alignment: .center)
                     
-                    Text(getLabel())
-                        .font(getLabelFont())
-                        .foregroundStyle(getLabelColor())
-                        .singleLineLimit()
+                case .right:
+                    contentStack
+                        .padding(.trailing, getHorizontalPaddings())
+                        .frame(width: availableWidth, alignment: .trailing)
+                    
+                case .balanced:
+                    balancedContentStack(width: availableWidth)
                 }
-                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
             }
         }
     }
+    
+    /// Defines the content alignment of the table cell based on ``FTableCellAlignment`` for ``.fillContainer`` and ``.fixedWidth`` options of ``FTableCellSizingMode``
+//    @ViewBuilder
+//    private var cellContentForFixedWidthAndFillContainer: some View {
+//        switch alignment {
+//        case .left:
+//            HStack {
+//                HStack(spacing: getValuePaddings()) {
+//                    if let icon {
+//                        Image(systemName: icon)
+//                            .font(getIconFont())
+//                            .foregroundStyle(getIconColor())
+//                    }
+//                    Text(getValue())
+//                        .font(getValueFont())
+//                        .foregroundStyle(valueColor)
+//                        .singleLineLimit()
+//                    Text(getLabel())
+//                        .font(getLabelFont())
+//                        .foregroundStyle(getLabelColor())
+//                        .singleLineLimit()
+//                }
+//                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
+//                
+//                Spacer()
+//            }
+//        case .center:
+//            HStack {
+//                Spacer()
+//                
+//                HStack(spacing: getValuePaddings()) {
+//                    if let icon {
+//                        Image(systemName: icon)
+//                            .font(getIconFont())
+//                            .foregroundStyle(getIconColor())
+//                    }
+//                    Text(getValue())
+//                        .font(getValueFont())
+//                        .foregroundStyle(valueColor)
+//                        .singleLineLimit()
+//                    Text(getLabel())
+//                        .font(getLabelFont())
+//                        .foregroundStyle(getLabelColor())
+//                        .singleLineLimit()
+//                }
+//                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
+//
+//                Spacer()
+//            }
+//        case .right:
+//            HStack {
+//                Spacer()
+//                
+//                HStack(spacing: getValuePaddings()) {
+//                    if let icon {
+//                        Image(systemName: icon)
+//                            .font(getIconFont())
+//                            .foregroundStyle(getIconColor())
+//                    }
+//                    Text(getValue())
+//                        .font(getValueFont())
+//                        .foregroundStyle(valueColor)
+//                        .singleLineLimit()
+//                    Text(getLabel())
+//                        .font(getLabelFont())
+//                        .foregroundStyle(getLabelColor())
+//                        .singleLineLimit()
+//                }
+//                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
+//            }
+//        case .balanced:
+//            HStack {
+//                HStack(spacing: 0) {
+//                    Text(getValue())
+//                        .font(getValueFont())
+//                        .foregroundStyle(valueColor)
+//                        .singleLineLimit()
+//                    
+//                    Spacer()
+//                    
+//                    Text(getLabel())
+//                        .font(getLabelFont())
+//                        .foregroundStyle(getLabelColor())
+//                        .singleLineLimit()
+//                }
+//                .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
+//            }
+//        }
+//    }
     
     /// Defines the content alignment of the table cell  for ``.hugContents`` option of ``FTableCellSizingMode``
     @ViewBuilder

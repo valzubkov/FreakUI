@@ -355,6 +355,7 @@ public struct FDataLabel: View {
                     Text(getCaption())
                         .font(getValueFont())
                         .foregroundStyle(getCaptionColor())
+                        .singleLineLimit()
                         .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
                 }
                 
@@ -392,6 +393,7 @@ public struct FDataLabel: View {
                     Text(getCaption())
                         .font(getValueFont())
                         .foregroundStyle(getCaptionColor())
+                        .singleLineLimit()
                         .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
                 }
                 
