@@ -484,30 +484,33 @@ public struct FTableCell: View {
         GeometryReader { geometry in
             let availableWidth = geometry.size.width
             
-            HStack(spacing: getValuePaddings()) {
-                if let icon {
-                    Image(systemName: icon)
-                        .font(getIconFont())
-                        .foregroundStyle(getIconColor())
-                }
-                
-                switch alignment {
-                case .left:
-                    contentStack
-                        .padding(.leading, getHorizontalPaddings())
-                        .frame(width: availableWidth, alignment: .leading)
+            VStack(spacing: 0) {
+                Spacer()
+                HStack(spacing: getValuePaddings()) {
+                    if let icon {
+                        Image(systemName: icon)
+                            .font(getIconFont())
+                            .foregroundStyle(getIconColor())
+                    }
                     
-                case .center:
-                    contentStack
-                        .padding(.horizontal, getHorizontalPaddings())
-                        .frame(width: availableWidth, alignment: .center)
-                case .right:
-                    contentStack
-                        .padding(.trailing, getHorizontalPaddings())
-                        .frame(width: availableWidth, alignment: .trailing)
-                case .balanced:
-                    balancedContentStack(width: availableWidth)
+                    switch alignment {
+                    case .left:
+                        contentStack
+                            .padding(.leading, getHorizontalPaddings())
+                            .frame(width: availableWidth, alignment: .leading)
+                    case .center:
+                        contentStack
+                            .padding(.horizontal, getHorizontalPaddings())
+                            .frame(width: availableWidth, alignment: .center)
+                    case .right:
+                        contentStack
+                            .padding(.trailing, getHorizontalPaddings())
+                            .frame(width: availableWidth, alignment: .trailing)
+                    case .balanced:
+                        balancedContentStack(width: availableWidth)
+                    }
                 }
+                Spacer()
             }
         }
     }
@@ -557,10 +560,7 @@ public struct FTableCell: View {
                     .cornerRadius(getCornerRadius())
             }
         } else {
-            HStack(alignment: .center) {
-                cellContent
-            }
-//            cellContent
+            cellContent
                 .frame(width: width, height: height)
                 .background(backgroundColor)
                 .cornerRadius(getCornerRadius())
