@@ -484,7 +484,7 @@ public struct FTableCell: View {
         GeometryReader { geometry in
             let availableWidth = geometry.size.width
             
-            HStack(alignment: .center, spacing: getValuePaddings()) {
+            HStack(spacing: getValuePaddings()) {
                 if let icon {
                     Image(systemName: icon)
                         .font(getIconFont())
@@ -495,17 +495,21 @@ public struct FTableCell: View {
                 case .left:
                     contentStack
                         .padding(.leading, getHorizontalPaddings())
-                        .frame(width: availableWidth, alignment: .leading)
+//                        .frame(width: availableWidth, alignment: .leading)
+                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
                 case .center:
                     contentStack
                         .padding(.horizontal, getHorizontalPaddings())
-                        .frame(width: availableWidth, alignment: .center)
+//                        .frame(width: availableWidth, alignment: .center)
+                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
                 case .right:
                     contentStack
                         .padding(.trailing, getHorizontalPaddings())
-                        .frame(width: availableWidth, alignment: .trailing)
+//                        .frame(width: availableWidth, alignment: .trailing)
+                        .frame(width: availableWidth, height: geometry.size.height, alignment: .center)
                 case .balanced:
                     balancedContentStack(width: availableWidth)
+                        .frame(height: geometry.size.height, alignment: .center)
                 }
             }
         }
@@ -515,7 +519,7 @@ public struct FTableCell: View {
     @ViewBuilder
     private var cellContentForHugContents: some View {
         HStack {
-            HStack(alignment: .center, spacing: getValuePaddings()) {
+            HStack(spacing: getValuePaddings()) {
                 if let icon {
                     Image(systemName: icon)
                         .font(getIconFont())
@@ -531,6 +535,7 @@ public struct FTableCell: View {
                     .singleLineLimit()
             }
             .paddings(left: getHorizontalPaddings(), right: getHorizontalPaddings(), top: 0, bottom: 0)
+            .frame(height: height, alignment: .center)
         }
     }
     
