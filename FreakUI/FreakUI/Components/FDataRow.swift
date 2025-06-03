@@ -120,8 +120,6 @@ public struct FDataRow: View {
         self.backgroundColor = backgroundColor
     }
     
-    /// Defines an appropriate label type for value of based on ``FValueType``
-    /// - Returns: ``String``
     private func getLabel() -> String {
         if shortenLabel {
             return label.formattedValue()
@@ -129,8 +127,6 @@ public struct FDataRow: View {
         return label.plainValue()
     }
     
-    /// Defines label font size based on ``FDataRowSize``
-    /// - Returns: ``Font``
     private func getLabelFont() -> Font {
         switch size {
         case .extraSmall:
@@ -144,8 +140,6 @@ public struct FDataRow: View {
         }
     }
     
-    /// Defines an appropriate value type for value of based on ``FValueType``
-    /// - Returns: ``String``
     private func getValue() -> String {
         if shortenValue {
             return value.formattedValue()
@@ -153,8 +147,6 @@ public struct FDataRow: View {
         return value.plainValue()
     }
     
-    /// Defines value font size based on ``FDataRowSize``
-    /// - Returns: ``Font``
     private func getValueFont() -> Font {
         switch size {
         case .extraSmall:
@@ -168,8 +160,6 @@ public struct FDataRow: View {
         }
     }
     
-    /// Defines caption font size based on ``FDataRowSize``
-    /// - Returns: ``Font``
     private func getCaptionFont() -> Font {
         switch size {
         case .extraSmall:
@@ -183,8 +173,6 @@ public struct FDataRow: View {
         }
     }
     
-    /// Defines padding size between label and value for ``.hugContents`` option of ``FDataRowSizingMode``based on ``FDataRowSize``, returs ``0 `` for ``..fillContainer``
-    /// - Returns: ``CGFloat``
     private func getLabelPadding() -> CGFloat {
         switch sizingMode {
         case .fillContainer:
@@ -212,8 +200,6 @@ public struct FDataRow: View {
         }
     }
     
-    /// Defines padding size between label and caption based on ``FDataRowSize``
-    /// - Returns: ``CGFloat``
     private func getCaptionPadding() -> CGFloat {
         switch size {
         case .extraSmall:
@@ -227,8 +213,6 @@ public struct FDataRow: View {
         }
     }
     
-    /// Defines vertical padding size for ``.card`` option of ``FDtataRowStyle`` based on ``FDataRowSize``, returns ``0`` for ``.plain``
-    /// - Returns: ``CGFloat``
     private func getVerticalPadding() -> CGFloat {
         switch style {
         case .plain:
@@ -256,8 +240,6 @@ public struct FDataRow: View {
         }
     }
     
-    /// Defines horizontal padding size for ``.card`` option of ``FDtataRowStyle`` based on ``FDataRowSize``, return ``0`` for ``.plain``
-    /// - Returns: ``CGFloat``
     private func getHorizontalPadding() -> CGFloat {
         switch style {
         case .plain:
@@ -285,8 +267,6 @@ public struct FDataRow: View {
         }
     }
     
-    /// Defines corner radius of the data row for ``.card`` style of ``FDataRowStyle`` based on ``FDataRowSize``
-    /// - Returns: ``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .extraSmall:

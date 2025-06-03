@@ -17,6 +17,10 @@ public enum SessionStatusIndicatorStyle {
     case badge
 }
 
+/// Indicator of the status of the session
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct SessionStatusIndicator: View {
     private let style: SessionStatusIndicatorStyle
     private let state: SessionStatusIndicatorStates
@@ -92,6 +96,10 @@ public enum WordStatusIndicatorStyle {
     case text
 }
 
+/// Indicator of the status of a word
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct WordStatusIndictor: View {
     private let style: WordStatusIndicatorStyle
     private let status: WordStatusIndicatorStates

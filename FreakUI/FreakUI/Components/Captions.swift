@@ -12,6 +12,10 @@ public enum DateTimeAndDurationCaptionType {
     case noDuration
 }
 
+/// Caption for date an duration of the event
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct DateTimeAndDurationCaption: View {
     private let type: DateTimeAndDurationCaptionType
     

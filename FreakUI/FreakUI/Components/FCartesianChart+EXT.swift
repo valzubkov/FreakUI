@@ -15,16 +15,6 @@ public enum FCartesianChartSize {
 }
 
 extension View {
-    /// ViewExtension for convenient usage
-    ///
-    /// - Parameters:
-    ///   - size: ``FCartesianChart``
-    ///   - height: ``CGFloat``
-    ///   - chartVisibleDomain: ``Int``
-    ///   - initialScrollPosition: ``UnitPoint``
-    ///   - xAxisMarksValues: ``[String]``
-    ///   - showYAxisValues: ``Bool``
-    ///   - backgroundColor: ``Color``
     public func fCartesianChart(
         size: FCartesianChartSize,
         height: CGFloat,
@@ -74,8 +64,6 @@ public struct FCartesianChart: ViewModifier {
         self.backgroundColor = backgroundColor
     }
     
-    /// Defines the label fint size based on ``FCartesianChartSize``
-    /// - Returns: ``Font``
     private func getLabelsFont() -> Font {
         switch size {
         case .large:
@@ -87,8 +75,6 @@ public struct FCartesianChart: ViewModifier {
         }
     }
     
-    /// Defines corner radius based on ``FCartesianChartSize``
-    /// - Returns: ``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .large:
@@ -100,8 +86,6 @@ public struct FCartesianChart: ViewModifier {
         }
     }
     
-    /// Defines vertical spacing between labels of the XAxis and lowest YAxis grid line based on ``FCartesianChartSize``
-    /// - Returns: ``CGFloat``
     private func getVerticalXLabelSpacing() -> CGFloat {
         switch size {
         case .large:
@@ -113,8 +97,6 @@ public struct FCartesianChart: ViewModifier {
         }
     }
     
-    /// Defines vertical spacing between labels of the YAxis and YAxis grid lines based on ``FCartesianChartSize``
-    /// - Returns: ``CGFloat``
     private func getVerticalYLabelSpacing() -> CGFloat {
         switch size {
         case .large:
@@ -126,8 +108,6 @@ public struct FCartesianChart: ViewModifier {
         }
     }
     
-    /// Defines horizontal spacing between labels of the YAxis and first XAxis grid line based on ``FCartesianChartSize``
-    /// - Returns: ``CGFloat``
     private func getHorizontalYLabelSpacing() -> CGFloat {
         switch size {
         case .large:
@@ -139,8 +119,6 @@ public struct FCartesianChart: ViewModifier {
         }
     }
     
-    /// Defines spacing between labels of the XAxis and lower side of the chart frame based on ``FCartesianChartSize``
-    /// - Returns: ``CGFloat``
     private func getVerticalOffset() -> CGFloat {
         switch size {
         case .large:
@@ -152,8 +130,6 @@ public struct FCartesianChart: ViewModifier {
         }
     }
     
-    /// Defines spacing between labels of the YAxis and left side of the chart frame based on ``FCartesianChartSize``
-    /// - Returns: ``CGFloat``
     private func getHorizontalOffset() -> CGFloat {
         switch size {
         case .large:
@@ -165,8 +141,6 @@ public struct FCartesianChart: ViewModifier {
         }
     }
     
-    /// Defines width of the grid lines based on ``FCartesianChartSize``
-    /// - Returns: ``CGFloat``
     private func getGridLineWidth() -> CGFloat {
         switch size {
         case .large:
@@ -178,8 +152,6 @@ public struct FCartesianChart: ViewModifier {
         }
     }
     
-    /// Defines dash appearance of the grid lines based on ``FCartesianChartSize``
-    /// - Returns: ``CGFloat``
     private func getDash() -> [CGFloat] {
         switch size {
         case .large:

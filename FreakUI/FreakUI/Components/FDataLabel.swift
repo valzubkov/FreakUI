@@ -101,14 +101,11 @@ extension FDataLabelAlignment: CaseIterable {
 
 /// Data label with 2 types and 18 appearances
 ///
-/// ``FDataLabelSize``:
-/// - plain, block, card
+/// ``FDataLabelSize``
 ///
-/// ``FDataLabelSize``:
-/// - large, medium, small
-///
-/// ``FDataLabelAlignment``:
-/// - left, right
+/// ``FDataLabelSize``
+/// 
+/// ``FDataLabelAlignment``
 ///
 /// ```swift
 /// FDataLabel(
@@ -179,8 +176,6 @@ public struct FDataLabel: View {
         self.backgroundColor = backgroundColor
     }
     
-    /// Defines an appropriate value type for value based on ``FValueType``
-    /// - Returns: ``String``
     private func getValue() -> String {
         if shortenValue {
             return value.formattedValue()
@@ -188,8 +183,6 @@ public struct FDataLabel: View {
         return value.plainValue()
     }
     
-    /// Defines the value font size based on ``FDataLabelSize``
-    /// - Returns: ``Font``
     private func getValueFont() -> Font {
         switch size {
         case .small:
@@ -201,8 +194,6 @@ public struct FDataLabel: View {
         }
     }
     
-    /// Defines the icon font size based on ``FDataLabelSize``
-    /// - Returns: ``Font``
     private func getIconFont() -> Font {
         switch size {
         case .small:
@@ -214,8 +205,6 @@ public struct FDataLabel: View {
         }
     }
     
-    /// Defines the label font size based on ``FDataLabelSize``
-    /// - Returns: ``Font``
     private func getLabelFont() -> Font {
         switch size {
         case .small:
@@ -227,8 +216,6 @@ public struct FDataLabel: View {
         }
     }
     
-    /// Defines the padding size between the icon, value and label based on ``FDataLabelSize``
-    /// - Returns: ``CGFloat``
     private func getLabelPadding() -> CGFloat {
         switch size {
         case .large:
@@ -240,8 +227,6 @@ public struct FDataLabel: View {
         }
     }
     
-    /// Defines an appropriate value type for caption based on ``FValueType``
-    /// - Returns: ``String``
     private func getCaption() -> String {
         guard let caption else {
             return ""
@@ -252,14 +237,10 @@ public struct FDataLabel: View {
         return shouldShorten ? caption.formattedValue() : caption.plainValue()
     }
     
-    /// Returns ``valueColor`` for ``captionColor`` if other is not specified
-    /// - Returns: ``Color``
     private func getCaptionColor() -> Color {
         captionColor ?? valueColor
     }
     
-    /// Defines the padding size between the label and caption based on ``FDataLabelSize``
-    /// - Returns: ``CGFloat``
     private func getCaptionPadding() -> CGFloat {
         switch size {
         case .large:
@@ -271,8 +252,6 @@ public struct FDataLabel: View {
         }
     }
     
-    /// Defines the horizontal padding size for ``.card`` and ``.block`` styles of ``FDataLabelStyle`` based on ``FDataLabelSize``, always ``0`` for ``.fillContainer`` option of ``FDataLabelSizingMode``
-    /// - Returns: ``CGFloat``
     private func getHorizontalPaddings() -> CGFloat {
         switch sizingMode {
         case .fillContainer:
@@ -296,8 +275,6 @@ public struct FDataLabel: View {
         }
     }
     
-    /// Defines the vertical padding size for ``.card`` and ``.block`` styles of ``FDataLabelStyle`` based on ``FDataLabelSize``
-    /// - Returns: ``CGFloat``
     private func getVerticalPaddings() -> CGFloat {
         switch size {
         case .large:
@@ -309,8 +286,6 @@ public struct FDataLabel: View {
         }
     }
     
-    /// Defines the corner radius for ``.card`` and ``.block`` styles of ``FDataLabelStyle`` based on ``FDataLabelSize``
-    /// - Returns: ``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .large:

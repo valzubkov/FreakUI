@@ -51,6 +51,9 @@ public class ToastManager: ObservableObject {
 /// Overlays any view and shows the message
 ///
 /// Wrap main view in ZStack, and add this view on top.
+///
+///  > Important:
+/// This object is expected to be updated and restructured in the future, use with caution.
 public struct ToastView: View {
     @ObservedObject private var toastManager = ToastManager.shared
     

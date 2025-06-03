@@ -16,6 +16,9 @@ public enum StrokeSide: Sendable {
 }
 
 /// For not-rounded corners
+///
+///  > Important:
+/// This object is expected to be updated and restructured in the future, use with caution.
 public struct SideStrokeShape: Shape {
     private let cornerRadius: CGFloat
     private let strokeSides: [StrokeSide]
@@ -61,6 +64,9 @@ public struct SideStrokeShape: Shape {
 }
 
 /// For rounded corners
+///
+///  > Important:
+/// This object is expected to be updated and restructured in the future, use with caution.
 public struct SideStrokeShapeNew: Shape {
     private let cornerRadius: CGFloat
     private let strokeSides: [StrokeSide]

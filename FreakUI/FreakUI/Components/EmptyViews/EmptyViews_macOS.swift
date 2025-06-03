@@ -9,6 +9,7 @@ import SwiftUI
 
 #if os(macOS)
 
+/// Deprecated, use ``FEmptyView`` instead
 public struct DefaultEmptyView: View {
     private let title: String
     private let subtitle: String
@@ -40,6 +41,7 @@ public struct DefaultEmptyView: View {
     }
 }
 
+/// Deprecated, use ``FEmptyView`` instead
 public struct DefaultEmptyViewWithAction: View {
     private let title: String
     private let subtitle: String

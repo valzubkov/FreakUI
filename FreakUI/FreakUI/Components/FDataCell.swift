@@ -97,20 +97,16 @@ extension FDataCellSizingMode: CaseIterable {
 
 /// Data cell with 2 types and 12 appearances
 ///
-/// ``FDataCellType``:
-/// - plain, withNavigation
+/// ``FDataCellType``
 ///
-/// ``FDataCellStyle``:
-/// - plain, card
+/// ``FDataCellStyle``
 ///
-/// ``FDataCellSize``:
-/// - large, medium, small
+/// ``FDataCellSize``
 ///
-/// ``FDataCellSizingMode``:
-/// - hugContents, fillCOntainer
+/// ``FDataCellSizingMode``
 ///
 /// > Note:
-/// ``FDataCell`` can navigate to the view. In that case, choose the intializer with ``navigateTo`` option.
+/// `FDataCell` can navigate to the view. In that case, choose the intializer with `navigateTo` option.
 ///
 /// ```swift
 /// FDataCell(
@@ -173,7 +169,7 @@ public struct FDataCell: View {
     private let navigateTo: (() -> Void)?
     private let isDisabled: Bool?
     
-    /// For ``withNavigation`` type of ``FDataCellType``
+    /// For `withNavigation` type of `FDataCellType`
     public init(
         type: FDataCellType,
         style: FDataCellStyle,
@@ -208,7 +204,7 @@ public struct FDataCell: View {
         self.isDisabled = isDisabled
     }
     
-    /// For ``plain`` type of ``FDataCellType``
+    /// For `plain` type of `FDataCellType`
     public init(
         type: FDataCellType,
         style: FDataCellStyle,
@@ -241,8 +237,6 @@ public struct FDataCell: View {
         self.isDisabled = nil
     }
     
-    /// Defines an appropriate value type for value of based on ``FValueType``
-    /// - Returns: ``String``
     private func getValue() -> String {
         if shortenValue {
             return value.formattedValue()
@@ -250,8 +244,6 @@ public struct FDataCell: View {
         return value.plainValue()
     }
     
-    /// Defines value font size based on ``FDataCellSize``
-    /// - Returns: ``Font``
     private func getValueFont() -> Font {
         switch size {
         case .small:
@@ -263,8 +255,6 @@ public struct FDataCell: View {
         }
     }
     
-    /// Defines label font size based on ``FDataCellSize``
-    /// - Returns: ``Font``
     private func getLabelFont() -> Font {
         switch size {
         case .small:
@@ -276,8 +266,6 @@ public struct FDataCell: View {
         }
     }
     
-    /// Defines padding size between the value and the label based on ``FDataCellSize``
-    /// - Returns: ``CGFloat``
     private func getVerticalPadding() -> CGFloat {
         switch size {
         case .small:
@@ -289,8 +277,6 @@ public struct FDataCell: View {
         }
     }
     
-    /// Defines padding size between two labels based on ``FDataCellSize``
-    /// - Returns: ``CGFloat``
     private func getLabelsPadding() -> CGFloat {
         switch size {
         case .small:
@@ -302,8 +288,6 @@ public struct FDataCell: View {
         }
     }
     
-    /// Defines padding sizes between the content and horizontal sides of the cell based on ``FDataCellSize``, returns ``0`` for ``.fillContainer`` option of ``FDataCellSizingMode``
-    /// - Returns: ``CGFloat``
     private func getHorizontalPaddings() -> CGFloat {
         switch sizingMode {
         case .fillContainer:
@@ -327,8 +311,6 @@ public struct FDataCell: View {
         }
     }
     
-    /// Defines padding sizes between the content and vertical sides of the cell based on ``FDataCellSize``
-    /// - Returns: ``CGFloat``
     private func getVerticalPaddings() -> CGFloat {
         switch size {
         case .small:
@@ -340,8 +322,6 @@ public struct FDataCell: View {
         }
     }
     
-    /// Defines corner radius of the cell based on ``FDataCellSize``
-    /// - Returns: ``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .small:
@@ -353,7 +333,6 @@ public struct FDataCell: View {
         }
     }
     
-    /// Main cell content with or without spacers based on ``FDataCellSizingMode``
     @ViewBuilder
     private var cellContent: some View {
         HStack {
@@ -382,7 +361,6 @@ public struct FDataCell: View {
         }
     }
     
-    /// Applies an appropriate style for the cell based on ``FDataCellStyle``
     @ViewBuilder
     private var cell: some View {
         switch style {

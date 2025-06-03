@@ -7,6 +7,10 @@
 
 import SwiftUI
 
+/// Big checkmark
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct BigCheckmark: View {
     public init() {}
     
@@ -22,6 +26,10 @@ public struct BigCheckmark: View {
     }
 }
 
+/// Big x-mark
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct BigXmark: View {
     public init() {}
     

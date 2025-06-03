@@ -43,8 +43,6 @@ public struct NavigationBarModifier: ViewModifier {
 }
 
 /// Navigation bar for parent views
-///
-/// Applies ``.navigationBarStyle``, defines ``displayMode`` and declares title
 public struct NavigationBarParentView: ViewModifier {
     private let title: String
     private let displayMode: NavigationBarItem.TitleDisplayMode
@@ -71,8 +69,6 @@ public struct NavigationBarParentView: ViewModifier {
 }
 
 /// Navigation bar for child views
-///
-/// Applies ``.navigationBarStyle``, defines ``displayMode``, declares title, sets the background to ``.primaryBackground`` and hides ``scrollContentBackground``
 public struct NavigationBarChildView: ViewModifier {
     private let title: String
     private let displayMode: NavigationBarItem.TitleDisplayMode
@@ -101,8 +97,6 @@ public struct NavigationBarChildView: ViewModifier {
 }
 
 /// Navigation bar for sheet views
-///
-/// Defines ``displayMode``, declares ``title``, sets the background to ``.primaryBackground`` and hides ``scrollContentBackground``, sets the accentColor to ``.primaryAccent``
 public struct NavigationBarSheetView: ViewModifier {
     private let title: String
     private let displayMode: NavigationBarItem.TitleDisplayMode
@@ -128,7 +122,7 @@ public struct NavigationBarSheetView: ViewModifier {
 /// Place content in the right toolbar of the navigation bar
 ///
 /// > Note:
-/// Having ``NavigationView`` or ``NavigationStack`` is required
+/// Having `NavigationView` or `NavigationStack` is required
 ///
 /// ```swift
 /// NavigationStack {
@@ -160,7 +154,7 @@ public struct RightToolbar: ViewModifier {
 /// Place content in the left toolbar of the navigation bar
 ///
 /// > Note:
-/// Having ``NavigationView`` or ``NavigationStack`` is required
+/// Having `NavigationView` or `NavigationStack` is required
 ///
 /// ```swift
 /// NavigationStack {
@@ -190,13 +184,6 @@ public struct LeftToolbar: ViewModifier {
 }
 
 extension View {
-    /// Convenient method to call ``NavigationBarModifier``
-    ///
-    /// - Parameters:
-    ///   - backgroundColor: by default set to ``.primaryBackground``
-    ///   - foregroundColor: by default set to ``.primaryFont``
-    ///   - actionsColor: by default set to ``nil``, applying ``.primaryAccent`` is suggested
-    ///   - withSeparator: by default set to ``false``
     public func navigationBarStyle(
         backgroundColor: Color = .primaryBackground,
         foregroundColor: Color = .primaryFont,

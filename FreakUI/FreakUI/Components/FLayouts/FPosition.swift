@@ -13,6 +13,10 @@ public enum FPositionAlignment {
     case toast
 }
 
+/// Container for positioning content in the view
+///
+///  > Important:
+/// This object is expected to be updated and restructured in the future, use with caution.
 public struct FPosition<Content: View>: View {
     private let alignment: FPositionAlignment
     private let content: Content

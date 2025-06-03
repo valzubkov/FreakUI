@@ -105,20 +105,16 @@ extension FBadgeSizingMode: CaseIterable {
 
 /// Badge with 40 appearances
 ///
-/// ``FBadgeType``:
-/// - circle, rectangle
+/// ``FBadgeType``
 ///
-/// ``FBadgeStyle``:
-/// - solid, outlinedFilled
+/// ``FBadgeStyle``
 ///
-/// ``FBadgeSize``:
-/// - large, medium, small, extraSmall, chartMarker
-///
-/// ``FBadgeSizingMode``:
-/// - fillContainer, hugContents
+/// ``FBadgeSize``
+/// 
+/// ``FBadgeSizingMode``
 ///
 /// > Note:
-/// ``.fillContainer`` ``FBadgeSizingMode`` will not be applied to ``.cirlce`` ``FBadgeType``
+/// `.fillContainer` `FBadgeSizingMode` will not be applied to `.cirlce` `FBadgeType`
 ///
 /// ```swift
 /// FBadge(
@@ -160,8 +156,6 @@ public struct FBadge: View {
         self.labelColor = labelColor
     }
     
-    /// Defines ``label`` value type based on ``FValueType``
-    /// - Returns: ``String``
     private func getLabel() -> String {
         if shortenLabel {
             return label.formattedValue()
@@ -169,13 +163,10 @@ public struct FBadge: View {
         return label.plainValue()
     }
     
-    /// In ``.circle`` ``FBadgeType``, the first two letters of the label will be placed in the circle
     private var firstTwoLettersOfLabel: String {
         return String(getLabel().prefix(2))
     }
     
-    /// Defines label font size based on ``FBadgeSize``
-    /// - Returns: ``Font``
     private func getLabelFont() -> Font {
         switch label {
         case .int:
@@ -273,8 +264,6 @@ public struct FBadge: View {
         
     }
     
-    /// Defines horizontal padding values based on ``FBadgeSize``
-    /// - Returns: ``CGFloat``
     private func getHorizontalPaddings() -> CGFloat {
         switch size {
         case .large:
@@ -290,8 +279,6 @@ public struct FBadge: View {
         }
     }
     
-    /// Defines vertical padding size based on ``FBadgeSize``
-    /// - Returns: ``CGFloat``
     private func getVerticalPaddings() -> CGFloat {
         switch size {
         case .large:
@@ -307,8 +294,6 @@ public struct FBadge: View {
         }
     }
     
-    /// Defines corner radius based on ``FBadgeSize``
-    /// - Returns: ``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .large:
@@ -324,8 +309,6 @@ public struct FBadge: View {
         }
     }
     
-    /// Defines stroke width based on ``FBadgeSize``
-    /// - Returns: ``CGFloat``
     private func getOutlineWidth() -> CGFloat {
         switch size {
         case .large:
@@ -341,8 +324,6 @@ public struct FBadge: View {
         }
     }
     
-    /// Defines the diameter of the circle based on ``FBadgeSize``
-    /// - Returns: ``CGFloat``
     private func getCircleSize() -> CGFloat {
         switch size {
         case .large:
@@ -358,7 +339,6 @@ public struct FBadge: View {
         }
     }
     
-    /// Defines the type of the ``FBadge`` based on ``FBadgeType``
     @ViewBuilder
     private var content: some View {
         switch type {

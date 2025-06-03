@@ -9,6 +9,7 @@ import SwiftUI
 
 #if os(macOS)
 
+/// Deprecated Heading for the Table on macOS, use ``FTableHeader`` instead
 public struct TableHeading: View {
     public init() {}
     

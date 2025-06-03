@@ -16,8 +16,6 @@ public enum FValueType {
     case string(String)
     case date(Date)
     
-    /// Function that returns plain value without any numeric formatting
-    /// - Returns: ``String``
     public func plainValue() -> String {
         switch self {
         case let .int(number):
@@ -37,8 +35,6 @@ public enum FValueType {
         }
     }
     
-    /// Function that returns formatted numeric value
-    /// - Returns: ``String``
     public func formattedValue() -> String {
         switch self {
         case .int(let number):

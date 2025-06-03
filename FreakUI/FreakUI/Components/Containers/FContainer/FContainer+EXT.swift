@@ -183,19 +183,6 @@ public struct FContainerModifier: ViewModifier {
 }
 
 extension View {
-    /// ViewExtension for convenient usage
-    ///
-    /// - Parameters:
-    ///   - style: ``FContainterStyle``
-    ///   - backgroundColor: ``Color``
-    ///   - topPadding: ``CGFloat``
-    ///   - leftPadding: ``CGFloat``
-    ///   - rightPadding: ``CGFloat``
-    ///   - bottomPadding: ``CGFloat``
-    ///   - cornerRadius: ``CGFloat``
-    ///   - shadowOpacity: ``Double``
-    ///   - strokeColor: ``Color``
-    ///   - lineWidth: ``CGFloat``
     public func fContainerModifier(
         style: FContainerStyle,
         backgroundColor: Color,
@@ -225,17 +212,16 @@ extension View {
 
 /// Container with 3 styles and 18 appearances
 ///
-/// ``FContainerStyle``:
-/// - card, block, frame
+///  > Important:
+/// This object is expected to be updated and restructured in the future, use with caution.
 ///
-/// ``FContainerSize``:
-/// - large, medium, small
+/// ``FContainerStyle``
 ///
-/// ``FContainerSizingMode``:
-/// - hugContents, fillContainer
+/// ``FContainerSize``
 ///
-/// ``FContainerAlignment``:
-/// - left, center, right
+/// ``FContainerSizingMode``
+///
+/// ``FContainerAlignment``
 ///
 /// ```swift
 /// FContainer(
@@ -276,8 +262,6 @@ public struct FContainer<Content: View>: View {
         self.content = content()
     }
     
-    /// Defines the horizontal padding based on ``FContainerSize``
-    /// - Returns: ``CGFloat``
     private func getHorizontalPadding() -> CGFloat {
         switch size {
         case .small:
@@ -289,8 +273,6 @@ public struct FContainer<Content: View>: View {
         }
     }
     
-    /// Defines the vertical padding based on ``FContainerSize``
-    /// - Returns: ``CGFloat``
     private func getVerticalPadding() -> CGFloat {
         switch size {
         case .small:
@@ -302,8 +284,6 @@ public struct FContainer<Content: View>: View {
         }
     }
     
-    /// Defines the corner radius based on ``FContainerSize``
-    /// - Returns: ``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .small:
@@ -315,8 +295,6 @@ public struct FContainer<Content: View>: View {
         }
     }
     
-    /// Returns ``strokeColor`` if specified, returns ``.clear`` if not specified
-    /// - Returns: ``Color``
     private func getStrokeColor() -> Color {
         if let strokeColor = strokeColor {
             return strokeColor

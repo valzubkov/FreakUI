@@ -83,20 +83,16 @@ public enum FEmptyViewStyle {
 
 /// Placeholder with 12 appearances
 ///
-/// ``FEmptyViewType``:
-/// - plain, witAction
+/// ``FEmptyViewType``
 ///
-/// ``FEmptyViewSize``:
-/// - large, medium, small
+/// ``FEmptyViewSize``
 ///
-/// ``FEmptyViewStyle``:
-/// - plain, card, block, frame
+/// ``FEmptyViewStyle``
 ///
-/// ``FDataCellSizingMode``:
-/// - hugContents, fillCOntainer
+/// ``FDataCellSizingMode``
 ///
 /// > Note:
-/// ``FEmptyView`` can have an action button to the view. In that case, choose the intializer with ``action`` option and set ``FEmptyViewType`` to ``.withAction``
+/// `FEmptyView` can have an action button to the view. In that case, choose the intializer with `action` option and set `FEmptyViewType` to `.withAction`
 ///
 /// ```swift
 /// FEmptyView(
@@ -142,7 +138,7 @@ public struct FEmptyView: View {
     private let buttonLabel: String?
     private let action: (() -> Void)?
     
-    /// For ``plain`` type of ``FEmptyViewType``
+    /// For `plain` type of `FEmptyViewType`
     public init(
         type: FEmptyViewType,
         size: FEmptyViewSize,
@@ -168,7 +164,7 @@ public struct FEmptyView: View {
         self.action = nil
     }
     
-    /// For ``withAction`` type of ``FEmptyViewType``
+    /// For `withAction` type of `FEmptyViewType`
     public init(
         type: FEmptyViewType,
         size: FEmptyViewSize,
@@ -197,8 +193,6 @@ public struct FEmptyView: View {
         self.action = action
     }
     
-    /// Defines the container size based on ``FEmptyViewSize``
-    /// - Returns: ``FContainerSize``
     private func getContainerSize() -> FContainerSize {
         switch size {
         case .small:
@@ -210,8 +204,6 @@ public struct FEmptyView: View {
         }
     }
     
-    /// Defines the title font size based on ``FEmptyViewSize``
-    /// - Returns: ``Font``
     private func getTitleFont() -> Font {
         switch size {
         case .small:
@@ -223,8 +215,6 @@ public struct FEmptyView: View {
         }
     }
     
-    /// Defines the subtitle font size based on ``FEmptyViewSize``
-    /// - Returns: ``Font``
     private func getSubtitleFont() -> Font {
         switch size {
         case .small:
@@ -236,8 +226,6 @@ public struct FEmptyView: View {
         }
     }
     
-    /// Defines the icon font size based on ``FEmptyViewSize``
-    /// - Returns: ``Font``
     private func getIconFont() -> CGFloat {
         switch size {
         case .small:
@@ -249,8 +237,6 @@ public struct FEmptyView: View {
         }
     }
     
-    /// Defines the padding size between the icon and title based on ``FEmptyViewSize``
-    /// - Returns: ``Font``
     private func getIconPadding() -> CGFloat {
         switch size {
         case .small:
@@ -262,8 +248,6 @@ public struct FEmptyView: View {
         }
     }
     
-    /// Defines the padding size between the title and subtitle based on ``FEmptyViewSize``
-    /// - Returns: ``Font``
     private func getTitlePadding() -> CGFloat {
         switch size {
         case .small:
@@ -275,8 +259,6 @@ public struct FEmptyView: View {
         }
     }
     
-    /// Defines the button size based on ``FEmptyViewSize``
-    /// - Returns: ``FButtonSize``
     private func getButtonSize() -> FButtonSize {
         switch size {
         case .large:
@@ -288,8 +270,6 @@ public struct FEmptyView: View {
         }
     }
     
-    /// Defines the padding for the action button based on ``FEmptyViewSize``
-    /// - Returns: ``Font``
     private func getButtonPadding() -> CGFloat {
         switch size {
         case .small:
@@ -328,7 +308,6 @@ public struct FEmptyView: View {
         }
     }
     
-    /// Main content fof the ``FEmptyView``
     @ViewBuilder
     private var content: some View {
         VStack(alignment: .center, spacing: getIconPadding()) {
@@ -351,7 +330,6 @@ public struct FEmptyView: View {
         }
     }
     
-    /// Content wrapper for ``.frame`` style of ``FEmptyViewStyle``
     @ViewBuilder
     private var asFrame: some View {
         if let strokeColor = strokeColor {
@@ -395,7 +373,6 @@ public struct FEmptyView: View {
         }
     }
     
-    /// Content wrapper for ``.block`` style of ``FEmptyViewStyle``
     @ViewBuilder
     private var asBlock: some View {
         FContainer(
@@ -417,7 +394,6 @@ public struct FEmptyView: View {
         }
     }
     
-    /// Content wrapper for ``.card`` style of ``FEmptyViewStyle``
     @ViewBuilder
     private var asCard: some View {
         FContainer(

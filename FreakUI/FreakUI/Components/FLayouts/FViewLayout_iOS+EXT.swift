@@ -17,10 +17,9 @@ public enum FViewLayoutHierarchy {
 
 /// View layout with navigation bar for 3 types of views
 ///
-/// ``FViewLayoutHierarchy``:
-/// - parent, child, sheet
+/// ``FViewLayoutHierarchy``
 ///
-/// Choose ``.parent`` for main views, it can be easily wrapped with  ``NavigationStack``. Choose ``.child`` for views, which are accessed form parent view. Choose ``.sheet`` for sheet views.
+/// Choose `.parent` for main views, it can be easily wrapped with  `NavigationStack`. Choose `.child` for views, which are accessed form parent view. Choose `.sheet` for sheet views.
 ///
 /// ```swift
 /// NavigationStack(path: $path) {

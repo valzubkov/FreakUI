@@ -9,6 +9,10 @@ import SwiftUI
 
 #if os(macOS)
 
+/// Data row for the transaction on macOS
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct TransactionRow: View {
     private let transactionName: String
     private let transactionAmount: String
@@ -81,6 +85,10 @@ public struct TransactionRow: View {
     }
 }
 
+/// Data row for the category on macOS
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct CategoryRow: View {
     private let categoryName: String
     private let categoryColor: Color

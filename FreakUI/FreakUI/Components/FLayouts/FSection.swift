@@ -20,20 +20,18 @@ public enum FSectionHeadingStyle {
 
 /// Layout with heading of ``FSectionHeadingStyle`` and content, that can be scrolled horizontally
 ///
-/// ``FSectionType``:
-/// - plain, withNavigation
+/// ``FSectionType``
 ///
-/// ``FSectionHeadingStyle``:
-/// - title, titleAndSubtitle, label
+/// ``FSectionHeadingStyle``
 ///
 /// > Note:
-/// Subtitle is optional. If you only need Title, choose ``.title`` option of ``FSectionHeadingStyle`` and remove subtitle paremeter from the call.
+/// Subtitle is optional. If you only need Title, choose `title` option of ``FSectionHeadingStyle`` and remove subtitle paremeter from the call.
 ///
 /// > Note:
-/// navigateTo is optional. If you choose ``.plain`` option of ``FSectionType``, you don't need this parametr in the call.
+/// navigateTo is optional. If you choose `plain` option of ``FSectionType``, you don't need this parametr in the call.
 ///
 /// > Tip:
-/// If content should be scrolled horizontally, applying ``.horizontalScrollEffect()`` for the content is suggested
+/// If content should be scrolled horizontally, applying `.horizontalScrollEffect()` for the content is suggested
 ///
 /// ```swift
 ///FSection(
@@ -103,7 +101,6 @@ public struct FSection<Content: View>: View {
         self.isDisabled = nil
     }
     
-    /// Defines heading style based on ``FSectionHeadingStyle``
     @ViewBuilder
     private var headingContent: some View {
         switch style {
@@ -180,7 +177,6 @@ public struct FSection<Content: View>: View {
         }
     }
     
-    /// Defines whether to navigate or not based on ``FSectionType``
     @ViewBuilder
     private var heading: some View {
         if type == .withNavigation {
@@ -195,7 +191,6 @@ public struct FSection<Content: View>: View {
         }
     }
     
-    /// Defines wheter or not to scroll content horizontally
     @ViewBuilder
     private var contentPlacement: some View {
         if isHorizontalScroll {

@@ -134,24 +134,18 @@ extension FTableHeaderSizingMode: CaseIterable {
 
 /// Table with 2 types and XX appearances
 ///
-/// ``FTableHeaderType``:
-/// - plain, withAction
+/// ``FTableHeaderType``
 ///
-/// ``FTableHeaderStyle``:
-/// - plain, card
+/// ``FTableHeaderStyle``
 ///
-/// ``FTableHeaderSize``:
-/// - large, medium, small
+/// ``FTableHeaderSize``
 ///
-/// ``FTableHeaderAlignment``:
-/// - left, center, right, balanced
+/// ``FTableHeaderAlignment``
 ///
-/// ``FTableHeaderSizingMode``:
-/// - fillContainer, hugContents, fixedWidth
-///
+/// ``FTableHeaderSizingMode``
 ///
 /// > Note:
-/// ``FTableHeader`` can have an action. In that case, choose the intializer with ``action`` option.
+/// `FTableHeader` can have an action. In that case, choose the intializer with `action` option.
 ///
 /// ```swift
 /// FTableHeader(
@@ -212,7 +206,7 @@ public struct FTableHeader: View {
     private let action: (() -> Void)?
     private let isDisabled: Bool?
     
-    /// For ``withAction`` type of ``FTableHeaderType``
+    /// For `withAction` type of `FTableHeaderType`
     public init(
         type: FTableHeaderType,
         style: FTableHeaderStyle,
@@ -247,7 +241,7 @@ public struct FTableHeader: View {
         self.isDisabled = isDisabled
     }
     
-    /// For ``plain`` type of ``FTableHeaderType``
+    /// For `plain` type of `FTableHeaderType`
     public init(
         type: FTableHeaderType,
         style: FTableHeaderStyle,
@@ -280,8 +274,6 @@ public struct FTableHeader: View {
         self.isDisabled = nil
     }
     
-    /// Defines an appropriate value type for value based on ``FValueType``
-    /// - Returns: ``String``
     private func getLabel() -> String {
         if shortenLabel {
             return label.formattedValue()
@@ -289,8 +281,6 @@ public struct FTableHeader: View {
         return label.plainValue()
     }
     
-    /// Defines the value font size based on ``FTableHeaderSize``
-    /// - Returns: ``Font``
     private func getLabelFont() -> Font {
         switch size {
         case .extraSmall:
@@ -304,8 +294,6 @@ public struct FTableHeader: View {
         }
     }
     
-    /// Defines the icon size based on ``FTableHeaderSize``
-    /// - Returns: ``Font``
     private func getIconFont() -> Font {
         switch size {
         case .extraSmall:
@@ -319,14 +307,10 @@ public struct FTableHeader: View {
         }
     }
     
-    /// Returns ``valueColor`` for ``iconColor`` if other is not specified
-    /// - Returns: ``Color``
     private func getIconColor() -> Color {
         iconColor ?? labelColor
     }
     
-    /// Defines the padding size between value and icon based on ``FTableHeaderSize``
-    /// - Returns: ``CGFloat``
     private func getValuePaddings() -> CGFloat {
         switch alignment {
         case .left, .center, .right:
@@ -345,8 +329,6 @@ public struct FTableHeader: View {
         }
     }
     
-    /// Defines the horizontal padding size based on ``FTableHeaderSize``
-    /// - Returns: ``CGFloat``
     private func getHorizontalPadding() -> CGFloat {
         switch size {
         case .large:
@@ -360,8 +342,6 @@ public struct FTableHeader: View {
         }
     }
     
-    /// Defines the corner radius of ``FTableHeader`` for ``.card`` style option of ``FTableHeaderStyle`` based on ``FTableHeaderSize``
-    /// - Returns: ``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch style {
         case .plain:
@@ -389,7 +369,6 @@ public struct FTableHeader: View {
         }
     }
     
-    /// Main header content stack for ``.left``, ``.center``. ``.right`` alignent of ``FTableHeaderAlignemnt``
     @ViewBuilder
     private var contentStack: some View {
         HStack(spacing: getValuePaddings()) {
@@ -405,7 +384,6 @@ public struct FTableHeader: View {
         }
     }
     
-    /// Main header content stack for ``.balanced`` alignent of ``FTableCellAlignemnt``
     @ViewBuilder
     private func balancedContentStack(width: CGFloat) -> some View {
         HStack {
@@ -425,7 +403,6 @@ public struct FTableHeader: View {
         .padding(.horizontal, getHorizontalPadding())
     }
     
-    /// Defines the content alignment of the table header based on ``FTableHeaderAlignment`` for ``.fillContainer`` and ``.fixedWidth`` options of ``FTableHeaderSizingMode``
     @ViewBuilder
     private var headerContentForFixedWidthAndFillContainer: some View {
         GeometryReader { geometry in
@@ -459,7 +436,6 @@ public struct FTableHeader: View {
         }
     }
     
-    /// Defines the content alignment of the table cell  for ``.hugContents`` option of ``FTableHeaderSizingMode``
     @ViewBuilder
     private var headerContentForHugContents: some View {
         VStack(spacing: 0) {
@@ -480,7 +456,6 @@ public struct FTableHeader: View {
         }
     }
     
-    /// Content placement
     @ViewBuilder
     private var headerContent: some View {
         switch sizingMode {

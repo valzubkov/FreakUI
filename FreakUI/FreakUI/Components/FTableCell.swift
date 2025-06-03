@@ -134,24 +134,18 @@ extension FTableCellSizingMode: CaseIterable {
 
 /// Table with 2 types and XX appearances
 ///
-/// ``FTableCellType``:
-/// - plain, withAction
+/// ``FTableCellType``
 ///
-/// ``FTableCellStyle``:
-/// - plain, card
+/// ``FTableCellStyle``
 ///
-/// ``FTableCellSize``:
-/// - large, medium, small
+/// ``FTableCellSize``
 ///
-/// ``FTableCellAlignment``:
-/// - left, center, right, balanced
+/// ``FTableCellAlignment``
 ///
-/// ``FTableCellSizingMode``:
-/// - fillContainer, hugContents, fixedWidth
-///
+/// ``FTableCellSizingMode``
 ///
 /// > Note:
-/// ``FTableCell`` can have an action. In that case, choose the intializer with ``action`` option.
+/// `FTableCell` can have an action. In that case, choose the intializer with `action` option.
 ///
 /// ```swift
 /// FTableCell(
@@ -222,7 +216,7 @@ public struct FTableCell: View {
     private let action: (() -> Void)?
     private let isDisabled: Bool?
     
-    /// For ``withAction`` type of ``FTableCellType``
+    /// For `withAction` type of `FTableCellType`
     public init(
         type: FTableCellType,
         style: FTableCellStyle,
@@ -263,7 +257,7 @@ public struct FTableCell: View {
         self.isDisabled = isDisabled
     }
     
-    /// For ``plain`` type of ``FTableCellType``
+    /// For `plain` type of `FTableCellType`
     public init(
         type: FTableCellType,
         style: FTableCellStyle,
@@ -302,8 +296,6 @@ public struct FTableCell: View {
         self.isDisabled = nil
     }
     
-    /// Defines an appropriate value type for value based on ``FValueType``
-    /// - Returns: ``String``
     private func getValue() -> String {
         if shortenValue {
             return value.formattedValue()
@@ -311,8 +303,6 @@ public struct FTableCell: View {
         return value.plainValue()
     }
     
-    /// Defines the value font size based on ``FTableCellSize``
-    /// - Returns: ``Font``
     private func getValueFont() -> Font {
         switch size {
         case .extraSmall:
@@ -326,8 +316,6 @@ public struct FTableCell: View {
         }
     }
     
-    /// Defines an appropriate value type for value based on ``FValueType``
-    /// - Returns: ``String``
     private func getLabel() -> String {
         guard let label else {
             return ""
@@ -338,8 +326,6 @@ public struct FTableCell: View {
         return shouldShorten ? label.formattedValue() : label.plainValue()
     }
     
-    /// Defines the label font size based on ``FTableCellSize``
-    /// - Returns: ``Font``
     private func getLabelFont() -> Font {
         switch size {
         case .extraSmall:
@@ -353,14 +339,10 @@ public struct FTableCell: View {
         }
     }
     
-    /// Returns ``valueColor`` for ``labelColor`` if other is not specified
-    /// - Returns: ``Color``
     private func getLabelColor() -> Color {
         labelColor ?? valueColor
     }
     
-    /// Defines the icon size based on ``FTableCellSize``
-    /// - Returns: ``Font``
     private func getIconFont() -> Font {
         switch size {
         case .extraSmall:
@@ -374,14 +356,10 @@ public struct FTableCell: View {
         }
     }
     
-    /// Returns ``valueColor`` for ``iconColor`` if other is not specified
-    /// - Returns: ``Color``
     private func getIconColor() -> Color {
         iconColor ?? valueColor
     }
     
-    /// Defines the padding size between value and label based on ``FTableCellSize``
-    /// - Returns: ``CGFloat``
     private func getValuePaddings() -> CGFloat {
         switch alignment {
         case .left, .center, .right:
@@ -400,8 +378,6 @@ public struct FTableCell: View {
         }
     }
     
-    /// Defines the horizontal padding size based on ``FTableCellSize``
-    /// - Returns: ``CGFloat``
     private func getHorizontalPaddings() -> CGFloat {
         switch size {
         case .large:
@@ -415,8 +391,6 @@ public struct FTableCell: View {
         }
     }
     
-    /// Defines the corner radius of ``FTableCell`` for ``.card`` style option of ``FTableCellStyle`` based on ``FTableCellSize``
-    /// - Returns: ``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch style {
         case .plain:
@@ -444,7 +418,6 @@ public struct FTableCell: View {
         }
     }
     
-    /// Main cell content stack for ``.left``, ``.center``. ``.right`` alignent of ``FTableCellAlignemnt``
     @ViewBuilder
     private var contentStack: some View {
         HStack(spacing: getValuePaddings()) {
@@ -459,7 +432,6 @@ public struct FTableCell: View {
         }
     }
     
-    /// Main cell content stack for ``.balanced`` alignent of ``FTableCellAlignemnt``
     @ViewBuilder
     private func balancedContentStack(width: CGFloat) -> some View {
         HStack {
@@ -478,7 +450,6 @@ public struct FTableCell: View {
         .padding(.horizontal, getHorizontalPaddings())
     }
     
-    /// Defines the content alignment of the table cell based on ``FTableCellAlignment`` for ``.fillContainer`` and ``.fixedWidth`` options of ``FTableCellSizingMode``
     @ViewBuilder
     private var cellContentForFixedWidthAndFillContainer: some View {
         GeometryReader { geometry in
@@ -515,7 +486,6 @@ public struct FTableCell: View {
         }
     }
     
-    /// Defines the content alignment of the table cell  for ``.hugContents`` option of ``FTableCellSizingMode``
     @ViewBuilder
     private var cellContentForHugContents: some View {
         VStack(spacing: 0) {
@@ -540,7 +510,6 @@ public struct FTableCell: View {
         }
     }
     
-    /// Content placement
     @ViewBuilder
     private var cellContent: some View {
         switch sizingMode {

@@ -7,6 +7,10 @@
 
 import SwiftUI
 
+/// Appreciate if tou will add this to your app!
+///
+///  > Important:
+/// This object is expected to be updated and restructured in the future, use with caution.
 public struct PoweredByFreakUI: View {
     private var freakUIURL: URL {
         URL(string: "https://freakui.com")!

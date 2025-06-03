@@ -129,7 +129,6 @@ public struct FButtonModifier: ViewModifier {
             )
     }
     
-    /// Defines the background color based on ``FButtonStyle``
     private var backgroundForStyle: Color {
         if let customColor {
             switch style {
@@ -169,7 +168,6 @@ public struct FButtonModifier: ViewModifier {
         }
     }
     
-    /// Defines the foreground color based on ``FButtonStyle``
     private var foregroundForStyle: Color {
         if let customColor {
             switch style {
@@ -208,7 +206,6 @@ public struct FButtonModifier: ViewModifier {
         }
     }
     
-    /// Defines the borders based on ``FButtonStyle``
     private var borderForStyle: Color {
         if let customColor {
             switch style {
@@ -249,14 +246,6 @@ public struct FButtonModifier: ViewModifier {
 }
 
 extension View {
-    /// ViewExtension for convenient usage
-    ///
-    /// - Parameters:
-    ///   - style: ``FButtonStyle``
-    ///   - height: ``CGFloat``
-    ///   - paddings: ``CGFloat``
-    ///   - cornerRadius: ``CGFloat``
-    ///   - customColor: ``Color``
     public func fButtonModifier(
         style: FButtonStyle,
         paddings: CGFloat,
@@ -305,8 +294,6 @@ public struct FButtonLabel: View {
         self.customColor = customColor
     }
     
-    /// Defines the size of the title based on ``FButtonSize``
-    /// - Returns: ``Font``
     private func getTitleFont() -> Font {
         switch size {
         case .small:
@@ -318,8 +305,6 @@ public struct FButtonLabel: View {
         }
     }
     
-    /// Defines the size of the icon based on ``FButtonSize``
-    /// - Returns: ``Font``
     private func getIconFont() -> Font {
         switch size {
         case .small:
@@ -331,8 +316,6 @@ public struct FButtonLabel: View {
         }
     }
     
-    /// Defines the spacing between icon and title based on ``FButtonSize``
-    /// - Returns: ``CGFloat``
     private func getGap() -> CGFloat {
         switch size {
         case .small:
@@ -344,8 +327,6 @@ public struct FButtonLabel: View {
         }
     }
     
-    /// Defines the vertical padding based on ``FButtonSize``
-    /// - Returns: ``CGFloat``
     private func getVerticalPaddings() -> CGFloat {
         switch size {
         case .large:
@@ -357,8 +338,6 @@ public struct FButtonLabel: View {
         }
     }
     
-    /// Defines the corner radius based on ``FButtonSize``
-    /// - Returns:``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .small:
@@ -403,23 +382,20 @@ public struct FButtonLabel: View {
 
 /// Button with 42 appearances of ``FButtonLabel``
 ///
-/// ``FButtonSize``:
-/// - primary, secondary, tertiary, quaternary, outlined, outlinedFilled, ghost
+/// ``FButtonSize``
 ///
-/// ``FButtonSize``:
-/// - large, medium, small
+/// ``FButtonSize``
 ///
-/// ``FButtonSizingMode``:
-/// - fillContainer, hugContents
+/// ``FButtonSizingMode``
 ///
 /// > Note:
 /// Title, leftIcon, rightIcon and customColor are optional. If you only need an icon, it doesn't matter if you choose leftIcon or rightIcon.
 ///
 /// > Important:
-/// cusomColor overrides the default color of ``FButtonStyle``, do not apply .primaryColor to customColor
+/// cusomColor overrides the default color of `FButtonStyle`, do not apply .primaryColor to customColor
 ///
 /// > Tip:
-/// If you use .fillContainer as ``FButtonSizingMode``, set paddings to 0
+/// If you use .fillContainer as `FButtonSizingMode`, set paddings to 0
 ///
 /// ```swift
 ///  FButton(

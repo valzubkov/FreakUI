@@ -26,17 +26,14 @@ public enum FTitleSize {
 
 /// Title with 2 types and 9 appearances
 ///
-/// ``FTitleStyle``:
-/// - title, subtitle, label
+/// ``FTitleStyle``
 ///
-/// ``FTitleType``:
-/// - plain, withNavigation
+/// ``FTitleType``
 ///
-/// ``FTitleSize``:
-/// - large, medium, small
+/// ``FTitleSize``
 ///
 /// > Tip:
-/// If you choose ``.withNavigation`` type of ``FTitleType``, wrap ``FTitle`` with ``Button`` to apply navigation logic.
+/// If you choose `.withNavigation` type of `FTitleType`, wrap `FTitle` with `Button` to apply navigation logic.
 ///
 /// ```swift
 /// FTitle(
@@ -72,8 +69,6 @@ public struct FTitle: View {
         self.labelColor = labelColor
     }
     
-    /// Defines label font based on ``FTitleSize``
-    /// - Returns: ``CGFloat``
     private func getLabelFont() -> Font {
         switch style {
         case .title:
@@ -106,8 +101,6 @@ public struct FTitle: View {
         }
     }
     
-    /// Defines the icon font based on ``FTitleSize``
-    /// - Returns: ``CGFloat``
     private func getIconFont() -> Font {
         switch size {
         case .small:
@@ -119,8 +112,6 @@ public struct FTitle: View {
         }
     }
     
-    /// Defines the spacing between the title label and the chevron icon based on ``FTitleSize``
-    /// - Returns: ``CGFloat``
     private func getChevronPadding() -> CGFloat {
         switch size {
         case .small:

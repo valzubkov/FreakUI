@@ -74,16 +74,13 @@ extension FTagSizingMode: CaseIterable {
     }
 }
 
-/// Tag with 24 appearances and optional ``XMark``
+/// Tag with 24 appearances and optional `XMark`
 ///
-/// ``FTagStyle``:
-/// - solid, outlinedFilled
+/// ``FTagStyle``
 ///
-/// ``FTagSize``:
-/// - large, medium, small
-///
-/// ``FTagSizingMode``:
-/// - fillContainer, hugContents
+/// ``FTagSize``
+/// 
+/// ``FTagSizingMode``
 ///
 /// ```swift
 /// FTag(
@@ -120,8 +117,6 @@ public struct FTag: View {
         self.withXMark = withXMark
     }
     
-    /// Defines label font size based on ``FTagSize``
-    /// - Returns: ``Font``
     private func getLabelFont() -> Font {
         switch size {
         case .large:
@@ -133,8 +128,6 @@ public struct FTag: View {
         }
     }
     
-    /// Defines ``XMark`` size based on ``FTagSize``
-    /// - Returns: ``Font``
     private func getXMarkFont() -> Font {
         switch size {
         case .large:
@@ -146,8 +139,6 @@ public struct FTag: View {
         }
     }
     
-    /// Defines horizontal padding values based on ``FTagSize``
-    /// - Returns: ``CGFloat``
     private func getHorizontalPaddings() -> CGFloat {
         switch size {
         case .large:
@@ -159,8 +150,6 @@ public struct FTag: View {
         }
     }
     
-    /// Defines vertical padding values based on ``FTagSize``
-    /// - Returns: ``CGFloat``
     private func getVerticalPaddings() -> CGFloat {
         switch size {
         case .large:
@@ -172,8 +161,6 @@ public struct FTag: View {
         }
     }
     
-    /// Defines spacing between ``Label`` and ``XMark`` based on ``FTagSize``
-    /// - Returns: ``CGFloat``
     private func getGap() -> CGFloat {
         switch size {
         case .large:
@@ -185,8 +172,6 @@ public struct FTag: View {
         }
     }
     
-    /// Defines corner radius based on ``FTagSize``
-    /// - Returns: ``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .large:
@@ -198,8 +183,6 @@ public struct FTag: View {
         }
     }
     
-    /// Defines stroke width based on ``FTagSize``
-    /// - Returns: ``CGFloat``
     private func getOutlineWidth() -> CGFloat {
         switch size {
         case .large:

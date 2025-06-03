@@ -7,6 +7,10 @@
 
 import SwiftUI
 
+/// Container for the bullet point
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct FStepWrapper<Content: View>: View {
     private let step: Int
     private let title: String
@@ -42,6 +46,10 @@ public struct FStepWrapper<Content: View>: View {
     }
 }
 
+/// Container for the line of text information
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct FInfoWrapper: View {
     private let text: String
     
@@ -73,6 +81,10 @@ public struct FInfoWrapper: View {
     }
 }
 
+/// Container for the toggle
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct FToggleWrapper<Content: View>: View {
     private let toggleLabel: String
     private let content: Content
@@ -96,6 +108,10 @@ public struct FToggleWrapper<Content: View>: View {
     }
 }
 
+/// Container for the picker
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct FPickerWrapper<Content: View, Style: PickerStyle>: View {
     private let pickerStyle: Style
     private let toggleLabel: String
@@ -127,6 +143,10 @@ public struct FPickerWrapper<Content: View, Style: PickerStyle>: View {
     }
 }
 
+/// Container for the disclosure group
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct FDisclosureGroupWrapper<Content: View>: View {
     private let title: String
     private let content: Content

@@ -7,6 +7,10 @@
 
 import SwiftUI
 
+/// Progress bar that reflects multiple values and shows their differience
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct DynamicProgressBar: View {
     private let value: Double
     private let plan: Double
@@ -100,6 +104,10 @@ public struct DynamicProgressBar: View {
     }
 }
 
+/// Progress bar with two values
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct ProgressBarDouble: View {
     private let value1: Double
     private let value1Color: Color
@@ -144,6 +152,10 @@ public struct ProgressBarDouble: View {
     }
 }
 
+/// Progress bar with a single value
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct ProgressBarSingle: View {
     private let value1: Double
     private let value1Color: Color
@@ -178,6 +190,10 @@ public struct ProgressBarSingle: View {
     }
 }
 
+/// Progress bar with the dashed value
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct ProgressBarSingleDashed: View {
     private let value1: Double
     private let value1Color: Color
@@ -234,6 +250,10 @@ public struct ProgressBarSingleDashed: View {
     }
 }
 
+/// Shape for the `ProgressBarSingleDashed`
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct DashedProgressShape: Shape {
     private let progress: Double
     
@@ -254,6 +274,10 @@ public struct DashedProgressShape: Shape {
     }
 }
 
+/// Circle progress bar
+///
+///  > Important:
+/// This object is expected to be updated and restructured in the future, use with caution.
 public struct ProgressBarCircle: View {
     private let progress: CGFloat
     
@@ -279,6 +303,10 @@ public struct ProgressBarCircle: View {
     }
 }
 
+/// Circle progress bar, that accepts the percent as a value
+///
+///  > Important:
+/// This object is expected to be updated and restructured in the future, use with caution.
 public struct ProgressBarCirclePercentage: View {
     private let title: String
     private let percentage: Double

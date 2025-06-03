@@ -65,7 +65,7 @@ import SwiftUI
 ///```
 ///
 /// > Note:
-/// In that case, ``.primaryGreen``, ``.primaryYellow`` and ``.primaryRed`` colors will use default values from FreakUI library
+/// In that case, `.primaryGreen`, `.primaryYellow` and `.primaryRed` colors will use default values from FreakUI library
 ///
 ///----------
 /// **Add the instance of your custom theme to your main app initializer**

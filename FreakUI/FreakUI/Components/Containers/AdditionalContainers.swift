@@ -7,6 +7,10 @@
 
 import SwiftUI
 
+/// Container for the information
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct InfoBlock: ViewModifier {
     public init() {}
     
@@ -25,6 +29,10 @@ public struct InfoBlock: ViewModifier {
     }
 }
 
+/// Container for the text editor
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct TextEditorBlock: ViewModifier {
     public init() {}
     

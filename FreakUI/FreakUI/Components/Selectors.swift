@@ -7,6 +7,10 @@
 
 import SwiftUI
 
+/// Row that allows to be selected
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct SelectionRow: View {
     private let label: String
     private let isSelected: Bool
@@ -47,6 +51,10 @@ public enum FSelectorSizingMode {
     case fillContainer
 }
 
+/// Checkbox or radiobutton selector
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct FSelector: View {
     private let size: FSelectorSize
     private let sizingMode: FSelectorSizingMode

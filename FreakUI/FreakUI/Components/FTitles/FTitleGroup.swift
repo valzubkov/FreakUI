@@ -19,11 +19,9 @@ public enum FTitleGroupSize {
 
 /// Group of title and subtitle with 2 types and 2 sizes
 ///
-/// ``FTitleGroupType``:
-/// - plain, withNavigation
-///
-/// ``FTitleGroupSize``:
-/// - large, medium
+/// ``FTitleGroupType``
+/// 
+/// ``FTitleGroupSize``
 ///
 /// ```swift
 /// FTitleGroup(
@@ -51,8 +49,6 @@ public struct FTitleGroup: View {
         self.subtitleLabel = subtitleLabel
     }
     
-    /// Defines verticval padding size based on ``FTitleGroupSize``
-    /// - Returns: ``CGFloat``
     private func getVerticalPadding() -> CGFloat {
         switch type {
         case .plain:
@@ -72,8 +68,6 @@ public struct FTitleGroup: View {
         }
     }
     
-    /// Defines ``FTitle`` size for ``titleLabel`` based on ``FTitleGroupSize``
-    /// - Returns: ``FTitleSize``
     private func getTitleSize() -> FTitleSize {
         switch size {
         case .large:
@@ -83,8 +77,6 @@ public struct FTitleGroup: View {
         }
     }
     
-    /// Defines ``FTitle`` size for ``subtitleLabel`` based on ``FTitleGroupSize``
-    /// - Returns: ``FTitleSize``
     private func getSubtitleSize() -> FTitleSize {
         switch size {
         case .large:

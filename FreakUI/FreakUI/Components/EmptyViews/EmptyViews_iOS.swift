@@ -9,6 +9,7 @@ import SwiftUI
 
 #if os(iOS)
 
+/// Deprecated, use ``FEmptyView`` instead
 public struct DefaultEmptyView: View {
     private let title: String
     private let subtitle: String
@@ -40,6 +41,7 @@ public struct DefaultEmptyView: View {
     }
 }
 
+/// Deprecated, use ``FEmptyView`` instead
 public struct DefaultEmptyViewWithAction: View {
     private let title: String
     private let subtitle: String
@@ -87,6 +89,7 @@ public struct DefaultEmptyViewWithAction: View {
     }
 }
 
+/// Deprecated, use ``FEmptyView`` instead
 public struct EmptySection: View {
     private let text: String
     
@@ -105,6 +108,7 @@ public struct EmptySection: View {
     }
 }
 
+/// Deprecated, use ``FEmptyView`` instead
 public struct EmptySectionWithAction: View {
     private let text: String
     private let icon: String

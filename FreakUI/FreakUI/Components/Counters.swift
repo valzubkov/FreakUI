@@ -7,6 +7,10 @@
 
 import SwiftUI
 
+/// Counter of the amount of steps
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct StepCounter: View {
     private let step: Int
     
@@ -28,6 +32,10 @@ public struct StepCounter: View {
     }
 }
 
+/// Counter of the amount
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct AmountCounter: View {
     private let amount: Int
     private let backgroundColor: Color

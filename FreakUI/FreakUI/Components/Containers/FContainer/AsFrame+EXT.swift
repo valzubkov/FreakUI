@@ -7,6 +7,10 @@
 
 import SwiftUI
 
+/// ``FContainer`` with paddings and stroke, but without the shadow
+/// 
+///  > Important:
+/// This object is expected to be updated and restructured in the future, use with caution.
 public struct AsFrame: ViewModifier {
     private let topPadding: CGFloat
     private let leftPadding: CGFloat

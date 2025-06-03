@@ -105,20 +105,16 @@ extension FDashboardCellCaptionType: CaseIterable {
 
 /// Dashboard data cell with 2 types and 24 appearances
 ///
-/// ``FDashboardCellType``:
-/// - plain, withNavigation
+/// ``FDashboardCellType``
 ///
-/// ``FDashboardCellSize``:
-/// - large, medium, small
+/// ``FDashboardCellSize``
 ///
-/// ``FDashboardCellAlignment``:
-/// - left, center, right, balanced
+/// ``FDashboardCellAlignment``
 ///
-/// ``FDashboardCellCaptionType``:
-/// - plain, badge
+/// ``FDashboardCellCaptionType``
 ///
 /// > Note:
-/// ``FDashboardCell`` can navigate to the view. In that case, choose the intializer with ``navigateTo`` option.
+/// `FDashboardCell` can navigate to the view. In that case, choose the intializer with `navigateTo` option.
 ///
 /// ```swift
 /// FDashboardCell(
@@ -181,7 +177,7 @@ public struct FDashboardCell: View {
     private let navigateTo: (() -> Void)?
     private let isDisabled: Bool?
     
-    /// For ``withNavigation`` type of ``FDashboardCellType``
+    /// For `withNavigatio`` type of `FDashboardCellType`
     public init(
         type: FDashboardCellType,
         size: FDashboardCellSize,
@@ -218,7 +214,7 @@ public struct FDashboardCell: View {
         self.isDisabled = isDisabled
     }
     
-    /// For ``plain`` type of ``FDashboardCellType``
+    /// For `plain` type of `FDashboardCellType`
     public init(
         type: FDashboardCellType,
         size: FDashboardCellSize,
@@ -253,7 +249,6 @@ public struct FDashboardCell: View {
         self.isDisabled = nil
     }
     
-    /// Returns plain label for ``.plain`` type of ``FDashboardCellType`` and label with chevron for ``.withNavigation`` type of ``FDashboardCellType``
     @ViewBuilder
     private var labelContent: some View {
         if type == .withNavigation && !(isDisabled ?? true) {
@@ -277,8 +272,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines the size of the label font based on ``FDashboardCellSize``
-    /// - Returns: ``Font``
     private func getLabelFont() -> Font {
         switch size {
         case .large:
@@ -290,8 +283,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines the size of the chevron font based on ``FDashboardCellSize``
-    /// - Returns: ``Font``
     private func getChevronFont() -> Font {
         switch size {
         case .large:
@@ -303,8 +294,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines the padding between the label and chevron based on ``FDashboardCellSize``
-    /// - Returns: ``CGFloat``
     private func getLabelPadding() -> CGFloat {
         switch size {
         case .large:
@@ -316,8 +305,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines the padding between the label and main cell based on ``FDashboardCellSize``
-    /// - Returns: ``CGFloat``
     private func getMainPadding() -> CGFloat {
         switch size {
         case .large:
@@ -329,8 +316,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines the size of the ``FDataLabel`` based on ``FDashboardCellSize``
-    /// - Returns: ``FDashboardCellSize``
     private func getDataLabelSize() -> FDataLabelSize {
         switch size {
         case .large:
@@ -342,8 +327,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines an appropriate value type for caption based on ``FValueType``
-    /// - Returns: ``String``
     private func getCaption() -> String {
         if shortenCaption {
             return caption.formattedValue()
@@ -351,8 +334,6 @@ public struct FDashboardCell: View {
         return caption.plainValue()
     }
     
-    /// Defines the size of the caption font based on ``FDashboardCellSize``
-    /// - Returns: ``Font``
     private func getCaptionFont() -> Font {
         switch size {
         case .large:
@@ -364,8 +345,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines the padding between the caption and the horizontal seides of the cell based on ``FDashboardCellSize``
-    /// - Returns: ``CGFloat``
     private func getHorizontalCellPaddings() -> CGFloat {
         switch size {
         case .large:
@@ -377,8 +356,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines the seze of the ``FBadge`` based on ``FDashboardCellSize``
-    /// - Returns: ``FBadgeSize``
     private func getBadgeSize() -> FBadgeSize {
         switch size {
         case .large:
@@ -390,8 +367,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines the corner radius of the cell based on ``FDashboardCellSize``
-    /// - Returns: ``CGFloat``
     private func getCornerRadius() -> CGFloat {
         switch size {
         case .large:
@@ -403,7 +378,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines the content alignment of the dashboard cell based on ``FDashboardCellAlignment``
     @ViewBuilder
     private var mainCellContent: some View {
         switch alignment {
@@ -623,7 +597,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Defines the content alignment of the label based on ``FDashboardCellAlignment``
     @ViewBuilder
     private var labelContentPlacement: some View {
         switch alignment {
@@ -651,7 +624,6 @@ public struct FDashboardCell: View {
         }
     }
     
-    /// Combines dashboard cell and label
     @ViewBuilder
     private var content: some View {
         VStack(spacing: getMainPadding()) {

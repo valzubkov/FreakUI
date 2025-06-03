@@ -14,6 +14,7 @@ public enum ValueType {
     case date
 }
 
+/// Deprecated, use ``FDataRow`` instead
 public struct DataRowSpaced: View {
     private let type: ValueType
     private let value: Any
@@ -57,6 +58,10 @@ public struct DataRowSpaced: View {
     }
 }
 
+/// Data row for the financial balance
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct BalanceRow: View {
     private let name: String
     private let earnings: String

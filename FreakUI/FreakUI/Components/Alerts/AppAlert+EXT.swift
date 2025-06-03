@@ -7,17 +7,29 @@
 
 import SwiftUI
 
+/// Two types of ``AnyAppAlert``
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public enum AlertType {
     case alert
     case confirmationDialog
 }
 
+/// Protocol for ``AnyAppAlert``
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public protocol AppAlert {
     var title: String { get }
     var subtitle: String? { get }
     var buttons: AnyView { get }
 }
 
+/// Main structure of ``AnyAppAlert``
+/// 
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
 public struct AnyAppAlert: AppAlert {
     public var title: String
     public var subtitle: String? = nil

@@ -10,9 +10,6 @@ import SwiftUI
 
 #if os(macOS)
 
-// MARK: - For Colors
-// Work around for modifiers that conform to Color
-
 /// NSColor that updates based on the current user's color scheme
 extension NSColor {
     public convenience init(
@@ -44,9 +41,6 @@ extension Color {
         ))
     }
 }
-
-// MARK: - For HEX Convertion
-// Work around for converting Colors to and from HEX
 
 /// Converting Color to HEX
 extension Color {
@@ -85,10 +79,6 @@ extension Color {
         )
     }
 }
-
-
-// MARK: - For converting to NSColor
-// Converting to NSColor
 
 extension Color {
     public func toNSColor() -> NSColor? {

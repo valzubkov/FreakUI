@@ -7,10 +7,10 @@
 
 import SwiftUI
 
-// MARK: - Actions in the Toolbar
-// Commonly used toolbar actions
-
-/// For save, add
+/// Button for the `Toolbar`, that accepts the changes in the 'sheet'
+///
+///  > Important:
+/// This object is expected to be updated and restructured in the future, use with caution.
 public struct ToolbarAccept: View {
     @Environment(\.isEnabled) private var isEnabled: Bool
     
@@ -36,7 +36,10 @@ public struct ToolbarAccept: View {
     }
 }
 
-/// For dismiss
+/// Button for the `Toolbar`, that dismisses the 'sheet'
+///
+///  > Important:
+/// This object is expected to be updated and restructured in the future, use with caution.
 public struct ToolbarDismiss: View {
     let text: String
     let onPressed: () -> Void
