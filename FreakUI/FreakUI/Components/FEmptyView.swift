@@ -331,6 +331,24 @@ public struct FEmptyView: View {
     }
     
     @ViewBuilder
+    private var plain: some View {
+        VStack {
+            if verticalSizingMode == .fillContainer {
+                Spacer()
+            }
+            HStack(alignment: .center) {
+                Spacer()
+                content
+                Spacer()
+            }
+            if verticalSizingMode == .fillContainer {
+                Spacer()
+            }
+        }
+        .background(backgroundColor)
+    }
+    
+    @ViewBuilder
     private var asFrame: some View {
         if let strokeColor = strokeColor {
             FContainer(
@@ -419,7 +437,7 @@ public struct FEmptyView: View {
     private var contentPlacement: some View {
         switch style {
         case .plain:
-            content
+            plain
         case .card:
             asCard
         case .block:
