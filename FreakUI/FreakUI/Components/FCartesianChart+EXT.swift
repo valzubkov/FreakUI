@@ -14,32 +14,10 @@ public enum FCartesianChartSize {
     case small
 }
 
-extension View {
-    public func fCartesianChart(
-        size: FCartesianChartSize,
-        height: CGFloat,
-        chartVisibleDomain: Int,
-        initialScrollPosition: UnitPoint,
-        xAxisMarksValues: [String]? = nil,
-        showYAxisValues: Bool,
-        backgroundColor: Color
-    ) -> some View {
-        self.modifier(FCartesianChart(
-            size: size,
-            height: height,
-            visibleDomain: chartVisibleDomain,
-            initialScrollPosition: initialScrollPosition,
-            xAxisLabels: xAxisMarksValues,
-            showYAxisValues: showYAxisValues,
-            backgroundColor: backgroundColor
-        ))
-    }
-}
-
 /// Chart design for cortesian charts with 3 appearances
 public struct FCartesianChart: ViewModifier {
     private let size: FCartesianChartSize
-    private let height: CGFloat
+    private let height: CGFloat?
     private let visibleDomain: Int
     private let initialScrollPosition: UnitPoint
     private let xAxisLabels: [String]?
@@ -48,7 +26,7 @@ public struct FCartesianChart: ViewModifier {
     
     public init(
         size: FCartesianChartSize,
-        height: CGFloat,
+        height: CGFloat?,
         visibleDomain: Int,
         initialScrollPosition: UnitPoint,
         xAxisLabels: [String]?,
@@ -257,5 +235,27 @@ public struct FCartesianChart: ViewModifier {
             .background(backgroundColor)
             .cornerRadius(getCornerRadius())
             .frame(height: height)
+    }
+}
+
+extension View {
+    public func fCartesianChart(
+        size: FCartesianChartSize,
+        height: CGFloat? = nil,
+        chartVisibleDomain: Int,
+        initialScrollPosition: UnitPoint,
+        xAxisMarksValues: [String]? = nil,
+        showYAxisValues: Bool,
+        backgroundColor: Color
+    ) -> some View {
+        self.modifier(FCartesianChart(
+            size: size,
+            height: height,
+            visibleDomain: chartVisibleDomain,
+            initialScrollPosition: initialScrollPosition,
+            xAxisLabels: xAxisMarksValues,
+            showYAxisValues: showYAxisValues,
+            backgroundColor: backgroundColor
+        ))
     }
 }
