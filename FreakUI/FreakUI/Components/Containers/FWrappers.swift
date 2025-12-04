@@ -7,6 +7,32 @@
 
 import SwiftUI
 
+public enum FWrapperSize {
+    case large
+    case medium
+    case small
+}
+
+extension FWrapperSize: CaseIterable {
+    public static var allCases: [FWrapperSize] = [
+        .large,
+        .medium,
+        .small
+    ]
+    
+    public var displayName: String {
+        switch self {
+        case .large:
+            return "Large"
+        case .medium:
+            return "Medium"
+        case .small:
+            return "Small"
+        }
+    }
+}
+
+
 /// Container for the bullet point
 ///
 ///  > Warning:
@@ -115,23 +141,37 @@ public struct FToggleWrapper<Content: View>: View {
 public struct FPickerWrapper<Content: View, Style: PickerStyle>: View {
     private let pickerStyle: Style
     private let toggleLabel: String
+    private let size: FWrapperSize
     private let content: Content
     
     public init(
         pickerStyle: Style,
         toggleLabel: String,
+        size: FWrapperSize,
         @ViewBuilder content: () -> Content
     ) {
         self.pickerStyle = pickerStyle
         self.toggleLabel = toggleLabel
+        self.size = size
         self.content = content()
+    }
+    
+    public func getFontSize() -> Font {
+        switch size {
+        case .small:
+            return .bodyMD
+        case .medium:
+            return .bodyLG
+        case .large:
+            return .bodyXL
+        }
     }
     
     public var body: some View {
         HStack(alignment: .center) {
             Text(toggleLabel)
                 .foregroundColor(.secondaryFont)
-                .font(.bodyMD)
+                .font(getFontSize())
 
             Spacer()
 
