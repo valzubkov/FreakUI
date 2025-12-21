@@ -213,14 +213,26 @@ public struct FDisclosureGroupWrapper<Content: View>: View {
 ///
 ///  > Warning:
 /// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
-struct FVerticalWheelPicker: View {
+public struct FVerticalWheelPicker: View {
     @Binding var value: Int
-    let label: String
-    let range: Int
-    let height: CGFloat
+    private let label: String
+    private let range: Int
+    private let height: CGFloat
+    
+    public init(
+        value: Binding<Int>,
+        label: String,
+        range: Int,
+        height: CGFloat
+    ) {
+        self._value = value
+        self.label = label
+        self.range = range
+        self.height = height
+    }
     
     @ViewBuilder
-    private var labelPlacement: some View {
+    public var labelPlacement: some View {
         HStack(alignment: .center) {
             Spacer()
             Text(label.uppercased())
@@ -230,7 +242,7 @@ struct FVerticalWheelPicker: View {
         }
     }
     
-    var body: some View {
+    public var body: some View {
         VStack(alignment: .leading, spacing: .padding4XS) {
             labelPlacement
             Picker(label, selection: $value) {
