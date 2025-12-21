@@ -209,3 +209,37 @@ public struct FDisclosureGroupWrapper<Content: View>: View {
     }
 }
 
+/// Container for the wheel style Picker with a title on top
+///
+///  > Warning:
+/// This object is expected to be deprecated in the future, use with caution. Migration instructions will be provided in the release notes.
+struct FVerticalWheelPicker: View {
+    @Binding var value: Int
+    let label: String
+    let range: Int
+    let height: CGFloat
+    
+    @ViewBuilder
+    private var labelPlacement: some View {
+        HStack(alignment: .center) {
+            Spacer()
+            Text(label.uppercased())
+                .font(.labelMD)
+                .singleLineLimit()
+            Spacer()
+        }
+    }
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: .padding4XS) {
+            labelPlacement
+            Picker(label, selection: $value) {
+                ForEach(1 ... range, id: \.self) {
+                    Text("\($0)")
+                }
+            }
+            .pickerStyle(.wheel)
+            .frame(height: height)
+        }
+    }
+}
