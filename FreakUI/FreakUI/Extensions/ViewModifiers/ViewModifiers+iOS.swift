@@ -15,10 +15,11 @@ public struct DurationInsert: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .keyboardType(.decimalPad)
+            .font(.numberMD)
             .foregroundStyle(.primaryFont)
-            .paddings(left: 10, right: 10, top: 12, bottom: 12)
-            .background(.secondaryBackground)
-            .cornerRadius(8)
+            .paddings(left: .paddingXS, right: .paddingXS, top: 0, bottom: 0)
+            .background(.primaryBackground)
+            .cornerRadius(.radius2XS)
     }
 }
 
@@ -28,11 +29,11 @@ public struct WeightInsert: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .keyboardType(.decimalPad)
-            .font(.system(size: 19, weight: .regular))
-            .paddings(left: 16, right: 16, top: 0, bottom: 0)
-            .frame(height: 50.0)
-            .background(.gray.opacity(0.1))
-            .cornerRadius(10)
+            .font(.numberMD)
+            .foregroundStyle(.primaryFont)
+            .paddings(left: .paddingXS, right: .paddingXS, top: 0, bottom: 0)
+            .background(.secondaryBackground)
+            .cornerRadius(.radius2XS)
     }
 }
 

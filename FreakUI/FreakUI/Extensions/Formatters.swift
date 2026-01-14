@@ -313,4 +313,28 @@ extension Binding where Value == String {
             }
         )
     }
+    
+    public static func intToStringForUserInput(_ int: Binding<Int>) -> Binding<String> {
+        Binding<String>(
+            get: {
+                let formatter = NumberFormatter()
+                formatter.numberStyle = .decimal
+                formatter.locale = Locale.current
+                return formatter.string(from: NSNumber(value: int.wrappedValue)) ?? ""
+            },
+            set: { newValue in
+                let filtered = newValue.filter { "0123456789.,".contains($0) }
+                let components = filtered.components(separatedBy: CharacterSet(charactersIn: ".,"))
+                
+                let integerPart = components[0]
+                let decimalPart = components.count > 1 ? components[1] : ""
+                
+                let normalized = integerPart + (decimalPart.isEmpty ? "" : "." + decimalPart)
+                
+                if let number = Int(normalized) {
+                    int.wrappedValue = number
+                }
+            }
+        )
+    }
 }
