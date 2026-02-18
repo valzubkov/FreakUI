@@ -209,6 +209,8 @@ public struct FDisclosureGroupWrapper<Content: View>: View {
     }
 }
 
+#if os(iOS)
+
 /// Container for the wheel style Picker with a title on top
 ///
 ///  > Warning:
@@ -255,3 +257,5 @@ public struct FVerticalWheelPicker: View {
         }
     }
 }
+
+#endif

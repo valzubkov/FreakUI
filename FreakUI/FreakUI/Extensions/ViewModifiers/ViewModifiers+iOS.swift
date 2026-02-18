@@ -52,6 +52,19 @@ public struct InputFrame: ViewModifier {
     }
 }
 
+public struct TextInputStyle: ViewModifier {
+    public init() {}
+    
+    public func body(content: Content) -> some View {
+        content
+            .textFieldStyle(.plain)
+            .font(.bodyXL)
+            .paddings(left: .paddingXS, right: .padding2XS, top: .paddingS, bottom: .paddingS)
+            .background(.secondaryBackground)
+            .cornerRadius(.radius4XS)
+    }
+}
+
 struct NewRecordPickerStyles: ViewModifier {
     public init() {}
     

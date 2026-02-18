@@ -22,6 +22,10 @@ extension View {
         modifier(InputFrame())
     }
     
+    public func textInputStyle() -> some View {
+        modifier(TextInputStyle())
+    }
+    
     public func newRecordPickerStyles() -> some View {
         modifier(NewRecordPickerStyles())
     }

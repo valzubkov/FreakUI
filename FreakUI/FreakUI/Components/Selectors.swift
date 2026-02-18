@@ -59,6 +59,7 @@ public struct FSelector: View {
     private let size: FSelectorSize
     private let sizingMode: FSelectorSizingMode
     private let selectorLabel: String
+    private let customColor: Color?
     private let selection: Bool
     private let toggleSelection: () -> Void
     
@@ -66,12 +67,14 @@ public struct FSelector: View {
         size: FSelectorSize,
         sizingMode: FSelectorSizingMode,
         selectorLabel: String,
+        customColor: Color? = nil,
         selection: Bool,
         toggleSelection: @escaping () -> Void
     ) {
         self.size = size
         self.sizingMode = sizingMode
         self.selectorLabel = selectorLabel
+        self.customColor = customColor
         self.selection = selection
         self.toggleSelection = toggleSelection
     }
@@ -98,16 +101,24 @@ public struct FSelector: View {
         }
     }
     
+    private func getColor() -> Color {
+        if let customColor {
+            return customColor
+        } else {
+            return .primaryAccent
+        }
+    }
+    
     public var body: some View {
         Button {
             toggleSelection()
         } label: {
             HStack(spacing: getGap()) {
                 Image(systemName: selection ? "checkmark.circle.fill" : "circle")
-                    .foregroundColor(selection ? .primaryAccent : .secondaryFont)
+                    .foregroundColor(selection ? getColor() : .secondaryFont)
                 Text(selectorLabel)
                     .font(getLabelFont())
-                    .foregroundColor(selection ? .primaryAccent : .secondaryFont)
+                    .foregroundColor(selection ? getColor() : .secondaryFont)
                 if sizingMode == .fillContainer {
                     Spacer()
                 }
