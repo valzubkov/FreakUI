@@ -234,6 +234,45 @@ public struct FBadge: View {
             case .chartMarker:
                 return .numberXS
             }
+        case .decimal:
+            switch size {
+            case .large:
+                return .numberXL
+            case .medium:
+                return .numberLG
+            case .small:
+                return .numberMD
+            case .extraSmall:
+                return .numberSM
+            case .chartMarker:
+                return .numberXS
+            }
+        case .signedDecimal:
+            switch size {
+            case .large:
+                return .numberXL
+            case .medium:
+                return .numberLG
+            case .small:
+                return .numberMD
+            case .extraSmall:
+                return .numberSM
+            case .chartMarker:
+                return .numberXS
+            }
+        case .twoDigitsDecimal:
+            switch size {
+            case .large:
+                return .numberXL
+            case .medium:
+                return .numberLG
+            case .small:
+                return .numberMD
+            case .extraSmall:
+                return .numberSM
+            case .chartMarker:
+                return .numberXS
+            }
         case .string:
             switch size {
             case .large:
