@@ -28,6 +28,7 @@ extension Font {
     public static let numberXS = Font.system(size: 12, weight: .bold, design: .monospaced)
     public static let numberXXS = Font.system(size: 10, weight: .semibold, design: .monospaced)
     
+    public static let captionXL = Font.system(size: 16, weight: .semibold, design: .default)
     public static let captionLG = Font.system(size: 14, weight: .semibold, design: .default)
     public static let captionMD = Font.system(size: 12, weight: .semibold, design: .default)
     public static let captionSM = Font.system(size: 10, weight: .semibold, design: .default)

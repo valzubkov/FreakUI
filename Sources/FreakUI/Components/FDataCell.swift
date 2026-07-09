@@ -50,6 +50,7 @@ extension FDataCellStyle: CaseIterable {
 }
 
 public enum FDataCellSize {
+    case extraLarge
     case large
     case medium
     case small
@@ -57,6 +58,7 @@ public enum FDataCellSize {
 
 extension FDataCellSize: CaseIterable {
     nonisolated(unsafe) public static var allCases: [FDataCellSize] = [
+        .extraLarge,
         .large,
         .medium,
         .small
@@ -64,6 +66,8 @@ extension FDataCellSize: CaseIterable {
     
     public var displayName: String {
         switch self {
+        case .extraLarge:
+            return "Extra Large"
         case .large:
             return "Large"
         case .medium:
@@ -252,6 +256,8 @@ public struct FDataCell: View {
             return .numberMD
         case .large:
             return .numberMD
+        case .extraLarge:
+            return .numberLG
         }
     }
     
@@ -263,6 +269,8 @@ public struct FDataCell: View {
             return .captionMD
         case .large:
             return .captionLG
+        case .extraLarge:
+            return .captionXL
         }
     }
     
@@ -274,6 +282,8 @@ public struct FDataCell: View {
             return .padding2XS
         case .large:
             return .paddingXS
+        case .extraLarge:
+            return .paddingS
         }
     }
     
@@ -285,6 +295,8 @@ public struct FDataCell: View {
             return .padding2XS
         case .large:
             return .paddingXS
+        case .extraLarge:
+            return .paddingS
         }
     }
     
@@ -298,6 +310,8 @@ public struct FDataCell: View {
                 return .paddingNone
             case .large:
                 return .paddingNone
+            case .extraLarge:
+                return .paddingNone
             }
         case .hugContents:
             switch size {
@@ -307,6 +321,8 @@ public struct FDataCell: View {
                 return .paddingS
             case .large:
                 return .paddingM
+            case .extraLarge:
+                return .paddingL
             }
         }
     }
@@ -319,6 +335,8 @@ public struct FDataCell: View {
             return .paddingXS
         case .large:
             return .paddingS
+        case .extraLarge:
+            return .paddingM
         }
     }
     
@@ -330,6 +348,8 @@ public struct FDataCell: View {
             return .radius3XS
         case .large:
             return .radius2XS
+        case .extraLarge:
+            return .radiusS
         }
     }
     
