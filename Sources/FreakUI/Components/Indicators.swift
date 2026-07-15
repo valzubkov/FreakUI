@@ -41,7 +41,7 @@ public struct SessionStatusIndicator: View {
             case .active:
                 HStack(alignment: .center, spacing: 6) {
                     Text("Active")
-                        .font(.captionLG)
+                        .font(.captionL(weight: .semibold))
 
                     Ellipse()
                         .frame(width: 12, height: 12)
@@ -50,7 +50,7 @@ public struct SessionStatusIndicator: View {
             case .finished:
                 HStack(alignment: .center, spacing: 6) {
                     Text("Finished")
-                        .font(.captionLG)
+                        .font(.captionL(weight: .semibold))
 
                     Ellipse()
                         .frame(width: 12, height: 12)
@@ -62,7 +62,7 @@ public struct SessionStatusIndicator: View {
             case .active:
                 HStack {
                     Text("Active")
-                        .font(.captionLG)
+                        .font(.captionL(weight: .semibold))
                         .foregroundStyle(.white)
                         .paddings(left: 8, right: 8, top: 4, bottom: 4)
                 }
@@ -71,7 +71,7 @@ public struct SessionStatusIndicator: View {
             case .finished:
                 HStack {
                     Text("Finished")
-                        .font(.captionLG)
+                        .font(.captionL(weight: .semibold))
                         .foregroundStyle(.white)
                         .paddings(left: 8, right: 8, top: 4, bottom: 4)
                 }
@@ -119,11 +119,11 @@ public struct WordStatusIndictor: View {
             switch status {
             case .learned:
                 Image(systemName: "checkmark.seal.fill")
-                    .font(.bodyMD)
+                    .font(.icon2XS(weight: .regular))
                     .foregroundStyle(.primaryGreen)
             case .difficult:
                 Image(systemName: "exclamationmark.circle.fill")
-                    .font(.bodyMD)
+                    .font(.icon2XS(weight: .regular))
                     .foregroundStyle(.primaryRed)
             }
         case .text:
@@ -131,7 +131,7 @@ public struct WordStatusIndictor: View {
             case .learned:
                 HStack {
                     Text("Mastered")
-                        .font(.system(size: 10, weight: .semibold, design: .default))
+                        .font(.captionXS(weight: .semibold))
                         .paddings(left: 6, right: 6, top: 2, bottom: 2)
                         .foregroundStyle(.white)
                 }
@@ -140,7 +140,7 @@ public struct WordStatusIndictor: View {
             case .difficult:
                 HStack {
                     Text("D")
-                        .font(.system(size: 10, weight: .semibold, design: .default))
+                        .font(.captionXS(weight: .semibold))
                         .paddings(left: 6, right: 6, top: 2, bottom: 2)
                         .foregroundStyle(.primaryRed)
                 }

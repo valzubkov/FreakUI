@@ -17,7 +17,7 @@ public struct BigCheckmark: View {
     public var body: some View {
         VStack {
             Image(systemName: "checkmark")
-                .font(.iconXL)
+                .font(.iconXL(weight: .regular))
                 .foregroundStyle(.white)
         }
         .frame(width: 70, height: 70)
@@ -36,7 +36,7 @@ public struct BigXmark: View {
     public var body: some View {
         VStack {
             Image(systemName: "xmark")
-                .font(.iconXL)
+                .font(.iconXL(weight: .regular))
                 .foregroundStyle(.white)
         }
         .frame(width: 70, height: 70)

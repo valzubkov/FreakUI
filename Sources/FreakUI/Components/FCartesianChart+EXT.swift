@@ -45,11 +45,11 @@ public struct FCartesianChart: ViewModifier {
     private func getLabelsFont() -> Font {
         switch size {
         case .large:
-            return .captionLG
+            return .captionL(weight: .semibold)
         case .medium:
-            return .captionMD
+            return .captionM(weight: .semibold)
         case .small:
-            return .captionSM
+            return .captionXS(weight: .semibold)
         }
     }
     

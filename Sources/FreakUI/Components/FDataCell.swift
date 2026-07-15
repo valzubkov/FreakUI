@@ -251,26 +251,26 @@ public struct FDataCell: View {
     private func getValueFont() -> Font {
         switch size {
         case .small:
-            return .numberXS
+            return .numberXS(weight: .bold)
         case .medium:
-            return .numberMD
+            return .numberM(weight: .semibold)
         case .large:
-            return .numberMD
+            return .numberM(weight: .semibold)
         case .extraLarge:
-            return .numberLG
+            return .numberXL(weight: .semibold)
         }
     }
     
     private func getLabelFont() -> Font {
         switch size {
         case .small:
-            return .captionSM
+            return .captionXS(weight: .semibold)
         case .medium:
-            return .captionMD
+            return .captionM(weight: .semibold)
         case .large:
-            return .captionLG
+            return .captionL(weight: .semibold)
         case .extraLarge:
-            return .captionXL
+            return .captionXL(weight: .semibold)
         }
     }
     

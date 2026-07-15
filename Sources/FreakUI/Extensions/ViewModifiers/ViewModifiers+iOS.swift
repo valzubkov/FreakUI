@@ -15,7 +15,7 @@ public struct DurationInsert: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .keyboardType(.decimalPad)
-            .font(.numberMD)
+            .font(.numberM(weight: .semibold))
             .foregroundStyle(.primaryFont)
             .paddings(left: .paddingXS, right: .paddingXS, top: 0, bottom: 0)
             .background(.primaryBackground)
@@ -29,7 +29,7 @@ public struct WeightInsert: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .keyboardType(.decimalPad)
-            .font(.numberMD)
+            .font(.numberM(weight: .semibold))
             .foregroundStyle(.primaryFont)
             .paddings(left: .paddingXS, right: .paddingXS, top: 0, bottom: 0)
             .background(.secondaryBackground)
@@ -58,7 +58,7 @@ public struct TextInputStyle: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .textFieldStyle(.plain)
-            .font(.bodyXL)
+            .font(.bodyL(weight: .medium))
             .paddings(left: .paddingXS, right: .padding2XS, top: .paddingS, bottom: .paddingS)
             .background(.secondaryBackground)
             .cornerRadius(.radius4XS)

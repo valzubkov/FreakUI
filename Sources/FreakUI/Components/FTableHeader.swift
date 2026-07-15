@@ -284,26 +284,26 @@ public struct FTableHeader: View {
     private func getLabelFont() -> Font {
         switch size {
         case .extraSmall:
-            return .bodySM
+            return .bodyS(weight: .regular)
         case .small:
-            return .bodyMD
+            return .bodyM(weight: .regular)
         case .medium:
-            return .bodyLG
+            return .bodyM(weight: .medium)
         case .large:
-            return .bodyXL
+            return .bodyL(weight: .medium)
         }
     }
     
     private func getIconFont() -> Font {
         switch size {
         case .extraSmall:
-            return .bodySM
+            return .icon3XS(weight: .regular)
         case .small:
-            return .bodySM
+            return .icon3XS(weight: .regular)
         case .medium:
-            return .bodyMD
+            return .icon2XS(weight: .regular)
         case .large:
-            return .bodyLG
+            return .icon2XS(weight: .medium)
         }
     }
     

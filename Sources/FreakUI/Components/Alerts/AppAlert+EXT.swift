@@ -64,39 +64,56 @@ public struct AnyAppAlert: AppAlert {
     }
 }
 
-public extension View {
-    @ViewBuilder func showCustomAlert<T: AppAlert>(type: AlertType = .alert, alert: Binding<T?>) -> some View {
+private struct CustomAlertModifier<Alert: AppAlert>: ViewModifier {
+    private let type: AlertType
+    @Binding private var alert: Alert?
+    @State private var isPresented: Bool
+
+    init(type: AlertType, alert: Binding<Alert?>) {
+        self.type = type
+        self._alert = alert
+        self._isPresented = State(initialValue: alert.wrappedValue != nil)
+    }
+
+    @ViewBuilder
+    private func presentation(content: Content) -> some View {
         switch type {
         case .alert:
-            self
-                .alert(alert.wrappedValue?.title ?? "Error", isPresented: Binding(value: alert), actions: {
-                    alert.wrappedValue?.buttons
+            content
+                .alert(alert?.title ?? "Error", isPresented: $isPresented, actions: {
+                    alert?.buttons
                 }, message: {
-                    if let subtitle = alert.wrappedValue?.subtitle {
+                    if let subtitle = alert?.subtitle {
                         Text(subtitle)
                     }
                 })
         case .confirmationDialog:
-            self
-                .confirmationDialog(alert.wrappedValue?.title ?? "Error", isPresented: Binding(value: alert), actions: {
-                    alert.wrappedValue?.buttons
+            content
+                .confirmationDialog(alert?.title ?? "Error", isPresented: $isPresented, actions: {
+                    alert?.buttons
                 }, message: {
-                    if let subtitle = alert.wrappedValue?.subtitle {
+                    if let subtitle = alert?.subtitle {
                         Text(subtitle)
                     }
                 })
         }
     }
+
+    func body(content: Content) -> some View {
+        presentation(content: content)
+            .onChange(of: alert != nil, initial: true) { _, hasAlert in
+                isPresented = hasAlert
+            }
+            .onChange(of: isPresented) { _, isPresented in
+                if !isPresented {
+                    alert = nil
+                }
+            }
+    }
 }
 
-fileprivate extension Binding where Value == Bool {
-    init<T>(value: Binding<T?>) {
-        self.init {
-            value.wrappedValue != nil
-        } set: { newValue in
-            if !newValue {
-                value.wrappedValue = nil
-            }
-        }
+public extension View {
+    func showCustomAlert<T: AppAlert>(type: AlertType = .alert, alert: Binding<T?>) -> some View {
+        modifier(CustomAlertModifier(type: type, alert: alert))
     }
 }

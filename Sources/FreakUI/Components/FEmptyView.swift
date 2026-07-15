@@ -207,22 +207,22 @@ public struct FEmptyView: View {
     private func getTitleFont() -> Font {
         switch size {
         case .small:
-            return .titleSM
+            return .titleS(weight: .semibold)
         case .medium:
-            return .titleMD
+            return .titleM(weight: .semibold)
         case .large:
-            return .titleLG
+            return .titleL(weight: .bold)
         }
     }
     
     private func getSubtitleFont() -> Font {
         switch size {
         case .small:
-            return .bodySM
+            return .bodyS(weight: .regular)
         case .medium:
-            return .bodyMD
+            return .bodyM(weight: .regular)
         case .large:
-            return .bodyLG
+            return .bodyM(weight: .medium)
         }
     }
     
@@ -312,7 +312,7 @@ public struct FEmptyView: View {
     private var content: some View {
         VStack(alignment: .center, spacing: getIconPadding()) {
             Image(systemName: icon)
-                .font(.system(size: getIconFont(), weight: .bold, design: .default))
+                .font(FreakFontResolver.iconFont(pointSize: getIconFont(), weight: .bold))
                 .foregroundStyle(.primaryFont.opacity(0.2))
             
             VStack(alignment: .center, spacing: getTitlePadding()) {

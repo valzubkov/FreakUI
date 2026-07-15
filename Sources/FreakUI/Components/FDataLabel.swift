@@ -32,52 +32,6 @@ extension FDataLabelStyle: CaseIterable {
     }
 }
 
-public enum FDataLabelSize {
-    case large
-    case medium
-    case small
-}
-
-extension FDataLabelSize: CaseIterable {
-    nonisolated(unsafe) public static var allCases: [FDataLabelSize] = [
-        .large,
-        .medium,
-        .small
-    ]
-    
-    public var displayName: String {
-        switch self {
-        case .large:
-            return "Large"
-        case .medium:
-            return "Medium"
-        case .small:
-            return "Small"
-        }
-    }
-}
-
-public enum FDataLabelSizingMode {
-    case fillContainer
-    case hugContents
-}
-
-extension FDataLabelSizingMode: CaseIterable {
-    nonisolated(unsafe) public static var allCases: [FDataLabelSizingMode] = [
-        .hugContents,
-        .fillContainer
-    ]
-    
-    public var displayName: String {
-        switch self {
-        case .hugContents:
-            return "Hug"
-        case .fillContainer:
-            return "Fill"
-        }
-    }
-}
-
 public enum FDataLabelAlignment {
     case left
     case right
@@ -101,18 +55,23 @@ extension FDataLabelAlignment: CaseIterable {
 
 /// Data label with 2 types and 18 appearances
 ///
-/// ``FDataLabelSize``
+/// ``FComponentSize``
 ///
-/// ``FDataLabelSize``
+/// ``FHorizontalSizingMode``
+///
+/// ``FVerticalSizingMode``
 /// 
 /// ``FDataLabelAlignment``
 ///
 /// ```swift
 /// FDataLabel(
+///    style: .plain,
+///    size: .large,
+///    horizontalSizingMode: .hugContents,
+///    verticalSizingMode: .hugContents,
+///    alignment: .left,
 ///    value: .int(12),
 ///    shortenValue: false,
-///    size: .large,
-///    withLabel: true,
 ///    label: "Label",
 ///    icon: "arrow.up.forward",
 ///    iconColor: .green,
@@ -122,8 +81,9 @@ extension FDataLabelAlignment: CaseIterable {
 ///```
 public struct FDataLabel: View {
     private let style: FDataLabelStyle
-    private let size: FDataLabelSize
-    private let sizingMode: FDataLabelSizingMode
+    private let size: FComponentSize
+    private let horizontalSizingMode: FHorizontalSizingMode
+    private let verticalSizingMode: FVerticalSizingMode
     private let alignment: FDataLabelAlignment
     
     private let value: FValueType
@@ -139,13 +99,15 @@ public struct FDataLabel: View {
     private let shortenCaption: Bool?
     private let captionColor: Color?
     
+    private let width: CGFloat?
     private let height: CGFloat?
     private let backgroundColor: Color?
     
     public init(
         style: FDataLabelStyle,
-        size: FDataLabelSize,
-        sizingMode: FDataLabelSizingMode,
+        size: FComponentSize,
+        horizontalSizingMode: FHorizontalSizingMode = .hugContents,
+        verticalSizingMode: FVerticalSizingMode = .hugContents,
         alignment: FDataLabelAlignment,
         value: FValueType,
         shortenValue: Bool,
@@ -154,14 +116,16 @@ public struct FDataLabel: View {
         icon: String? = nil,
         iconColor: Color? = nil,
         caption: FValueType? = nil,
-        shortenCaptoion: Bool? = nil,
+        shortenCaption: Bool? = nil,
         captionColor: Color? = nil,
+        width: CGFloat? = nil,
         height: CGFloat? = nil,
         backgroundColor: Color? = .clear
     ) {
         self.style = style
         self.size = size
-        self.sizingMode = sizingMode
+        self.horizontalSizingMode = horizontalSizingMode
+        self.verticalSizingMode = verticalSizingMode
         self.alignment = alignment
         self.value = value
         self.shortenValue = shortenValue
@@ -170,8 +134,9 @@ public struct FDataLabel: View {
         self.icon = icon
         self.iconColor = iconColor
         self.caption = caption
-        self.shortenCaption = shortenCaptoion
+        self.shortenCaption = shortenCaption
         self.captionColor = captionColor
+        self.width = width
         self.height = height
         self.backgroundColor = backgroundColor
     }
@@ -185,45 +150,77 @@ public struct FDataLabel: View {
     
     private func getValueFont() -> Font {
         switch size {
+        case .extraExtraSmall:
+            return .numberS(weight: .semibold)
+        case .extraSmall:
+            return .numberM(weight: .semibold)
         case .small:
-            return .numberMD
+            return .numberL(weight: .semibold)
         case .medium:
-            return .numberLG
+            return .numberXL(weight: .semibold)
         case .large:
-            return .numberXL
+            return .number2XL(weight: .semibold)
+        case .extraLarge:
+            return .number3XL(weight: .semibold)
+        case .extraExtraLarge:
+            return .number4XL(weight: .semibold)
         }
     }
     
     private func getIconFont() -> Font {
         switch size {
+        case .extraExtraSmall:
+            return .icon2XS(weight: .bold)
+        case .extraSmall:
+            return .iconXS(weight: .bold)
         case .small:
-            return .titleXS
+            return .iconS(weight: .bold)
         case .medium:
-            return .titleMD
+            return .iconM(weight: .semibold)
         case .large:
-            return .titleLG
+            return .iconL(weight: .bold)
+        case .extraLarge:
+            return .iconXL(weight: .bold)
+        case .extraExtraLarge:
+            return .icon2XL(weight: .bold)
         }
     }
     
     private func getLabelFont() -> Font {
         switch size {
+        case .extraExtraSmall:
+            return .bodyXS(weight: .regular)
+        case .extraSmall:
+            return .bodyS(weight: .regular)
         case .small:
-            return .bodyMD
+            return .bodyM(weight: .regular)
         case .medium:
-            return .bodyLG
+            return .bodyM(weight: .medium)
         case .large:
-            return .bodyXXL
+            return .bodyXL(weight: .regular)
+        case .extraLarge:
+            return .body2XL(weight: .regular)
+        case .extraExtraLarge:
+            return .body3XL(weight: .regular)
         }
     }
     
     private func getLabelPadding() -> CGFloat {
         switch size {
-        case .large:
-            return .paddingXS
-        case .medium:
-            return .padding2XS
-        case .small:
+        case .extraExtraSmall:
+            return .padding4XS
+        case .extraSmall:
             return .padding3XS
+        case .small:
+            return .padding2XS
+        case .medium:
+            return .paddingXS
+        case .large:
+            return .paddingS
+        case .extraLarge:
+            return .paddingM
+        case .extraExtraLarge:
+            return .paddingL
         }
     }
     
@@ -243,57 +240,85 @@ public struct FDataLabel: View {
     
     private func getCaptionPadding() -> CGFloat {
         switch size {
-        case .large:
-            return .paddingXS
-        case .medium:
-            return .padding2XS
-        case .small:
+        case .extraExtraSmall:
             return .padding4XS
+        case .extraSmall:
+            return .padding3XS
+        case .small:
+            return .padding2XS
+        case .medium:
+            return .paddingXS
+        case .large:
+            return .paddingS
+        case .extraLarge:
+            return .paddingM
+        case .extraExtraLarge:
+            return .paddingL
         }
     }
     
     private func getHorizontalPaddings() -> CGFloat {
-        switch sizingMode {
+        switch horizontalSizingMode {
         case .fillContainer:
             switch size {
-            case .large:
-                return .paddingNone
-            case .medium:
-                return .paddingNone
-            case .small:
+            case .extraExtraSmall, .extraSmall, .small, .medium, .large, .extraLarge, .extraExtraLarge:
                 return .paddingNone
             }
-        case .hugContents:
+        case .hugContents, .fixed:
             switch size {
-            case .large:
-                return .paddingM
-            case .medium:
-                return .paddingS
+            case .extraExtraSmall:
+                return .padding3XS
+            case .extraSmall:
+                return .padding2XS
             case .small:
                 return .paddingXS
+            case .medium:
+                return .paddingS
+            case .large:
+                return .paddingM
+            case .extraLarge:
+                return .paddingL
+            case .extraExtraLarge:
+                return .paddingXL
             }
         }
     }
     
     private func getVerticalPaddings() -> CGFloat {
         switch size {
-        case .large:
-            return .paddingXS
-        case .medium:
-            return .padding2XS
-        case .small:
+        case .extraExtraSmall:
+            return .padding4XS
+        case .extraSmall:
             return .padding3XS
+        case .small:
+            return .padding2XS
+        case .medium:
+            return .paddingXS
+        case .large:
+            return .paddingS
+        case .extraLarge:
+            return .paddingM
+        case .extraExtraLarge:
+            return .paddingL
         }
     }
     
     private func getCornerRadius() -> CGFloat {
         switch size {
-        case .large:
-            return .radius2XS
-        case .medium:
-            return .radius3XS
-        case .small:
+        case .extraExtraSmall:
             return .radius4XS
+        case .extraSmall:
+            return .radius4XS
+        case .small:
+            return .radius3XS
+        case .medium:
+            return .radius2XS
+        case .large:
+            return .radiusXS
+        case .extraLarge:
+            return .radiusS
+        case .extraExtraLarge:
+            return .radiusM
         }
     }
 
@@ -302,7 +327,7 @@ public struct FDataLabel: View {
         switch alignment {
         case .left:
             HStack(alignment: .center, spacing: getLabelPadding()) {
-                if sizingMode == .fillContainer {
+                if horizontalSizingMode == .fillContainer {
                     Spacer()
                 }
                 
@@ -334,13 +359,13 @@ public struct FDataLabel: View {
                         .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
                 }
                 
-                if sizingMode == .fillContainer {
+                if horizontalSizingMode == .fillContainer {
                     Spacer()
                 }
             }
         case .right:
             HStack(alignment: .center, spacing: getLabelPadding()) {
-                if sizingMode == .fillContainer {
+                if horizontalSizingMode == .fillContainer {
                     Spacer()
                 }
                 
@@ -372,7 +397,7 @@ public struct FDataLabel: View {
                         .paddings(left: getCaptionPadding(), right: 0, top: 0, bottom: 0)
                 }
                 
-                if sizingMode == .fillContainer {
+                if horizontalSizingMode == .fillContainer {
                     Spacer()
                 }
             }
@@ -384,13 +409,13 @@ public struct FDataLabel: View {
         case .plain:
             if let backgroundColor {
                 content
-                    .frame(height: height)
+                    .fSizing(horizontalSizingMode: horizontalSizingMode, verticalSizingMode: verticalSizingMode, width: width, height: height)
                     .background(backgroundColor)
             }
         case .block:
             if let backgroundColor {
                 content
-                    .frame(height: height)
+                    .fSizing(horizontalSizingMode: horizontalSizingMode, verticalSizingMode: verticalSizingMode, width: width, height: height)
                     .asBlock(
                         topPadding: getVerticalPaddings(),
                         leftPadding: getHorizontalPaddings(),
@@ -405,7 +430,7 @@ public struct FDataLabel: View {
         case .card:
             if let backgroundColor {
                 content
-                    .frame(height: height)
+                    .fSizing(horizontalSizingMode: horizontalSizingMode, verticalSizingMode: verticalSizingMode, width: width, height: height)
                     .asCard(
                         topPadding: getVerticalPaddings(),
                         leftPadding: getHorizontalPaddings(),

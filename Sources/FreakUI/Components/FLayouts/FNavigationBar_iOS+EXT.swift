@@ -8,6 +8,7 @@
 import SwiftUI
 
 #if os(iOS)
+import UIKit
 
 /// Custom navigation bar
 ///
@@ -20,8 +21,14 @@ public struct NavigationBarModifier: ViewModifier {
         withSeparator: Bool = true
     ){
         let navBarAppearance = UINavigationBarAppearance()
-        navBarAppearance.titleTextAttributes = [.foregroundColor: UIColor(foregroundColor)]
-        navBarAppearance.largeTitleTextAttributes = [.foregroundColor: UIColor(foregroundColor)]
+        navBarAppearance.titleTextAttributes = [
+            .foregroundColor: UIColor(foregroundColor),
+            .font: FreakFontResolver.navigationInlineTitleFont()
+        ]
+        navBarAppearance.largeTitleTextAttributes = [
+            .foregroundColor: UIColor(foregroundColor),
+            .font: FreakFontResolver.navigationLargeTitleFont()
+        ]
         navBarAppearance.backgroundColor = UIColor(backgroundColor)
         
         if !withSeparator {
@@ -113,6 +120,12 @@ public struct NavigationBarSheetView: ViewModifier {
         content
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(displayMode)
+            .navigationBarStyle(
+                backgroundColor: .primaryBackground,
+                foregroundColor: .primaryAccent,
+                actionsColor: .primaryAccent,
+                withSeparator: false
+            )
             .background(.primaryBackground)
             .scrollContentBackground(.hidden)
             .accentColor(.primaryAccent)

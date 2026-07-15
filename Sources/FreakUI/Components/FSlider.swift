@@ -7,52 +7,6 @@
 
 import SwiftUI
 
-public enum FSliderSize {
-    case large
-    case medium
-    case small
-}
-
-extension FSliderSize: CaseIterable {
-    nonisolated(unsafe) public static var allCases: [FSliderSize] = [
-        .large,
-        .medium,
-        .small
-    ]
-    
-    public var displayName: String {
-        switch self {
-        case .large:
-            return "Large"
-        case .medium:
-            return "Medium"
-        case .small:
-            return "Small"
-        }
-    }
-}
-
-public enum FSliderSizingMode {
-    case fillContainer
-    case fixedWidth
-}
-
-extension FSliderSizingMode: CaseIterable {
-    nonisolated(unsafe) public static var allCases: [FSliderSizingMode] = [
-        .fillContainer,
-        .fixedWidth
-    ]
-    
-    public var displayName: String {
-        switch self {
-        case .fillContainer:
-            return "Fill"
-        case .fixedWidth:
-            return "Fixed"
-        }
-    }
-}
-
 public enum FSliderAlignment {
     case left
     case right
@@ -97,9 +51,11 @@ extension FSliderValueStyle: CaseIterable {
 
 /// Slider with label and badge, with 2 types and 24 appearances
 ///
-/// ``FSliderSize``
+/// ``FComponentSize``
 ///
-/// ``FSliderSizingMode``
+/// ``FHorizontalSizingMode``
+///
+/// ``FVerticalSizingMode``
 ///
 /// ``FSliderAlignment``
 ///
@@ -121,7 +77,7 @@ extension FSliderValueStyle: CaseIterable {
 ///    range: 0...1,
 ///    step: 0.01,
 ///    size: .medium,
-///    sizingMode: .fillContainer,
+///    horizontalSizingMode: .fillContainer,
 ///    alignment: .left,
 ///    displayedValue: .twoDigitsDouble(sliderValue),
 ///    displayedValueStyle: .badge,
@@ -140,7 +96,7 @@ extension FSliderValueStyle: CaseIterable {
 ///    range: 0...1,
 ///    step: 0.01,
 ///    size: .medium,
-///    sizingMode: .fillContainer,
+///    horizontalSizingMode: .fillContainer,
 ///    alignment: .left,
 ///    displayedValue: .twoDigitsDouble(sliderValue),
 ///    displayedValueStyle: .plain,
@@ -154,8 +110,9 @@ public struct FSlider: View {
     private let range: ClosedRange<Double>
     private let step: Double
     
-    private let size: FSliderSize
-    private let sizingMode: FSliderSizingMode
+    private let size: FComponentSize
+    private let horizontalSizingMode: FHorizontalSizingMode
+    private let verticalSizingMode: FVerticalSizingMode
     private let alignment: FSliderAlignment
     
     private let displayedValue: FValueType
@@ -172,13 +129,15 @@ public struct FSlider: View {
     private let labelColor: Color?
     
     private let width: CGFloat?
+    private let height: CGFloat?
     
     public init(
         value: Binding<Double>,
         range: ClosedRange<Double>,
         step: Double,
-        size: FSliderSize,
-        sizingMode: FSliderSizingMode,
+        size: FComponentSize,
+        horizontalSizingMode: FHorizontalSizingMode = .hugContents,
+        verticalSizingMode: FVerticalSizingMode = .hugContents,
         alignment: FSliderAlignment,
         displayedValue: FValueType,
         displayedValueStyle: FSliderValueStyle,
@@ -190,13 +149,15 @@ public struct FSlider: View {
         label: String?,
         labelUppercased: Bool?,
         labelColor: Color?,
-        width: CGFloat? = nil
+        width: CGFloat? = nil,
+        height: CGFloat? = nil
     ) {
         self._value = value
         self.range = range
         self.step = step
         self.size = size
-        self.sizingMode = sizingMode
+        self.horizontalSizingMode = horizontalSizingMode
+        self.verticalSizingMode = verticalSizingMode
         self.alignment = alignment
         self.displayedValueStyle = displayedValueStyle
         self.displayedValue = displayedValue
@@ -209,14 +170,16 @@ public struct FSlider: View {
         self.labelUppercased = labelUppercased
         self.labelColor = labelColor
         self.width = width
+        self.height = height
     }
     
     public init(
         value: Binding<Double>,
         range: ClosedRange<Double>,
         step: Double,
-        size: FSliderSize,
-        sizingMode: FSliderSizingMode,
+        size: FComponentSize,
+        horizontalSizingMode: FHorizontalSizingMode = .hugContents,
+        verticalSizingMode: FVerticalSizingMode = .hugContents,
         alignment: FSliderAlignment,
         displayedValue: FValueType,
         displayedValueStyle: FSliderValueStyle,
@@ -225,13 +188,15 @@ public struct FSlider: View {
         badgeStyle: FBadgeStyle,
         caption: String? = nil,
         captionColor: Color? = nil,
-        width: CGFloat? = nil
+        width: CGFloat? = nil,
+        height: CGFloat? = nil
     ) {
         self._value = value
         self.range = range
         self.step = step
         self.size = size
-        self.sizingMode = sizingMode
+        self.horizontalSizingMode = horizontalSizingMode
+        self.verticalSizingMode = verticalSizingMode
         self.alignment = alignment
         self.displayedValueStyle = displayedValueStyle
         self.displayedValue = displayedValue
@@ -244,93 +209,90 @@ public struct FSlider: View {
         self.labelUppercased = nil
         self.labelColor = nil
         self.width = width
+        self.height = height
     }
     
     private func getLabelFont() -> Font {
         if labelUppercased == true {
             switch size {
-            case .small:
-                return .labelSM
-            case .medium:
-                return .labelMD
-            case .large:
-                return .labelLG
+            case .extraExtraSmall: return .label3XS(weight: .regular)
+            case .extraSmall: return .label2XS(weight: .regular)
+            case .small: return .labelXS(weight: .regular)
+            case .medium: return .labelM(weight: .regular)
+            case .large: return .labelL(weight: .medium)
+            case .extraLarge: return .labelXL(weight: .medium)
+            case .extraExtraLarge: return .label2XL(weight: .medium)
             }
         } else {
             switch size {
-            case .small:
-                return .bodyMD
-            case .medium:
-                return .bodyLG
-            case .large:
-                return .bodyXL
+            case .extraExtraSmall: return .bodyXS(weight: .regular)
+            case .extraSmall: return .bodyS(weight: .regular)
+            case .small: return .bodyM(weight: .regular)
+            case .medium: return .bodyM(weight: .medium)
+            case .large: return .bodyL(weight: .medium)
+            case .extraLarge: return .bodyXL(weight: .medium)
+            case .extraExtraLarge: return .body2XL(weight: .medium)
             }
         }
     }
     
     private func getCaptionFont() -> Font {
         switch size {
-        case .small:
-            return .numberMD
-        case .medium:
-            return .numberLG
-        case .large:
-            return .numberXL
+        case .extraExtraSmall: return .numberS(weight: .semibold)
+        case .extraSmall: return .numberM(weight: .semibold)
+        case .small: return .numberL(weight: .semibold)
+        case .medium: return .numberXL(weight: .semibold)
+        case .large: return .number2XL(weight: .semibold)
+        case .extraLarge: return .number3XL(weight: .semibold)
+        case .extraExtraLarge: return .number4XL(weight: .semibold)
         }
     }
     
-    private func getFDataLabelSize() -> FDataLabelSize {
+    private func getBadgeSize() -> FComponentSize {
         switch size {
-        case .large:
-            return .medium
-        case .medium:
-            return .small
-        case .small:
-            return .small
-        }
-    }
-    
-    private func getBadgeSize() -> FBadgeSize {
-        switch size {
-        case .large:
-            return .small
-        case .medium:
-            return .extraSmall
-        case .small:
-            return .extraSmall
+        case .extraExtraSmall: return .extraExtraSmall
+        case .extraSmall: return .extraExtraSmall
+        case .small: return .extraSmall
+        case .medium: return .small
+        case .large: return .medium
+        case .extraLarge: return .large
+        case .extraExtraLarge: return .extraLarge
         }
     }
     
     private func getVerticalPadding() -> CGFloat {
         switch size {
-        case .small:
-            return .padding4XS
-        case .medium:
-            return .padding3XS
-        case .large:
-            return .padding2XS
+        case .extraExtraSmall: return .padding4XS
+        case .extraSmall: return .padding4XS
+        case .small: return .padding3XS
+        case .medium: return .padding2XS
+        case .large: return .paddingXS
+        case .extraLarge: return .paddingS
+        case .extraExtraLarge: return .paddingM
         }
     }
     
     private func getHorizontalPadding() -> CGFloat {
         switch size {
-        case .small:
-            return .padding3XS
-        case .medium:
-            return .padding2XS
-        case .large:
-            return .paddingXS
+        case .extraExtraSmall: return .padding4XS
+        case .extraSmall: return .padding3XS
+        case .small: return .padding2XS
+        case .medium: return .paddingXS
+        case .large: return .paddingS
+        case .extraLarge: return .paddingM
+        case .extraExtraLarge: return .paddingL
         }
     }
     
     private func getCaptionPadding() -> CGFloat {
         switch size {
-        case .small:
-            return .padding3XS
-        case .medium:
-            return .padding2XS
-        case .large:
-            return .paddingXS
+        case .extraExtraSmall: return .padding4XS
+        case .extraSmall: return .padding3XS
+        case .small: return .padding2XS
+        case .medium: return .paddingXS
+        case .large: return .paddingS
+        case .extraLarge: return .paddingM
+        case .extraExtraLarge: return .paddingL
         }
     }
     
@@ -348,8 +310,8 @@ public struct FSlider: View {
         if let caption, let captionColor {
             FDataLabel(
                 style: .plain,
-                size: getFDataLabelSize(),
-                sizingMode: .hugContents,
+                size: size,
+                horizontalSizingMode: .hugContents,
                 alignment: .right,
                 value: displayedValue,
                 shortenValue: shortenDisplayedValue,
@@ -361,8 +323,8 @@ public struct FSlider: View {
         } else {
             FDataLabel(
                 style: .plain,
-                size: getFDataLabelSize(),
-                sizingMode: .hugContents,
+                size: size,
+                horizontalSizingMode: .hugContents,
                 alignment: .right,
                 value: displayedValue,
                 shortenValue: shortenDisplayedValue,
@@ -377,8 +339,8 @@ public struct FSlider: View {
         if let caption, let captionColor {
             FDataLabel(
                 style: .plain,
-                size: getFDataLabelSize(),
-                sizingMode: .hugContents,
+                size: size,
+                horizontalSizingMode: .hugContents,
                 alignment: .left,
                 value: displayedValue,
                 shortenValue: shortenDisplayedValue,
@@ -390,8 +352,8 @@ public struct FSlider: View {
         } else {
             FDataLabel(
                 style: .plain,
-                size: getFDataLabelSize(),
-                sizingMode: .hugContents,
+                size: size,
+                horizontalSizingMode: .hugContents,
                 alignment: .left,
                 value: displayedValue,
                 shortenValue: shortenDisplayedValue,
@@ -415,7 +377,7 @@ public struct FSlider: View {
                     type: .rectangle,
                     style: badgeStyle,
                     size: getBadgeSize(),
-                    sizingMode: .hugContents,
+                    horizontalSizingMode: .hugContents,
                     color: displayedValueColor
                 )
             }
@@ -426,7 +388,7 @@ public struct FSlider: View {
                 type: .rectangle,
                 style: badgeStyle,
                 size: getBadgeSize(),
-                sizingMode: .hugContents,
+                horizontalSizingMode: .hugContents,
                 color: displayedValueColor
             )
         }
@@ -442,7 +404,7 @@ public struct FSlider: View {
                     type: .rectangle,
                     style: badgeStyle,
                     size: getBadgeSize(),
-                    sizingMode: .hugContents,
+                    horizontalSizingMode: .hugContents,
                     color: displayedValueColor
                 )
                 
@@ -457,7 +419,7 @@ public struct FSlider: View {
                 type: .rectangle,
                 style: badgeStyle,
                 size: getBadgeSize(),
-                sizingMode: .hugContents,
+                horizontalSizingMode: .hugContents,
                 color: displayedValueColor
             )
         }
@@ -515,6 +477,6 @@ public struct FSlider: View {
             topContent
             sliderContent
         }
-        .frame(width: width)
+        .fSizing(horizontalSizingMode: horizontalSizingMode, verticalSizingMode: verticalSizingMode, width: width, height: height)
     }
 }

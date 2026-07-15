@@ -27,7 +27,7 @@ public struct StepCounter: View {
                 .foregroundStyle(.secondaryBackground)
             Text("\(step)")
                 .foregroundStyle(.primaryAccent)
-                .font(.titleLG)
+                .font(.titleL(weight: .bold))
         }
     }
 }
@@ -54,7 +54,7 @@ public struct AmountCounter: View {
     public var body: some View {
         HStack {
             Text("\(amount)")
-                .font(.numberSM)
+                .font(.numberS(weight: .semibold))
                 .paddings(left: 8, right: 8, top: 2, bottom: 2)
         }
         .cornerRadius(cornerRadius)

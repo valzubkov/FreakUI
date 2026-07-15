@@ -50,17 +50,17 @@ public struct TransactionRow: View {
                     type: .circle,
                     style: .outlinedFilled,
                     size: .medium,
-                    sizingMode: .hugContents,
+                    horizontalSizingMode: .hugContents,
                     color: categoryColor
                 )
                 VStack(alignment: .leading, spacing: 8) {
                     Text(transactionName)
-                        .font(.bodyLG)
+                        .font(.bodyM(weight: .medium))
                         .foregroundStyle(.primaryFont)
                         .singleLineLimit()
                     
                     Text(transactionDate)
-                        .font(.bodyMD)
+                        .font(.bodyM(weight: .regular))
                         .foregroundStyle(.secondaryFont)
                     
                 }
@@ -69,11 +69,11 @@ public struct TransactionRow: View {
                 
                 VStack(alignment: .trailing, spacing: 8) {
                     Text(transactionAmount)
-                        .font(.bodyMD)
+                        .font(.bodyM(weight: .regular))
                         .foregroundStyle(.primaryFont)
                         .singleLineLimit()
                     Text(displayedCurrency)
-                        .font(.bodyMD)
+                        .font(.bodyM(weight: .regular))
                         .foregroundStyle(.secondaryFont)
                     
                 }

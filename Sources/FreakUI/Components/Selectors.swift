@@ -82,11 +82,11 @@ public struct FSelector: View {
     private func getLabelFont() -> Font {
         switch size {
         case .small:
-            return .bodyMD
+            return .bodyM(weight: .regular)
         case .medium:
-            return .bodyXL
+            return .bodyL(weight: .medium)
         case .large:
-            return .bodyXXL
+            return .bodyXL(weight: .regular)
         }
     }
     

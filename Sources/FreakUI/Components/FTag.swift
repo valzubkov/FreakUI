@@ -120,22 +120,22 @@ public struct FTag: View {
     private func getLabelFont() -> Font {
         switch size {
         case .large:
-            return .titleLG
+            return .titleL(weight: .bold)
         case .medium:
-            return .titleMD
+            return .titleM(weight: .semibold)
         case .small:
-            return .titleSM
+            return .titleS(weight: .semibold)
         }
     }
     
     private func getXMarkFont() -> Font {
         switch size {
         case .large:
-            return .titleMD
+            return FreakFontResolver.iconFont(pointSize: 18, weight: .semibold)
         case .medium:
-            return .bodyXL
+            return FreakFontResolver.iconFont(pointSize: 15, weight: .medium)
         case .small:
-            return .bodyMD
+            return .icon2XS(weight: .regular)
         }
     }
     

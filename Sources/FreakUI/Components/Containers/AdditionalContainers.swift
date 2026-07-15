@@ -38,7 +38,7 @@ public struct TextEditorBlock: ViewModifier {
     
     public func body(content: Content) -> some View {
         content
-            .font(.bodyMD)
+            .font(.bodyM(weight: .regular))
             .multilineTextAlignment(.leading)
             .textEditorStyle(.plain)
             .asBlock(

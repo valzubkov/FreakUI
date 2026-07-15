@@ -88,10 +88,10 @@ public struct FInfoWrapper: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Image(systemName: "questionmark.circle.fill")
-                .font(.bodyXXL)
+                .font(FreakFontResolver.iconFont(pointSize: 17, weight: .regular))
                     .foregroundStyle(.secondaryFont)
             Text(text)
-                .font(.bodyMD)
+                .font(.bodyM(weight: .regular))
                 .foregroundStyle(.primaryFont)
         }
         .asBlock(
@@ -159,11 +159,11 @@ public struct FPickerWrapper<Content: View, Style: PickerStyle>: View {
     public func getFontSize() -> Font {
         switch size {
         case .small:
-            return .bodyMD
+            return .bodyM(weight: .regular)
         case .medium:
-            return .bodyLG
+            return .bodyM(weight: .medium)
         case .large:
-            return .bodyXL
+            return .bodyL(weight: .medium)
         }
     }
     
@@ -238,7 +238,7 @@ public struct FVerticalWheelPicker: View {
         HStack(alignment: .center) {
             Spacer()
             Text(label.uppercased())
-                .font(.labelMD)
+                .font(.labelM(weight: .regular))
                 .singleLineLimit()
             Spacer()
         }

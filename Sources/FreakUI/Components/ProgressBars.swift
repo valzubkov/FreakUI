@@ -339,10 +339,10 @@ public struct ProgressBarCirclePercentage: View {
             
             VStack(alignment: .center, spacing: 4) {
                 Text(percentageText)
-                    .font(.numberXXL)
+                    .font(.number4XL(weight: .semibold))
                     .foregroundColor(.primaryFont)
                 Text(title)
-                    .font(.labelMD)
+                    .font(.labelM(weight: .regular))
                     .foregroundStyle(.secondaryFont)
             }
 
