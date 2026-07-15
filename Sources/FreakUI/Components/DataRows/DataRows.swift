@@ -47,11 +47,11 @@ public struct DataRowSpaced: View {
         VStack {
             HStack {
                 Text(label)
-                    .font(.bodyMD)
+                    .font(.bodyM(weight: .regular))
                     .foregroundStyle(.secondaryFont)
                 Spacer()
                 Text(formattedValue())
-                    .font(.numberSM)
+                    .font(.numberS(weight: .semibold))
             }
             .singleLineLimit()
         }
@@ -93,7 +93,7 @@ public struct BalanceRow: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text(name)
-                    .font(.bodyXL)
+                    .font(.bodyL(weight: .medium))
                     .foregroundColor(.primaryFont)
                     .singleLineLimit()
                 Spacer()

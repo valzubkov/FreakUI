@@ -53,7 +53,7 @@ public struct DateTimeAndDurationCaption: View {
                 Text(duration ?? "No duration")
             }
         }
-        .font(.captionMD)
+        .font(.captionM(weight: .semibold))
         .foregroundStyle(.secondaryFont)
     }
     

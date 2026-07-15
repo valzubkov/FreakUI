@@ -30,7 +30,7 @@ public struct DefaultEmptyView: View {
             ContentUnavailableView {
                 VStack(spacing: 16) {
                     Image(systemName: icon)
-                        .font(.system(size: 48, weight: .regular))
+                        .font(.icon3XL(weight: .regular))
                         .foregroundColor(.secondary)
                     Text(title)
                 }
@@ -68,7 +68,7 @@ public struct DefaultEmptyViewWithAction: View {
             ContentUnavailableView {
                 VStack(spacing: 16) {
                     Image(systemName: icon)
-                        .font(.system(size: 48, weight: .regular))
+                        .font(.icon3XL(weight: .regular))
                         .foregroundColor(.secondary)
                     Text(title)
                 }
@@ -147,5 +147,4 @@ public struct EmptySectionWithAction: View {
 }
 
 #endif
-
 

@@ -297,22 +297,22 @@ public struct FButtonLabel: View {
     private func getTitleFont() -> Font {
         switch size {
         case .small:
-            return .bodyMD
+            return .bodyM(weight: .regular)
         case .medium:
-            return .bodyXL
+            return .bodyL(weight: .medium)
         case .large:
-            return .bodyXXL
+            return .bodyXL(weight: .regular)
         }
     }
     
     private func getIconFont() -> Font {
         switch size {
         case .small:
-            return .bodySM
+            return .icon3XS(weight: .regular)
         case .medium:
-            return .bodyMD
+            return .icon2XS(weight: .regular)
         case .large:
-            return .bodyXXL
+            return FreakFontResolver.iconFont(pointSize: 17, weight: .regular)
         }
     }
     

@@ -51,31 +51,31 @@ public struct TransactionRow: View {
                         type: .rectangle,
                         style: .outlinedFilled,
                         size: .medium,
-                        sizingMode: .hugContents,
+                        horizontalSizingMode: .hugContents,
                         color: categoryColor
                     )
                     Spacer()
                 }
                 HStack {
                     Text(transactionName)
-                        .font(.bodyLG)
+                        .font(.bodyM(weight: .medium))
                         .foregroundStyle(.primaryFont)
                         .singleLineLimit()
                     Spacer()
                 }
                 HStack(spacing: 4) {
                     Text(transactionAmount)
-                        .font(.bodyMD)
+                        .font(.bodyM(weight: .regular))
                         .foregroundStyle(.primaryFont)
                         .singleLineLimit()
                     Text(displayedCurrency)
-                        .font(.bodyMD)
+                        .font(.bodyM(weight: .regular))
                         .foregroundStyle(.secondaryFont)
                     Spacer()
                 }
                 HStack {
                     Text(transactionDate)
-                        .font(.bodyMD)
+                        .font(.bodyM(weight: .regular))
                         .foregroundStyle(.secondaryFont)
                     Spacer()
                 }

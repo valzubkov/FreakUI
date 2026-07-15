@@ -76,18 +76,23 @@ import SwiftUI
 /// }
 ///```
 public protocol FreakUITheme {
-    var spacingScale:          SpacingScale   { get }
-    var radiusScale:           RadiusScale    { get }
+    var spacingScale:          SpacingScale    { get }
+    var radiusScale:           RadiusScale     { get }
+    var typography:            FreakTypography { get }
     
-    var lightPrimaryAccent:    String         { get }
-    var lightPrimaryGreen:     String?        { get }
-    var lightPrimaryYellow:    String?        { get }
-    var lightPrimaryRed:       String?        { get }
+    var lightPrimaryAccent:    String          { get }
+    var lightPrimaryGreen:     String?         { get }
+    var lightPrimaryYellow:    String?         { get }
+    var lightPrimaryRed:       String?         { get }
     
-    var darkPrimaryAccent:     String         { get }
-    var darkPrimaryGreen:      String?        { get }
-    var darkPrimaryYellow:     String?        { get }
-    var darkPrimaryRed:        String?        { get }
+    var darkPrimaryAccent:     String          { get }
+    var darkPrimaryGreen:      String?         { get }
+    var darkPrimaryYellow:     String?         { get }
+    var darkPrimaryRed:        String?         { get }
+}
+
+public extension FreakUITheme {
+    var typography: FreakTypography { .system }
 }
 
 public final class ThemeManager {
@@ -103,6 +108,10 @@ public final class ThemeManager {
     
     public var radiusScale: RadiusScale {
         currentTheme?.radiusScale ?? .medium
+    }
+
+    public var typography: FreakTypography {
+        currentTheme?.typography ?? .system
     }
 }
 
@@ -222,6 +231,19 @@ extension ThemeManager {
         }
         
         self.currentTheme = theme
+
+        #if DEBUG
+        let invalidFontFaces = FreakFontResolver.invalidCustomFaceNames(in: theme.typography)
+
+        if !invalidFontFaces.isEmpty {
+            print("----------- FreakUI ------------")
+            print("⚠️ Problem              : Custom font faces are unavailable:")
+            invalidFontFaces.forEach { print("   • \($0)") }
+            print("✅ Temporary solution   : Matching system font recipes are being used.")
+            print("💡 What to do           : Register the client app font files before configuring ThemeManager.")
+            print("--------------------------------")
+        }
+        #endif
     }
     
     private func isValidHex(_ hex: String) -> Bool {

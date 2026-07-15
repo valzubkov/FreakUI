@@ -67,11 +67,11 @@ public struct ToastView: View {
                 VStack {
                     HStack(alignment: .center, spacing: 8) {
                         Image(systemName: toastManager.icon ?? "checkmark")
-                            .font(.system(size: 14, weight: .black, design: .rounded))
+                            .font(FreakFontResolver.systemIconFont(pointSize: 14, weight: .black, systemDesign: .rounded))
                             .foregroundStyle(.primaryFont)
                         
                         Text(toastManager.message)
-                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .font(FreakFontResolver.textFont(pointSize: 16, weight: .semibold, systemDesign: .rounded))
                             .foregroundStyle(.primaryFont)
                     }
                     .paddings(left: .paddingS, right: .paddingL, top: .padding2XS, bottom: .padding2XS)
@@ -96,11 +96,11 @@ public struct ToastView: View {
                 VStack {
                     HStack(alignment: .center, spacing: 8) {
                         Image(systemName: toastManager.icon ?? "checkmark")
-                            .font(.system(size: 14, weight: .black, design: .rounded))
+                            .font(FreakFontResolver.systemIconFont(pointSize: 14, weight: .black, systemDesign: .rounded))
                             .foregroundStyle(.primaryInvertedFont)
                         
                         Text(toastManager.message)
-                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .font(FreakFontResolver.textFont(pointSize: 16, weight: .semibold, systemDesign: .rounded))
                             .foregroundStyle(.primaryInvertedFont)
                     }
                     .paddings(left: .paddingS, right: .paddingL, top: .padding2XS, bottom: .padding2XS)
@@ -118,44 +118,3 @@ public struct ToastView: View {
 
     
 }
-
-//struct Toast_Previews: PreviewProvider {
-//    static var previews: some View {
-//        PreviewToast()
-//    }
-//}
-//
-//private struct PreviewToast: View {
-//    var body: some View {
-//        FPreviewWrapper(title: "Toast") {
-//            ZStack {
-//                // Background
-//                Color.primaryBackground
-//                    .ignoresSafeArea()
-//                
-//                // Demo content
-//                VStack(spacing: 20) {
-//                    Text("Main Content")
-//                    
-//                    // Multiple test buttons
-//                    VStack(spacing: 12) {
-//                        Button("Show Short Toast") {
-//                            ToastManager.shared.show("Success!")
-//                        }
-//                        
-//                        Button("Show Long Toast") {
-//                            ToastManager.shared.show("This is a longer message that demonstrates how the toast handles multiple lines of text")
-//                        }
-//                    }
-//                }
-//                
-//                // Toast
-//                VStack {
-//                    ToastView()
-////                        .padding(.horizontal)
-//                    Spacer()
-//                }
-//            }
-//        }
-//    }
-//}

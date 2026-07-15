@@ -24,7 +24,7 @@ public struct PoweredByFreakUI: View {
             Link(destination: freakUIURL) {
                 HStack(alignment: .center, spacing: 8) {
                     Text("FreakUI")
-                        .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                        .font(.numberXS(weight: .semibold))
                         .foregroundStyle(.black)
                         .paddings(left: 6, right: 6, top: 2, bottom: 2)
                 }
@@ -32,7 +32,7 @@ public struct PoweredByFreakUI: View {
                 .cornerRadius(3)
             }
         }
-        .font(.bodySM)
+        .font(.bodyS(weight: .regular))
         .foregroundStyle(.white.opacity(0.5))
     }
     

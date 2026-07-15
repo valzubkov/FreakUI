@@ -306,13 +306,13 @@ public struct FTableCell: View {
     private func getValueFont() -> Font {
         switch size {
         case .extraSmall:
-            return .bodySM
+            return .icon3XS(weight: .regular)
         case .small:
-            return .bodySM
+            return .icon3XS(weight: .regular)
         case .medium:
-            return .bodyMD
+            return .icon2XS(weight: .regular)
         case .large:
-            return .bodyLG
+            return .icon2XS(weight: .medium)
         }
     }
     
@@ -329,13 +329,13 @@ public struct FTableCell: View {
     private func getLabelFont() -> Font {
         switch size {
         case .extraSmall:
-            return .bodySM
+            return .bodyS(weight: .regular)
         case .small:
-            return .bodySM
+            return .bodyS(weight: .regular)
         case .medium:
-            return .bodyMD
+            return .bodyM(weight: .regular)
         case .large:
-            return .bodyLG
+            return .bodyM(weight: .medium)
         }
     }
     
@@ -346,13 +346,13 @@ public struct FTableCell: View {
     private func getIconFont() -> Font {
         switch size {
         case .extraSmall:
-            return .bodySM
+            return .bodyS(weight: .regular)
         case .small:
-            return .bodySM
+            return .bodyS(weight: .regular)
         case .medium:
-            return .bodyMD
+            return .bodyM(weight: .regular)
         case .large:
-            return .bodyLG
+            return .bodyM(weight: .medium)
         }
     }
     

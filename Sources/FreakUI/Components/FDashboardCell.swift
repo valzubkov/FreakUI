@@ -28,31 +28,6 @@ extension FDashboardCellType: CaseIterable {
     }
 }
 
-public enum FDashboardCellSize {
-    case large
-    case medium
-    case small
-}
-
-extension FDashboardCellSize: CaseIterable {
-    nonisolated(unsafe) public static var allCases: [FDashboardCellSize] = [
-        .large,
-        .medium,
-        .small
-    ]
-    
-    public var displayName: String {
-        switch self {
-        case .large:
-            return "Large"
-        case .medium:
-            return "Medium"
-        case .small:
-            return "Small"
-        }
-    }
-}
-
 public enum FDashboardCellAlignment {
     case left
     case center
@@ -96,7 +71,7 @@ extension FDashboardCellCaptionType: CaseIterable {
     public var displayName: String {
         switch self {
         case .plain:
-            return "PLain"
+            return "Plain"
         case .badge:
             return "Badge"
         }
@@ -107,7 +82,11 @@ extension FDashboardCellCaptionType: CaseIterable {
 ///
 /// ``FDashboardCellType``
 ///
-/// ``FDashboardCellSize``
+/// ``FComponentSize``
+///
+/// ``FHorizontalSizingMode``
+///
+/// ``FVerticalSizingMode``
 ///
 /// ``FDashboardCellAlignment``
 ///
@@ -156,7 +135,9 @@ extension FDashboardCellCaptionType: CaseIterable {
 ///```
 public struct FDashboardCell: View {
     private let type: FDashboardCellType
-    private let size: FDashboardCellSize
+    private let size: FComponentSize
+    private let horizontalSizingMode: FHorizontalSizingMode
+    private let verticalSizingMode: FVerticalSizingMode
     private let alignment: FDashboardCellAlignment
     private let label: String
     
@@ -171,16 +152,19 @@ public struct FDashboardCell: View {
     
     private let valueColor: Color
     
+    private let width: CGFloat?
     private let height: CGFloat?
     private let backgroundColor: Color
     
     private let navigateTo: (() -> Void)?
     private let isDisabled: Bool?
     
-    /// For `withNavigatio`` type of `FDashboardCellType`
+    /// For `withNavigation` type of `FDashboardCellType`
     public init(
         type: FDashboardCellType,
-        size: FDashboardCellSize,
+        size: FComponentSize,
+        horizontalSizingMode: FHorizontalSizingMode = .hugContents,
+        verticalSizingMode: FVerticalSizingMode = .hugContents,
         alignment: FDashboardCellAlignment,
         label: String,
         value: FValueType,
@@ -191,6 +175,7 @@ public struct FDashboardCell: View {
         caption: FValueType,
         shortenCaption: Bool,
         valueColor: Color,
+        width: CGFloat? = nil,
         height: CGFloat? = nil,
         backgroundColor: Color,
         navigateTo: @escaping () -> Void,
@@ -198,6 +183,8 @@ public struct FDashboardCell: View {
     ) {
         self.type = type
         self.size = size
+        self.horizontalSizingMode = horizontalSizingMode
+        self.verticalSizingMode = verticalSizingMode
         self.alignment = alignment
         self.label = label
         self.value = value
@@ -208,6 +195,7 @@ public struct FDashboardCell: View {
         self.caption = caption
         self.shortenCaption = shortenCaption
         self.valueColor = valueColor
+        self.width = width
         self.height = height
         self.backgroundColor = backgroundColor
         self.navigateTo = navigateTo
@@ -217,7 +205,9 @@ public struct FDashboardCell: View {
     /// For `plain` type of `FDashboardCellType`
     public init(
         type: FDashboardCellType,
-        size: FDashboardCellSize,
+        size: FComponentSize,
+        horizontalSizingMode: FHorizontalSizingMode = .hugContents,
+        verticalSizingMode: FVerticalSizingMode = .hugContents,
         alignment: FDashboardCellAlignment,
         label: String,
         value: FValueType,
@@ -228,11 +218,14 @@ public struct FDashboardCell: View {
         caption: FValueType,
         shortenCaption: Bool,
         valueColor: Color,
+        width: CGFloat? = nil,
         height: CGFloat? = nil,
         backgroundColor: Color
     ) {
         self.type = type
         self.size = size
+        self.horizontalSizingMode = horizontalSizingMode
+        self.verticalSizingMode = verticalSizingMode
         self.alignment = alignment
         self.label = label
         self.value = value
@@ -243,6 +236,7 @@ public struct FDashboardCell: View {
         self.caption = caption
         self.shortenCaption = shortenCaption
         self.valueColor = valueColor
+        self.width = width
         self.height = height
         self.backgroundColor = backgroundColor
         self.navigateTo = nil
@@ -274,56 +268,49 @@ public struct FDashboardCell: View {
     
     private func getLabelFont() -> Font {
         switch size {
-        case .large:
-            return .bodyMD
-        case .medium:
-            return .bodySM
-        case .small:
-            return .bodySM
+        case .extraExtraSmall: return .label3XS(weight: .regular)
+        case .extraSmall: return .label2XS(weight: .regular)
+        case .small: return .labelXS(weight: .regular)
+        case .medium: return .labelS(weight: .regular)
+        case .large: return .labelM(weight: .regular)
+        case .extraLarge: return .labelL(weight: .regular)
+        case .extraExtraLarge: return .labelXL(weight: .regular)
         }
     }
     
     private func getChevronFont() -> Font {
         switch size {
-        case .large:
-            return .bodyMD
-        case .medium:
-            return .bodySM
-        case .small:
-            return .bodySM
+        case .extraExtraSmall: return .icon2XS(weight: .regular)
+        case .extraSmall: return .iconXS(weight: .regular)
+        case .small: return .iconS(weight: .regular)
+        case .medium: return .iconM(weight: .regular)
+        case .large: return .iconL(weight: .regular)
+        case .extraLarge: return .iconXL(weight: .regular)
+        case .extraExtraLarge: return .icon2XL(weight: .regular)
         }
     }
     
     private func getLabelPadding() -> CGFloat {
         switch size {
-        case .large:
-            return .padding2XS
-        case .medium:
-            return .padding3XS
-        case .small:
-            return .padding4XS
+        case .extraExtraSmall: return .padding4XS
+        case .extraSmall: return .padding3XS
+        case .small: return .padding2XS
+        case .medium: return .paddingXS
+        case .large: return .paddingS
+        case .extraLarge: return .paddingM
+        case .extraExtraLarge: return .paddingL
         }
     }
     
     private func getMainPadding() -> CGFloat {
         switch size {
-        case .large:
-            return .paddingS
-        case .medium:
-            return .paddingXS
-        case .small:
-            return .padding2XS
-        }
-    }
-    
-    private func getDataLabelSize() -> FDataLabelSize {
-        switch size {
-        case .large:
-            return .large
-        case .medium:
-            return .medium
-        case .small:
-            return .small
+        case .extraExtraSmall: return .padding2XS
+        case .extraSmall: return .paddingXS
+        case .small: return .paddingS
+        case .medium: return .paddingM
+        case .large: return .paddingL
+        case .extraLarge: return .paddingXL
+        case .extraExtraLarge: return .padding2XL
         }
     }
     
@@ -336,45 +323,49 @@ public struct FDashboardCell: View {
     
     private func getCaptionFont() -> Font {
         switch size {
-        case .large:
-            return .bodyLG
-        case .medium:
-            return .bodyMD
-        case .small:
-            return .bodySM
+        case .extraExtraSmall: return .bodyXS(weight: .regular)
+        case .extraSmall: return .bodyS(weight: .regular)
+        case .small: return .bodyM(weight: .regular)
+        case .medium: return .bodyL(weight: .regular)
+        case .large: return .bodyXL(weight: .medium)
+        case .extraLarge: return .body2XL(weight: .medium)
+        case .extraExtraLarge: return .body3XL(weight: .medium)
         }
     }
     
     private func getHorizontalCellPaddings() -> CGFloat {
         switch size {
-        case .large:
-            return .padding2XS
-        case .medium:
-            return .padding3XS
-        case .small:
-            return .padding4XS
+        case .extraExtraSmall: return .padding4XS
+        case .extraSmall: return .padding3XS
+        case .small: return .padding2XS
+        case .medium: return .paddingXS
+        case .large: return .paddingS
+        case .extraLarge: return .paddingM
+        case .extraExtraLarge: return .paddingL
         }
     }
     
-    private func getBadgeSize() -> FBadgeSize {
+    private func getBadgeSize() -> FComponentSize {
         switch size {
-        case .large:
-            return .small
-        case .medium:
-            return .extraSmall
-        case .small:
-            return .chartMarker
+        case .extraExtraSmall: return .extraExtraSmall
+        case .extraSmall: return .extraExtraSmall
+        case .small: return .extraSmall
+        case .medium: return .small
+        case .large: return .medium
+        case .extraLarge: return .large
+        case .extraExtraLarge: return .extraLarge
         }
     }
     
     private func getCornerRadius() -> CGFloat {
         switch size {
-        case .large:
-            return .radius2XS
-        case .medium:
-            return .radius3XS
-        case .small:
-            return .radius4XS
+        case .extraExtraSmall: return .radius4XS
+        case .extraSmall: return .radius4XS
+        case .small: return .radius3XS
+        case .medium: return .radius2XS
+        case .large: return .radiusXS
+        case .extraLarge: return .radiusS
+        case .extraExtraLarge: return .radiusM
         }
     }
     
@@ -387,8 +378,8 @@ public struct FDashboardCell: View {
                     if showValueCaption == true {
                         FDataLabel(
                             style: .plain,
-                            size: getDataLabelSize(),
-                            sizingMode: .hugContents,
+                            size: size,
+                            horizontalSizingMode: .hugContents,
                             alignment: .left,
                             value: value,
                             shortenValue: shortenValue,
@@ -398,8 +389,8 @@ public struct FDashboardCell: View {
                     } else {
                         FDataLabel(
                             style: .plain,
-                            size: getDataLabelSize(),
-                            sizingMode: .hugContents,
+                            size: size,
+                            horizontalSizingMode: .hugContents,
                             alignment: .left,
                             value: value,
                             shortenValue: shortenValue,
@@ -419,7 +410,7 @@ public struct FDashboardCell: View {
                                 type: .rectangle,
                                 style: .outlinedFilled,
                                 size: getBadgeSize(),
-                                sizingMode: .hugContents,
+                                horizontalSizingMode: .hugContents,
                                 color: valueColor
                             )
                         }
@@ -440,8 +431,8 @@ public struct FDashboardCell: View {
                     if showValueCaption == true {
                         FDataLabel(
                             style: .plain,
-                            size: getDataLabelSize(),
-                            sizingMode: .hugContents,
+                            size: size,
+                            horizontalSizingMode: .hugContents,
                             alignment: .left,
                             value: value,
                             shortenValue: shortenValue,
@@ -451,8 +442,8 @@ public struct FDashboardCell: View {
                     } else {
                         FDataLabel(
                             style: .plain,
-                            size: getDataLabelSize(),
-                            sizingMode: .hugContents,
+                            size: size,
+                            horizontalSizingMode: .hugContents,
                             alignment: .left,
                             value: value,
                             shortenValue: shortenValue,
@@ -472,7 +463,7 @@ public struct FDashboardCell: View {
                                 type: .rectangle,
                                 style: .outlinedFilled,
                                 size: getBadgeSize(),
-                                sizingMode: .hugContents,
+                                horizontalSizingMode: .hugContents,
                                 color: valueColor
                             )
                         }
@@ -493,8 +484,8 @@ public struct FDashboardCell: View {
                     if showValueCaption == true {
                         FDataLabel(
                             style: .plain,
-                            size: getDataLabelSize(),
-                            sizingMode: .hugContents,
+                            size: size,
+                            horizontalSizingMode: .hugContents,
                             alignment: .right,
                             value: value,
                             shortenValue: shortenValue,
@@ -504,8 +495,8 @@ public struct FDashboardCell: View {
                     } else {
                         FDataLabel(
                             style: .plain,
-                            size: getDataLabelSize(),
-                            sizingMode: .hugContents,
+                            size: size,
+                            horizontalSizingMode: .hugContents,
                             alignment: .right,
                             value: value,
                             shortenValue: shortenValue,
@@ -525,7 +516,7 @@ public struct FDashboardCell: View {
                                 type: .rectangle,
                                 style: .outlinedFilled,
                                 size: getBadgeSize(),
-                                sizingMode: .hugContents,
+                                horizontalSizingMode: .hugContents,
                                 color: valueColor
                             )
                         }
@@ -546,8 +537,8 @@ public struct FDashboardCell: View {
                         if showValueCaption == true {
                             FDataLabel(
                                 style: .plain,
-                                size: getDataLabelSize(),
-                                sizingMode: .hugContents,
+                                size: size,
+                                horizontalSizingMode: .hugContents,
                                 alignment: .left,
                                 value: value,
                                 shortenValue: shortenValue,
@@ -557,8 +548,8 @@ public struct FDashboardCell: View {
                         } else {
                             FDataLabel(
                                 style: .plain,
-                                size: getDataLabelSize(),
-                                sizingMode: .hugContents,
+                                size: size,
+                                horizontalSizingMode: .hugContents,
                                 alignment: .left,
                                 value: value,
                                 shortenValue: shortenValue,
@@ -581,7 +572,7 @@ public struct FDashboardCell: View {
                                 type: .rectangle,
                                 style: .outlinedFilled,
                                 size: getBadgeSize(),
-                                sizingMode: .hugContents,
+                                horizontalSizingMode: .hugContents,
                                 color: valueColor
                             )
                         }
@@ -640,8 +631,13 @@ public struct FDashboardCell: View {
                     strokeColor: .clear,
                     lineWidth: 1
                 )
-                .frame(height: height)
         }
+        .fSizing(
+            horizontalSizingMode: horizontalSizingMode,
+            verticalSizingMode: verticalSizingMode,
+            width: width,
+            height: height
+        )
     }
     
     public var body: some View {

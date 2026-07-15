@@ -74,29 +74,29 @@ public struct FTitle: View {
         case .title:
             switch size {
             case .small:
-                return .titleSM
+                return .titleS(weight: .semibold)
             case .medium:
-                return .titleMD
+                return .titleM(weight: .semibold)
             case .large:
-                return .titleLG
+                return .titleL(weight: .bold)
             }
         case .subtitle:
             switch size {
             case .small:
-                return .subtitleSM
+                return .subtitleS(weight: .regular)
             case .medium:
-                return .subtitleMD
+                return .subtitleM(weight: .medium)
             case .large:
-                return .subtitleLG
+                return .subtitleL(weight: .semibold)
             }
         case .label:
             switch size {
             case .small:
-                return .labelSM
+                return .labelS(weight: .regular)
             case .medium:
-                return .labelMD
+                return .labelM(weight: .regular)
             case .large:
-                return .labelLG
+                return .labelL(weight: .medium)
             }
         }
     }
@@ -104,11 +104,11 @@ public struct FTitle: View {
     private func getIconFont() -> Font {
         switch size {
         case .small:
-            return .bodySM
+            return .icon3XS(weight: .regular)
         case .medium:
-            return .bodyMD
+            return .icon2XS(weight: .regular)
         case .large:
-            return .bodyLG
+            return .icon2XS(weight: .medium)
         }
     }
     

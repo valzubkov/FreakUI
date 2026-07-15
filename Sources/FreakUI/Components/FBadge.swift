@@ -49,79 +49,27 @@ extension FBadgeStyle: CaseIterable {
     }
 }
 
-public enum FBadgeSize {
-    case large
-    case medium
-    case small
-    case extraSmall
-    case chartMarker
-}
-
-extension FBadgeSize: CaseIterable {
-    nonisolated(unsafe) public static var allCases: [FBadgeSize] = [
-        .large,
-        .medium,
-        .small,
-        .extraSmall,
-        .chartMarker
-    ]
-    
-    public var displayName: String {
-        switch self {
-        case .large:
-            return "Large"
-        case .medium:
-            return "Medium"
-        case .small:
-            return "Small"
-        case .extraSmall:
-            return "Extra Small"
-        case .chartMarker:
-            return "Chart Marker"
-        }
-    }
-}
-
-public enum FBadgeSizingMode {
-    case fillContainer
-    case hugContents
-}
-
-extension FBadgeSizingMode: CaseIterable {
-    nonisolated(unsafe) public static var allCases: [FBadgeSizingMode] = [
-        .hugContents,
-        .fillContainer
-    ]
-    
-    public var displayName: String {
-        switch self {
-        case .hugContents:
-            return "Hug"
-        case .fillContainer:
-            return "Fill"
-        }
-    }
-}
-
 /// Badge with 40 appearances
 ///
 /// ``FBadgeType``
 ///
 /// ``FBadgeStyle``
 ///
-/// ``FBadgeSize``
+/// ``FComponentSize``
 /// 
-/// ``FBadgeSizingMode``
+/// ``FHorizontalSizingMode``
+///
+/// ``FVerticalSizingMode``
 ///
 /// > Note:
-/// `.fillContainer` `FBadgeSizingMode` will not be applied to `.cirlce` `FBadgeType`
+/// `.fillContainer` in `FHorizontalSizingMode` will not be applied to `.circle` `FBadgeType`.
 ///
 /// ```swift
 /// FBadge(
 ///    type: .rectangle,
 ///    style: .outlinedFilled,
 ///    size: .medium,
-///    sizingMode: .hugContents,
+///    horizontalSizingMode: .hugContents,
 ///    label: "Label",
 ///    color: .primaryAccent
 /// )
@@ -131,29 +79,38 @@ public struct FBadge: View {
     private let shortenLabel: Bool
     private let type: FBadgeType
     private let style: FBadgeStyle
-    private let size: FBadgeSize
-    private let sizingMode: FBadgeSizingMode
+    private let size: FComponentSize
+    private let horizontalSizingMode: FHorizontalSizingMode
+    private let verticalSizingMode: FVerticalSizingMode
     private let color: Color
     private let labelColor: Color?
+    private let width: CGFloat?
+    private let height: CGFloat?
     
     public init(
         label: FValueType,
         shortenLabel: Bool,
         type: FBadgeType,
         style: FBadgeStyle,
-        size: FBadgeSize,
-        sizingMode: FBadgeSizingMode,
+        size: FComponentSize,
+        horizontalSizingMode: FHorizontalSizingMode = .hugContents,
+        verticalSizingMode: FVerticalSizingMode = .hugContents,
         color: Color,
-        labelColor: Color? = nil
+        labelColor: Color? = nil,
+        width: CGFloat? = nil,
+        height: CGFloat? = nil
     ) {
         self.label = label
         self.shortenLabel = shortenLabel
         self.type = type
         self.style = style
         self.size = size
-        self.sizingMode = sizingMode
+        self.horizontalSizingMode = horizontalSizingMode
+        self.verticalSizingMode = verticalSizingMode
         self.color = color
         self.labelColor = labelColor
+        self.width = width
+        self.height = height
     }
     
     private func getLabel() -> String {
@@ -169,212 +126,86 @@ public struct FBadge: View {
     
     private func getLabelFont() -> Font {
         switch label {
-        case .int:
+        case .string, .date:
             switch size {
-            case .large:
-                return .numberXL
-            case .medium:
-                return .numberLG
-            case .small:
-                return .numberMD
-            case .extraSmall:
-                return .numberSM
-            case .chartMarker:
-                return .numberXS
+            case .extraExtraSmall: return .title3XS(weight: .bold)
+            case .extraSmall: return .title2XS(weight: .bold)
+            case .small: return .titleXS(weight: .bold)
+            case .medium: return .titleM(weight: .semibold)
+            case .large: return .titleL(weight: .bold)
+            case .extraLarge: return .titleXL(weight: .bold)
+            case .extraExtraLarge: return .title2XL(weight: .bold)
             }
-        case .signedInt:
+        default:
             switch size {
-            case .large:
-                return .numberXL
-            case .medium:
-                return .numberLG
-            case .small:
-                return .numberMD
-            case .extraSmall:
-                return .numberSM
-            case .chartMarker:
-                return .numberXS
-            }
-        case .double:
-            switch size {
-            case .large:
-                return .numberXL
-            case .medium:
-                return .numberLG
-            case .small:
-                return .numberMD
-            case .extraSmall:
-                return .numberSM
-            case .chartMarker:
-                return .numberXS
-            }
-        case .signedDouble:
-            switch size {
-            case .large:
-                return .numberXL
-            case .medium:
-                return .numberLG
-            case .small:
-                return .numberMD
-            case .extraSmall:
-                return .numberSM
-            case .chartMarker:
-                return .numberXS
-            }
-        case .twoDigitsDouble:
-            switch size {
-            case .large:
-                return .numberXL
-            case .medium:
-                return .numberLG
-            case .small:
-                return .numberMD
-            case .extraSmall:
-                return .numberSM
-            case .chartMarker:
-                return .numberXS
-            }
-        case .decimal:
-            switch size {
-            case .large:
-                return .numberXL
-            case .medium:
-                return .numberLG
-            case .small:
-                return .numberMD
-            case .extraSmall:
-                return .numberSM
-            case .chartMarker:
-                return .numberXS
-            }
-        case .signedDecimal:
-            switch size {
-            case .large:
-                return .numberXL
-            case .medium:
-                return .numberLG
-            case .small:
-                return .numberMD
-            case .extraSmall:
-                return .numberSM
-            case .chartMarker:
-                return .numberXS
-            }
-        case .twoDigitsDecimal:
-            switch size {
-            case .large:
-                return .numberXL
-            case .medium:
-                return .numberLG
-            case .small:
-                return .numberMD
-            case .extraSmall:
-                return .numberSM
-            case .chartMarker:
-                return .numberXS
-            }
-        case .string:
-            switch size {
-            case .large:
-                return .titleLG
-            case .medium:
-                return .titleMD
-            case .small:
-                return .titleSM
-            case .extraSmall:
-                return .titleXS
-            case .chartMarker:
-                return .numberXS
-            }
-        case .date:
-            switch size {
-            case .large:
-                return .titleLG
-            case .medium:
-                return .titleMD
-            case .small:
-                return .titleSM
-            case .extraSmall:
-                return .titleXS
-            case .chartMarker:
-                return .numberXS
+            case .extraExtraSmall: return .numberXS(weight: .bold)
+            case .extraSmall: return .numberS(weight: .semibold)
+            case .small: return .numberM(weight: .semibold)
+            case .medium: return .numberXL(weight: .semibold)
+            case .large: return .number2XL(weight: .semibold)
+            case .extraLarge: return .number3XL(weight: .semibold)
+            case .extraExtraLarge: return .number4XL(weight: .semibold)
             }
         }
-        
     }
     
     private func getHorizontalPaddings() -> CGFloat {
         switch size {
-        case .large:
-            return .paddingL
-        case .medium:
-            return .paddingM
-        case .small:
-            return .paddingS
-        case .extraSmall:
-            return .paddingXS
-        case .chartMarker:
-            return .padding3XS
+        case .extraExtraSmall: return .padding3XS
+        case .extraSmall: return .padding2XS
+        case .small: return .paddingXS
+        case .medium: return .paddingM
+        case .large: return .paddingL
+        case .extraLarge: return .paddingXL
+        case .extraExtraLarge: return .padding2XL
         }
     }
     
     private func getVerticalPaddings() -> CGFloat {
         switch size {
-        case .large:
-            return .padding2XS
-        case .medium:
-            return .padding3XS
-        case .small:
-            return .padding4XS
-        case .extraSmall:
-            return .paddingFixed1
-        case .chartMarker:
-            return .paddingFixed1
+        case .extraExtraSmall: return .paddingFixed1
+        case .extraSmall: return .paddingFixed1
+        case .small: return .padding4XS
+        case .medium: return .padding3XS
+        case .large: return .padding2XS
+        case .extraLarge: return .paddingXS
+        case .extraExtraLarge: return .paddingS
         }
     }
     
     private func getCornerRadius() -> CGFloat {
         switch size {
-        case .large:
-            return .radius2XS
-        case .medium:
-            return .radius3XS
-        case .small:
-            return .radius4XS
-        case .extraSmall:
-            return .radius4XS
-        case .chartMarker:
-            return .radiusFixed1
+        case .extraExtraSmall: return .radiusFixed1
+        case .extraSmall: return .radius4XS
+        case .small: return .radius4XS
+        case .medium: return .radius3XS
+        case .large: return .radius2XS
+        case .extraLarge: return .radiusXS
+        case .extraExtraLarge: return .radiusS
         }
     }
     
     private func getOutlineWidth() -> CGFloat {
         switch size {
-        case .large:
-            return 0.8
-        case .medium:
-            return 0.6
-        case .small:
-            return 0.4
-        case .extraSmall:
-            return 0.2
-        case .chartMarker:
-            return 0.1
+        case .extraExtraSmall: return 0.1
+        case .extraSmall: return 0.2
+        case .small: return 0.4
+        case .medium: return 0.6
+        case .large: return 0.8
+        case .extraLarge: return 1
+        case .extraExtraLarge: return 1.2
         }
     }
     
     private func getCircleSize() -> CGFloat {
         switch size {
-        case .large:
-            return .heightXL
-        case .medium:
-            return .heightL
-        case .small:
-            return .heightM
-        case .extraSmall:
-            return .heightS
-        case .chartMarker:
-            return .heightXS
+        case .extraExtraSmall: return .heightXS
+        case .extraSmall: return .heightS
+        case .small: return .heightM
+        case .medium: return .heightL
+        case .large: return .heightXL
+        case .extraLarge: return .height2XL
+        case .extraExtraLarge: return .height3XL
         }
     }
     
@@ -424,7 +255,7 @@ public struct FBadge: View {
                                 .foregroundStyle(.white)
                                 .singleLineLimit()
                         }
-                        if sizingMode == .fillContainer {
+                        if horizontalSizingMode == .fillContainer {
                             Spacer()
                         }
                     }
@@ -443,7 +274,7 @@ public struct FBadge: View {
                         Text(getLabel())
                             .font(getLabelFont())
                             .singleLineLimit()
-                        if sizingMode == .fillContainer {
+                        if horizontalSizingMode == .fillContainer {
                             Spacer()
                         }
                     }
@@ -465,7 +296,17 @@ public struct FBadge: View {
         }
     }
     
+    @ViewBuilder
     public var body: some View {
-        content
+        if type == .circle {
+            content
+        } else {
+            content.fSizing(
+                horizontalSizingMode: horizontalSizingMode,
+                verticalSizingMode: verticalSizingMode,
+                width: width,
+                height: height
+            )
+        }
     }
 }

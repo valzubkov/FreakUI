@@ -130,13 +130,13 @@ public struct FDataRow: View {
     private func getLabelFont() -> Font {
         switch size {
         case .extraSmall:
-            return .bodySM
+            return .bodyS(weight: .regular)
         case .small:
-            return .bodyMD
+            return .bodyM(weight: .regular)
         case .medium:
-            return .bodyLG
+            return .bodyM(weight: .medium)
         case .large:
-            return .bodyXL
+            return .bodyL(weight: .medium)
         }
     }
     
@@ -150,26 +150,26 @@ public struct FDataRow: View {
     private func getValueFont() -> Font {
         switch size {
         case .extraSmall:
-            return .bodySM
+            return .bodyS(weight: .regular)
         case .small:
-            return .bodyMD
+            return .bodyM(weight: .regular)
         case .medium:
-            return .bodyLG
+            return .bodyM(weight: .medium)
         case .large:
-            return .bodyXL
+            return .bodyL(weight: .medium)
         }
     }
     
     private func getCaptionFont() -> Font {
         switch size {
         case .extraSmall:
-            return .bodySM
+            return .bodyS(weight: .regular)
         case .small:
-            return .bodyMD
+            return .bodyM(weight: .regular)
         case .medium:
-            return .bodyLG
+            return .bodyM(weight: .medium)
         case .large:
-            return .bodyXL
+            return .bodyL(weight: .medium)
         }
     }
     

@@ -12,7 +12,7 @@ public struct AsAppleAvatar: ViewModifier {
     
     public func body(content: Content) -> some View {
         content
-            .font(.titleXXL)
+            .font(.title4XL(weight: .semibold))
             .foregroundColor(.white.opacity(0.9))
             .frame(width: 120, height: 120)
             .background(.gray.opacity(0.5))
@@ -82,7 +82,7 @@ public struct ToggleModifier: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .foregroundColor(.secondaryFont)
-            .font(.bodyMD)
+            .font(.bodyM(weight: .regular))
             .labelsHidden()
             .toggleStyle(SwitchToggleStyle(tint: .primaryAccent))
     }
