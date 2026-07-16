@@ -16,18 +16,65 @@ enum FreakNativeTypography {
         configureTabBar()
     }
 
-    static func navigationBarAppearance(
+    static func applyNavigationBarTypography(
+        to navigationBar: UINavigationBar,
         foregroundColor: UIColor,
+        tintColor: UIColor?,
         withSeparator: Bool
-    ) -> UINavigationBarAppearance {
-        let appearance = UINavigationBarAppearance()
-        appearance.configureWithTransparentBackground()
-        applyNavigationTypography(
-            to: appearance,
-            foregroundColor: foregroundColor
+    ) {
+        navigationBar.standardAppearance = navigationBarAppearance(
+            copying: navigationBar.standardAppearance,
+            foregroundColor: foregroundColor,
+            withSeparator: withSeparator
         )
-        appearance.shadowColor = withSeparator ? .separator : .clear
-        return appearance
+
+        if let compactAppearance = navigationBar.compactAppearance {
+            navigationBar.compactAppearance = navigationBarAppearance(
+                copying: compactAppearance,
+                foregroundColor: foregroundColor,
+                withSeparator: withSeparator
+            )
+        }
+
+        if let scrollEdgeAppearance = navigationBar.scrollEdgeAppearance {
+            navigationBar.scrollEdgeAppearance = navigationBarAppearance(
+                copying: scrollEdgeAppearance,
+                foregroundColor: foregroundColor,
+                withSeparator: withSeparator
+            )
+        }
+
+        if let compactScrollEdgeAppearance = navigationBar.compactScrollEdgeAppearance {
+            navigationBar.compactScrollEdgeAppearance = navigationBarAppearance(
+                copying: compactScrollEdgeAppearance,
+                foregroundColor: foregroundColor,
+                withSeparator: withSeparator
+            )
+        }
+
+        if let navigationItem = navigationBar.topItem {
+            applyNavigationItemTypography(
+                to: navigationItem,
+                foregroundColor: foregroundColor,
+                withSeparator: withSeparator
+            )
+        }
+
+        var titleTextAttributes = navigationBar.titleTextAttributes ?? [:]
+        titleTextAttributes[.font] = FreakFontResolver.navigationInlineTitleFont()
+        titleTextAttributes[.foregroundColor] = foregroundColor
+        navigationBar.titleTextAttributes = titleTextAttributes
+
+        var largeTitleTextAttributes = navigationBar.largeTitleTextAttributes ?? [:]
+        largeTitleTextAttributes[.font] = FreakFontResolver.navigationLargeTitleFont()
+        largeTitleTextAttributes[.foregroundColor] = foregroundColor
+        navigationBar.largeTitleTextAttributes = largeTitleTextAttributes
+
+        if let tintColor {
+            navigationBar.tintColor = tintColor
+        }
+
+        navigationBar.setNeedsLayout()
     }
 
     private static func configureNavigationBar() {
@@ -40,6 +87,58 @@ enum FreakNativeTypography {
         navigationBar.compactAppearance = appearance
         navigationBar.scrollEdgeAppearance = appearance
         navigationBar.compactScrollEdgeAppearance = appearance
+    }
+
+    private static func applyNavigationItemTypography(
+        to navigationItem: UINavigationItem,
+        foregroundColor: UIColor,
+        withSeparator: Bool
+    ) {
+        if let standardAppearance = navigationItem.standardAppearance {
+            navigationItem.standardAppearance = navigationBarAppearance(
+                copying: standardAppearance,
+                foregroundColor: foregroundColor,
+                withSeparator: withSeparator
+            )
+        }
+
+        if let compactAppearance = navigationItem.compactAppearance {
+            navigationItem.compactAppearance = navigationBarAppearance(
+                copying: compactAppearance,
+                foregroundColor: foregroundColor,
+                withSeparator: withSeparator
+            )
+        }
+
+        if let scrollEdgeAppearance = navigationItem.scrollEdgeAppearance {
+            navigationItem.scrollEdgeAppearance = navigationBarAppearance(
+                copying: scrollEdgeAppearance,
+                foregroundColor: foregroundColor,
+                withSeparator: withSeparator
+            )
+        }
+
+        if let compactScrollEdgeAppearance = navigationItem.compactScrollEdgeAppearance {
+            navigationItem.compactScrollEdgeAppearance = navigationBarAppearance(
+                copying: compactScrollEdgeAppearance,
+                foregroundColor: foregroundColor,
+                withSeparator: withSeparator
+            )
+        }
+    }
+
+    private static func navigationBarAppearance(
+        copying appearance: UINavigationBarAppearance,
+        foregroundColor: UIColor,
+        withSeparator: Bool
+    ) -> UINavigationBarAppearance {
+        let appearance = appearance.copy()
+        applyNavigationTypography(
+            to: appearance,
+            foregroundColor: foregroundColor
+        )
+        appearance.shadowColor = withSeparator ? .separator : .clear
+        return appearance
     }
 
     private static func applyNavigationTypography(

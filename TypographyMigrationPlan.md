@@ -266,6 +266,9 @@ FreakUI does not know the font filenames and must not attempt to register anythi
 Update `Components/FLayouts/FNavigationBar_iOS+EXT.swift` so the custom family applies to native UIKit navigation titles:
 
 - Apply native bar typography during `ThemeManager.configure(with:)`, before the first UIKit bar enters a window.
+- Reapply typography through the FreakUI navigation modifier after SwiftUI creates and configures the concrete navigation destination.
+- Update the live `UINavigationBar` and its top `UINavigationItem`, because item-specific appearances override the navigation bar appearance.
+- Copy the current standard, compact, scroll-edge, and compact-scroll-edge appearances before changing typography so SwiftUI-owned transparency and Liquid Glass materials remain intact.
 - Resolve the inline title as 17 pt semibold through the text family.
 - Resolve the large title as 34 pt bold through the text family.
 - Resolve native navigation and back-button text as 17 pt regular through the text family.
