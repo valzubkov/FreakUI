@@ -265,8 +265,10 @@ FreakUI does not know the font filenames and must not attempt to register anythi
 
 Update `Components/FLayouts/FNavigationBar_iOS+EXT.swift` so the custom family applies to native UIKit navigation titles:
 
+- Apply native bar typography during `ThemeManager.configure(with:)`, before the first UIKit bar enters a window.
 - Resolve the inline title as 17 pt semibold through the text family.
 - Resolve the large title as 34 pt bold through the text family.
+- Resolve native navigation and back-button text as 17 pt regular through the text family.
 - Put the resulting `UIFont` into `UINavigationBarAppearance.titleTextAttributes[.font]` and `largeTitleTextAttributes[.font]`.
 - Keep foreground color in the same attribute dictionaries.
 - Ensure every code path that creates/replaces a navigation appearance includes both colors and fonts; a later color-only appearance must not erase typography.
@@ -274,6 +276,15 @@ Update `Components/FLayouts/FNavigationBar_iOS+EXT.swift` so the custom family a
 - Leave toolbar SF Symbol icons on the system path.
 
 The current `UIAppearance` behavior applies when navigation bars enter the view hierarchy. The client must configure its theme before constructing the first app view.
+
+Also apply the configured text family to native iOS tab labels:
+
+- Keep `TabView` and `UITabBar` fully native.
+- Use a 10 pt medium text-family face for stacked tab items.
+- Use a 13 pt medium text-family face for inline and compact-inline tab items.
+- Configure normal, selected, disabled, and focused states without overriding their system colors or SF Symbol icons.
+- Preserve the system-provided tab bar background and Liquid Glass behavior.
+- Keep native macOS window, toolbar, and tab typography system-rendered.
 
 ### Phase 5: Migrate every FreakUI call site
 

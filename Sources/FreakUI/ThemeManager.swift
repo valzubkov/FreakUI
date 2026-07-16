@@ -16,6 +16,7 @@ import SwiftUI
 /// - ``darkPrimaryAccent``
 ///
 /// Optional parameters:
+/// - ``typography``
 /// - ``lightPrimaryGreen``
 /// - ``lightPrimaryYellow``
 /// - ``lightPrimaryRed``
@@ -181,7 +182,15 @@ extension ThemeManager {
     }
 }
 
+@MainActor
 extension ThemeManager {
+    /// Activates a FreakUI theme for the current process.
+    ///
+    /// Register any client-owned custom font files before calling this method.
+    /// On iOS, configuration also applies the theme's text family to native
+    /// navigation titles, navigation buttons, back buttons, and tab labels.
+    /// Call this method before constructing the first app view so UIKit can
+    /// apply those appearance values when its bars enter the view hierarchy.
     public func configure(with theme: FreakUITheme) {
         let requiredColors = [
             ("Light Accent", theme.lightPrimaryAccent),
@@ -231,6 +240,10 @@ extension ThemeManager {
         }
         
         self.currentTheme = theme
+
+        #if os(iOS)
+        FreakNativeTypography.configure()
+        #endif
 
         #if DEBUG
         let invalidFontFaces = FreakFontResolver.invalidCustomFaceNames(in: theme.typography)

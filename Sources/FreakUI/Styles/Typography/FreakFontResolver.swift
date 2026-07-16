@@ -80,6 +80,18 @@ enum FreakFontResolver {
     static func navigationLargeTitleFont() -> UIFont {
         textUIFont(pointSize: 34, weight: .bold)
     }
+
+    static func navigationButtonFont() -> UIFont {
+        textUIFont(pointSize: 17, weight: .regular)
+    }
+
+    static func tabBarStackedTitleFont() -> UIFont {
+        textUIFont(pointSize: 10, weight: .medium)
+    }
+
+    static func tabBarInlineTitleFont() -> UIFont {
+        textUIFont(pointSize: 13, weight: .medium)
+    }
     #endif
 
     static func invalidCustomFaceNames(in typography: FreakTypography) -> [String] {
