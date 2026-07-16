@@ -15,6 +15,8 @@ public enum FButtonStyle {
     case outlined
     case outlinedFilled
     case ghost
+    case glass
+    case glassProminent
 }
 
 extension FButtonStyle: CaseIterable {
@@ -25,7 +27,9 @@ extension FButtonStyle: CaseIterable {
         .quaternary,
         .outlined,
         .outlinedFilled,
-        .ghost
+        .ghost,
+        .glass,
+        .glassProminent
     ]
     
     public var displayName: String {
@@ -44,6 +48,10 @@ extension FButtonStyle: CaseIterable {
             return "Outlined Filled"
         case .ghost:
             return "Ghost"
+        case .glass:
+            return "Glass"
+        case .glassProminent:
+            return "Glass Prominent"
         }
     }
 }
@@ -146,6 +154,10 @@ public struct FButtonModifier: ViewModifier {
                 return isEnabled ?  customColor.opacity(0.1)    : .secondaryBackground
             case .ghost:
                 return isEnabled ? .clear                       : .clear
+            case .glass:
+                return isEnabled ? customColor.opacity(0.1)     : .secondaryBackground
+            case .glassProminent:
+                return isEnabled ? customColor                  : .secondaryBackground
             }
             
         } else {
@@ -164,6 +176,10 @@ public struct FButtonModifier: ViewModifier {
                 return isEnabled ? .primaryAccent.opacity(0.1)  : .secondaryBackground
             case .ghost:
                 return isEnabled ? .clear                       : .clear
+            case .glass:
+                return isEnabled ? .primaryAccent.opacity(0.2)  : .secondaryBackground
+            case .glassProminent:
+                return isEnabled ? .primaryAccent               : .secondaryBackground
             }
         }
     }
@@ -185,6 +201,10 @@ public struct FButtonModifier: ViewModifier {
                 return isEnabled ?  customColor                : .secondaryFont
             case .ghost:
                 return isEnabled ?  customColor                :  customColor.opacity(0.3)
+            case .glass:
+                return isEnabled ? customColor                 : .secondaryFont
+            case .glassProminent:
+                return isEnabled ? .primaryStaticFont          : .secondaryFont
             }
         } else {
             switch style {
@@ -202,6 +222,10 @@ public struct FButtonModifier: ViewModifier {
                 return isEnabled ? .primaryAccent              : .secondaryFont
             case .ghost:
                 return isEnabled ? .primaryAccent              : .primaryAccent.opacity(0.3)
+            case .glass:
+                return isEnabled ? .primaryAccent              : .secondaryFont
+            case .glassProminent:
+                return isEnabled ? .primaryInvertedFont        : .secondaryFont
             }
         }
     }
@@ -223,6 +247,10 @@ public struct FButtonModifier: ViewModifier {
                 return isEnabled ?  customColor                 : .clear
             case .ghost:
                 return isEnabled ? .clear                       : .clear
+            case .glass:
+                return isEnabled ? .clear                       : .clear
+            case .glassProminent:
+                return isEnabled ? .clear                       : .clear
             }
         } else {
             switch style {
@@ -239,6 +267,10 @@ public struct FButtonModifier: ViewModifier {
             case .outlinedFilled:
                 return isEnabled ? .primaryAccent               : .clear
             case .ghost:
+                return isEnabled ? .clear                       : .clear
+            case .glass:
+                return isEnabled ? .clear                       : .clear
+            case .glassProminent:
                 return isEnabled ? .clear                       : .clear
             }
         }
@@ -273,6 +305,7 @@ public struct FButtonLabel: View {
     private let rightIcon: String?
     private let paddings: CGFloat
     private let customColor: Color?
+    private let appliesSurface: Bool
     
     public init(
         style: FButtonStyle,
@@ -284,6 +317,30 @@ public struct FButtonLabel: View {
         paddings: CGFloat,
         customColor: Color? = nil
     ) {
+        self.init(
+            style: style,
+            size: size,
+            sizingMode: sizingMode,
+            title: title,
+            leftIcon: leftIcon,
+            rightIcon: rightIcon,
+            paddings: paddings,
+            customColor: customColor,
+            appliesSurface: true
+        )
+    }
+
+    init(
+        style: FButtonStyle,
+        size: FButtonSize,
+        sizingMode: FButtonSizingMode,
+        title: String? = nil,
+        leftIcon: String? = nil,
+        rightIcon: String? = nil,
+        paddings: CGFloat,
+        customColor: Color? = nil,
+        appliesSurface: Bool
+    ) {
         self.style = style
         self.size = size
         self.sizingMode = sizingMode
@@ -292,6 +349,7 @@ public struct FButtonLabel: View {
         self.rightIcon = rightIcon
         self.paddings = paddings
         self.customColor = customColor
+        self.appliesSurface = appliesSurface
     }
     
     private func getTitleFont() -> Font {
@@ -349,7 +407,7 @@ public struct FButtonLabel: View {
         }
     }
     
-    public var body: some View {
+    private var labelContent: some View {
         HStack(spacing: getGap()) {
             if sizingMode == .fillContainer {
                 Spacer()
@@ -370,19 +428,34 @@ public struct FButtonLabel: View {
                 Spacer()
             }
         }
-        .fButtonModifier(
-            style: style,
-            paddings: paddings,
-            verticalPaddings: getVerticalPaddings(),
-            cornerRadius: getCornerRadius(),
-            customColor: customColor
-        )
+    }
+
+    @ViewBuilder
+    public var body: some View {
+        if appliesSurface {
+            labelContent
+                .fButtonModifier(
+                    style: style,
+                    paddings: paddings,
+                    verticalPaddings: getVerticalPaddings(),
+                    cornerRadius: getCornerRadius(),
+                    customColor: customColor
+                )
+        } else {
+            labelContent
+                .paddings(
+                    left: paddings,
+                    right: paddings,
+                    top: getVerticalPaddings(),
+                    bottom: getVerticalPaddings()
+                )
+        }
     }
 }
 
-/// Button with 42 appearances of ``FButtonLabel``
+/// Button with 54 appearances of ``FButtonLabel``
 ///
-/// ``FButtonSize``
+/// ``FButtonStyle``
 ///
 /// ``FButtonSize``
 ///
@@ -392,7 +465,7 @@ public struct FButtonLabel: View {
 /// Title, leftIcon, rightIcon and customColor are optional. If you only need an icon, it doesn't matter if you choose leftIcon or rightIcon.
 ///
 /// > Important:
-/// cusomColor overrides the default color of `FButtonStyle`, do not apply .primaryColor to customColor
+/// customColor overrides the default color of `FButtonStyle`, do not apply .primaryColor to customColor
 ///
 /// > Tip:
 /// If you use .fillContainer as `FButtonSizingMode`, set paddings to 0
@@ -403,7 +476,7 @@ public struct FButtonLabel: View {
 ///    size: .large,
 ///    sizingMode: .hugContents,
 ///    title: "Button",
-///    icon: "plus",
+///    leftIcon: "plus",
 ///    paddings: 24,
 ///    customColor: .green
 ///  ) {
@@ -443,21 +516,51 @@ public struct FButton: View {
         self.action = action
     }
     
-    public var body: some View {
+    private func button(
+        labelStyle: FButtonStyle,
+        appliesSurface: Bool
+    ) -> some View {
         Button {
             action()
         } label: {
             FButtonLabel(
-                style: style,
+                style: labelStyle,
                 size: size,
                 sizingMode: sizingMode,
                 title: title,
                 leftIcon: leftIcon,
                 rightIcon: rightIcon,
                 paddings: paddings,
-                customColor: customColor
+                customColor: customColor,
+                appliesSurface: appliesSurface
             )
         }
-        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder
+    public var body: some View {
+        switch style {
+        case .glass:
+            if #available(iOS 26.0, macOS 26.0, *) {
+                button(labelStyle: .glass, appliesSurface: false)
+                    .buttonStyle(.glass)
+                    .tint(customColor ?? .primaryAccent)
+            } else {
+                button(labelStyle: .secondary, appliesSurface: true)
+                    .buttonStyle(.plain)
+            }
+        case .glassProminent:
+            if #available(iOS 26.0, macOS 26.0, *) {
+                button(labelStyle: .glassProminent, appliesSurface: false)
+                    .buttonStyle(.glassProminent)
+                    .tint(customColor ?? .primaryAccent)
+            } else {
+                button(labelStyle: .primary, appliesSurface: true)
+                    .buttonStyle(.plain)
+            }
+        default:
+            button(labelStyle: style, appliesSurface: true)
+                .buttonStyle(.plain)
+        }
     }
 }

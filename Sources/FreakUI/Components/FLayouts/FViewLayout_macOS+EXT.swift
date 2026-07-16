@@ -19,7 +19,7 @@ public enum FViewLayoutHierarchy {
 ///
 /// ``FViewLayoutHierarchy``
 ///
-/// Choose `.parent` for main views, it can be easily wrapped with  `NavigationStack`. Choose `.child` for views, which are accessed form parent view. Choose `.sheet` for sheet views.
+/// Choose `.parent` for main views, it can be easily wrapped with  `NavigationStack`. Choose `.child` for views, which are accessed form parent view. Choose `.popup` for popup views.
 ///
 /// > Note:
 /// Refresh is optional.
@@ -28,7 +28,8 @@ public enum FViewLayoutHierarchy {
 /// NavigationStack(path: $path) {
 ///  FViewLayout(
 ///       hierarchy: .parent,
-///       title: "Home"
+///       title: "Home",
+///       navigationBarStyle: .solid
 ///   ) {
 ///      // content
 ///   }
@@ -41,17 +42,20 @@ public enum FViewLayoutHierarchy {
 public struct FViewLayout<Content: View>: View {
     private let heirarchy: FViewLayoutHierarchy
     private let title: String
+    private let navigationBarStyle: FNavigationBarStyle
     private let closeButton: (() -> Void)?
     private let content: Content
     
     public init(
         hierarchy: FViewLayoutHierarchy,
         title: String,
+        navigationBarStyle: FNavigationBarStyle = .solid,
         closeButton: @escaping () -> Void,
         @ViewBuilder content: () -> Content
     ) {
         self.heirarchy = hierarchy
         self.title = title
+        self.navigationBarStyle = navigationBarStyle
         self.closeButton = closeButton
         self.content = content()
     }
@@ -59,10 +63,12 @@ public struct FViewLayout<Content: View>: View {
     public init(
         hierarchy: FViewLayoutHierarchy,
         title: String,
+        navigationBarStyle: FNavigationBarStyle = .solid,
         @ViewBuilder content: () -> Content
     ) {
         self.heirarchy = hierarchy
         self.title = title
+        self.navigationBarStyle = navigationBarStyle
         self.closeButton = nil
         self.content = content()
     }
@@ -79,11 +85,13 @@ public struct FViewLayout<Content: View>: View {
                 }
             }
             .navigationTitle(title)
+            .navigationBarStyle(navigationBarStyle)
         case .child:
             VStack {
                 content
             }
             .navigationTitle(title)
+            .navigationBarStyle(navigationBarStyle)
         case .popup:
             VStack(alignment: .leading) {
                 HStack {
@@ -118,6 +126,33 @@ public struct FViewLayout<Content: View>: View {
     }
 }
 
+/// Applies a solid or transparent background to the containing window toolbar.
+public struct NavigationBarModifier: ViewModifier {
+    private let style: FNavigationBarStyle
+    private let backgroundColor: Color
+
+    public init(
+        style: FNavigationBarStyle = .solid,
+        backgroundColor: Color = .primaryBackground
+    ) {
+        self.style = style
+        self.backgroundColor = backgroundColor
+    }
+
+    @ViewBuilder
+    public func body(content: Content) -> some View {
+        switch style {
+        case .solid:
+            content
+                .toolbarBackground(backgroundColor, for: .windowToolbar)
+                .toolbarBackground(.visible, for: .windowToolbar)
+        case .transparent:
+            content
+                .toolbarBackground(.hidden, for: .windowToolbar)
+        }
+    }
+}
+
 /// Applies paddings for the popup look
 public struct AsPopUp: ViewModifier {
     public init() {}
@@ -130,6 +165,9 @@ public struct AsPopUp: ViewModifier {
 
 /// Place content in the right toolbar of the navigation bar
 ///
+/// The toolbar does not add a surface to its content. Use `.glass` or
+/// `.glassProminent` on ``FButton`` or ``FMenu`` when a glass surface is needed.
+///
 /// > Note:
 /// Having `NavigationView` or `NavigationStack` is required
 ///
@@ -141,11 +179,11 @@ public struct AsPopUp: ViewModifier {
 ///     }
 /// }
 ///```
-public struct RightToolbar: ViewModifier {
-    private let toolbarContent: () -> AnyView
+public struct RightToolbar<ToolbarView: View>: ViewModifier {
+    private let toolbarContent: () -> ToolbarView
     
     public init(
-        toolbarContent: @escaping () -> AnyView
+        @ViewBuilder toolbarContent: @escaping () -> ToolbarView
     ) {
         self.toolbarContent = toolbarContent
     }
@@ -153,14 +191,24 @@ public struct RightToolbar: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    toolbarContent()
+                if #available(macOS 26.0, *) {
+                    ToolbarItem(placement: .primaryAction) {
+                        toolbarContent()
+                    }
+                    .sharedBackgroundVisibility(.hidden)
+                } else {
+                    ToolbarItem(placement: .primaryAction) {
+                        toolbarContent()
+                    }
                 }
             }
     }
 }
 
 /// Place content in the left toolbar of the navigation bar
+///
+/// The toolbar does not add a surface to its content. Use `.glass` or
+/// `.glassProminent` on ``FButton`` or ``FMenu`` when a glass surface is needed.
 ///
 /// > Note:
 /// Having `NavigationView` or `NavigationStack` is required
@@ -173,11 +221,11 @@ public struct RightToolbar: ViewModifier {
 ///     }
 /// }
 ///```
-public struct LeftToolbar: ViewModifier {
-    private let toolbarContent: () -> AnyView
+public struct LeftToolbar<ToolbarView: View>: ViewModifier {
+    private let toolbarContent: () -> ToolbarView
     
     public init(
-        toolbarContent: @escaping () -> AnyView
+        @ViewBuilder toolbarContent: @escaping () -> ToolbarView
     ) {
         self.toolbarContent = toolbarContent
     }
@@ -185,14 +233,32 @@ public struct LeftToolbar: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .toolbar {
-                ToolbarItem(placement: .navigation) {
-                    toolbarContent()
+                if #available(macOS 26.0, *) {
+                    ToolbarItem(placement: .navigation) {
+                        toolbarContent()
+                    }
+                    .sharedBackgroundVisibility(.hidden)
+                } else {
+                    ToolbarItem(placement: .navigation) {
+                        toolbarContent()
+                    }
                 }
             }
     }
 }
 
 extension View {
+    /// Applies a solid or transparent background to the containing window toolbar.
+    public func navigationBarStyle(
+        _ style: FNavigationBarStyle = .solid,
+        backgroundColor: Color = .primaryBackground
+    ) -> some View {
+        modifier(NavigationBarModifier(
+            style: style,
+            backgroundColor: backgroundColor
+        ))
+    }
+
     /// Convenient method to call ``AsPopUp``
     public func asPopUp() -> some View {
         modifier(AsPopUp())
@@ -200,12 +266,12 @@ extension View {
     
     /// Convenient method to call ``RightToolbar``
     public func rightToolbar<Content: View>(@ViewBuilder content: @escaping () -> Content) -> some View {
-        self.modifier(RightToolbar(toolbarContent: { AnyView(content()) }))
+        self.modifier(RightToolbar(toolbarContent: content))
     }
     
     /// Convenient method to call ``LeftToolbar``
     public func leftToolbar<Content: View>(@ViewBuilder content: @escaping () -> Content) -> some View {
-        self.modifier(LeftToolbar(toolbarContent: { AnyView(content()) }))
+        self.modifier(LeftToolbar(toolbarContent: content))
     }
 }
 
