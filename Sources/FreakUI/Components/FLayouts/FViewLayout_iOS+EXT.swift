@@ -26,7 +26,8 @@ public enum FViewLayoutHierarchy {
 ///  FViewLayout(
 ///       hierarchy: .parent,
 ///       title: "Home",
-///       displayMode: .large
+///       displayMode: .large,
+///       navigationBarStyle: .solid
 ///   ) {
 ///      // content
 ///   }
@@ -40,17 +41,20 @@ public struct FViewLayout<Content: View>: View {
     private let heirarchy: FViewLayoutHierarchy
     private let title: String
     private let displayMode: NavigationBarItem.TitleDisplayMode
+    private let navigationBarStyle: FNavigationBarStyle
     private let content: Content
     
     public init(
         hierarchy: FViewLayoutHierarchy,
         title: String,
         displayMode: NavigationBarItem.TitleDisplayMode,
+        navigationBarStyle: FNavigationBarStyle = .solid,
         @ViewBuilder content: () -> Content
     ) {
         self.heirarchy = hierarchy
         self.title = title
         self.displayMode = displayMode
+        self.navigationBarStyle = navigationBarStyle
         self.content = content()
     }
     
@@ -65,18 +69,30 @@ public struct FViewLayout<Content: View>: View {
                     content
                 }
             }
-            .navigationBarParentView(title: title, displayMode: displayMode)
+            .navigationBarParentView(
+                title: title,
+                displayMode: displayMode,
+                style: navigationBarStyle
+            )
         case .child:
             VStack {
                 content
             }
-            .navigationBarChildView(title: title, displayMode: displayMode)
+            .navigationBarChildView(
+                title: title,
+                displayMode: displayMode,
+                style: navigationBarStyle
+            )
         case .sheet:
-            NavigationView {
+            NavigationStack {
                 VStack {
                     content
                 }
-                .navigationBarSheetView(title: title, displayMode: displayMode)
+                .navigationBarSheetView(
+                    title: title,
+                    displayMode: displayMode,
+                    style: navigationBarStyle
+                )
             }
         }
     }
@@ -87,5 +103,4 @@ public struct FViewLayout<Content: View>: View {
 }
 
 #endif
-
 
