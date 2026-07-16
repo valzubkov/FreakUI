@@ -27,21 +27,15 @@ public struct NavigationBarModifier: ViewModifier {
         self.style = style
         self.backgroundColor = backgroundColor
 
-        let navBarAppearance = UINavigationBarAppearance()
-        navBarAppearance.configureWithTransparentBackground()
-        navBarAppearance.titleTextAttributes = [
-            .foregroundColor: UIColor(foregroundColor),
-            .font: FreakFontResolver.navigationInlineTitleFont()
-        ]
-        navBarAppearance.largeTitleTextAttributes = [
-            .foregroundColor: UIColor(foregroundColor),
-            .font: FreakFontResolver.navigationLargeTitleFont()
-        ]
-        navBarAppearance.shadowColor = withSeparator ? .separator : .clear
+        let navBarAppearance = FreakNativeTypography.navigationBarAppearance(
+            foregroundColor: UIColor(foregroundColor),
+            withSeparator: withSeparator
+        )
         
         UINavigationBar.appearance().standardAppearance = navBarAppearance
         UINavigationBar.appearance().compactAppearance = navBarAppearance
         UINavigationBar.appearance().scrollEdgeAppearance = navBarAppearance
+        UINavigationBar.appearance().compactScrollEdgeAppearance = navBarAppearance
         
         if let tintColor = tintColor {
             UINavigationBar.appearance().tintColor = UIColor(tintColor)
