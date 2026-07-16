@@ -187,10 +187,10 @@ extension ThemeManager {
     /// Activates a FreakUI theme for the current process.
     ///
     /// Register any client-owned custom font files before calling this method.
-    /// On iOS, configuration also applies the theme's text family to native
-    /// navigation titles, navigation buttons, back buttons, and tab labels.
-    /// Call this method before constructing the first app view so UIKit can
-    /// apply those appearance values when its bars enter the view hierarchy.
+    /// On iOS, configuration seeds native navigation and tab typography before
+    /// the first app view is constructed. FreakUI navigation modifiers also
+    /// reapply the text family to the concrete navigation bar after SwiftUI
+    /// configures each destination.
     public func configure(with theme: FreakUITheme) {
         let requiredColors = [
             ("Light Accent", theme.lightPrimaryAccent),

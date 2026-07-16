@@ -12,10 +12,14 @@ import UIKit
 
 /// Custom navigation bar
 ///
-/// Allows to apply background and foreground colors for navigation bar title, tint color for actions, and define separator visibility
+/// Applies background and foreground colors, action tint, separator visibility,
+/// and the configured FreakUI text family to the live native navigation bar.
 public struct NavigationBarModifier: ViewModifier {
     private let style: FNavigationBarStyle
     private let backgroundColor: Color
+    private let foregroundColor: Color
+    private let tintColor: Color?
+    private let withSeparator: Bool
 
     public init(
         style: FNavigationBarStyle = .solid,
@@ -26,22 +30,20 @@ public struct NavigationBarModifier: ViewModifier {
     ){
         self.style = style
         self.backgroundColor = backgroundColor
+        self.foregroundColor = foregroundColor
+        self.tintColor = tintColor
+        self.withSeparator = withSeparator
+    }
 
-        let navBarAppearance = FreakNativeTypography.navigationBarAppearance(
+    private var typographyBridge: some View {
+        FNavigationBarTypographyBridge(
             foregroundColor: UIColor(foregroundColor),
+            tintColor: tintColor.map(UIColor.init),
             withSeparator: withSeparator
         )
-        
-        UINavigationBar.appearance().standardAppearance = navBarAppearance
-        UINavigationBar.appearance().compactAppearance = navBarAppearance
-        UINavigationBar.appearance().scrollEdgeAppearance = navBarAppearance
-        UINavigationBar.appearance().compactScrollEdgeAppearance = navBarAppearance
-        
-        if let tintColor = tintColor {
-            UINavigationBar.appearance().tintColor = UIColor(tintColor)
-        }
+        .frame(width: 0, height: 0)
     }
-    
+
     @ViewBuilder
     public func body(content: Content) -> some View {
         switch style {
@@ -49,9 +51,15 @@ public struct NavigationBarModifier: ViewModifier {
             content
                 .toolbarBackground(backgroundColor, for: .navigationBar)
                 .toolbarBackground(.visible, for: .navigationBar)
+                .background {
+                    typographyBridge
+                }
         case .transparent:
             content
                 .toolbarBackground(.hidden, for: .navigationBar)
+                .background {
+                    typographyBridge
+                }
         }
     }
 }
@@ -237,6 +245,9 @@ public struct LeftToolbar<ToolbarView: View>: ViewModifier {
 
 extension View {
     /// Applies a solid or transparent navigation bar background.
+    ///
+    /// FreakUI preserves the native navigation bar and reapplies the configured
+    /// text family after SwiftUI finishes configuring the current destination.
     ///
     /// ```swift
     /// content
