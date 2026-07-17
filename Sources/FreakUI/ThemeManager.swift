@@ -7,10 +7,6 @@
 
 import SwiftUI
 
-#if os(iOS)
-import UIKit
-#endif
-
 /// Conform your custom theme to this protocol.
 ///
 /// Required parameters:
@@ -344,10 +340,10 @@ extension ThemeManager {
     /// Activates a FreakUI theme for the current process.
     ///
     /// Register any client-owned custom font files before calling this method.
-    /// On iOS, configuration seeds native navigation typography and colors,
-    /// plus tab typography, before the first app view is constructed. FreakUI
-    /// navigation modifiers also reapply the destination-specific appearance
-    /// after SwiftUI configures each destination.
+    /// On iOS, configuration seeds native navigation and tab typography before
+    /// the first app view is constructed. FreakUI navigation modifiers also
+    /// reapply the text family to the concrete navigation bar after SwiftUI
+    /// configures each destination.
     public func configure(with theme: FreakUITheme) {
         let requiredColors = [
             ("Light Accent", theme.lightPrimaryAccent),
@@ -410,15 +406,7 @@ extension ThemeManager {
         self.currentTheme = theme
 
         #if os(iOS)
-        let navigationAccentColor = UIColor(
-            light: UIColor(self.lightAccent),
-            dark: UIColor(self.darkAccent)
-        )
-
-        FreakNativeTypography.configure(
-            navigationForegroundColor: navigationAccentColor,
-            navigationTintColor: navigationAccentColor
-        )
+        FreakNativeTypography.configure()
         #endif
 
         #if DEBUG
