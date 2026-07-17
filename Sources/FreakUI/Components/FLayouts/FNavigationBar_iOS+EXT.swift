@@ -117,6 +117,7 @@ private struct FNavigationTitleModifier: ViewModifier {
             .font(FreakFontResolver.textFont(pointSize: 34, weight: .bold))
             .foregroundStyle(.primaryAccent)
             .lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder
