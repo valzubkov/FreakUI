@@ -97,9 +97,12 @@ public struct NavigationBarModifier: ViewModifier {
     }
 }
 
-/// Renders FreakUI navigation titles in SwiftUI before the first visible frame.
-/// Native title mutation remains only for large and automatic titles before
-/// iOS 26, where SwiftUI has no equivalent large-title toolbar placement.
+/// Renders explicit FreakUI navigation titles in SwiftUI before the first
+/// visible frame. Each iOS 26 display mode installs only its matching toolbar
+/// placement to avoid the system rendering inline and large custom titles at
+/// the same time. Automatic titles remain native because their mode is inherited.
+/// Native title mutation remains only before iOS 26 where SwiftUI has no
+/// equivalent large-title toolbar placement.
 private struct FNavigationTitleModifier: ViewModifier {
     let title: String
     let displayMode: NavigationBarItem.TitleDisplayMode
@@ -123,16 +126,23 @@ private struct FNavigationTitleModifier: ViewModifier {
     @ViewBuilder
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
-            configured(content, usesTypographyBridge: false)
-                .toolbar {
-                    ToolbarItem(placement: .title) {
-                        inlineTitle
+            if displayMode == .inline {
+                configured(content, usesTypographyBridge: false)
+                    .toolbar {
+                        ToolbarItem(placement: .title) {
+                            inlineTitle
+                        }
                     }
-
-                    ToolbarItem(placement: .largeTitle) {
-                        largeTitle
+            } else if displayMode == .large {
+                configured(content, usesTypographyBridge: false)
+                    .toolbar {
+                        ToolbarItem(placement: .largeTitle) {
+                            largeTitle
+                        }
                     }
-                }
+            } else {
+                configured(content, usesTypographyBridge: false)
+            }
         } else if displayMode == .inline {
             configured(content, usesTypographyBridge: false)
                 .toolbar {
