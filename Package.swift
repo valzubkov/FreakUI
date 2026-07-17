@@ -22,6 +22,9 @@ let package = Package(
         .target(
             name: "FreakUI"
         ),
-
+        .testTarget(
+            name: "FreakUITests",
+            dependencies: ["FreakUI"]
+        ),
     ]
 )
