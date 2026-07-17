@@ -20,6 +20,7 @@ public struct NavigationBarModifier: ViewModifier {
     private let foregroundColor: Color
     private let tintColor: Color?
     private let withSeparator: Bool
+    private let usesTypographyBridge: Bool
 
     public init(
         style: FNavigationBarStyle = .solid,
@@ -27,12 +28,31 @@ public struct NavigationBarModifier: ViewModifier {
         foregroundColor: Color = .primaryFont,
         tintColor: Color?,
         withSeparator: Bool = true
-    ){
+    ) {
+        self.init(
+            style: style,
+            backgroundColor: backgroundColor,
+            foregroundColor: foregroundColor,
+            tintColor: tintColor,
+            withSeparator: withSeparator,
+            usesTypographyBridge: true
+        )
+    }
+
+    init(
+        style: FNavigationBarStyle,
+        backgroundColor: Color,
+        foregroundColor: Color,
+        tintColor: Color?,
+        withSeparator: Bool,
+        usesTypographyBridge: Bool
+    ) {
         self.style = style
         self.backgroundColor = backgroundColor
         self.foregroundColor = foregroundColor
         self.tintColor = tintColor
         self.withSeparator = withSeparator
+        self.usesTypographyBridge = usesTypographyBridge
     }
 
     private var typographyBridge: some View {
@@ -48,19 +68,99 @@ public struct NavigationBarModifier: ViewModifier {
     public func body(content: Content) -> some View {
         switch style {
         case .solid:
-            content
-                .toolbarBackground(backgroundColor, for: .navigationBar)
-                .toolbarBackground(.visible, for: .navigationBar)
-                .background {
-                    typographyBridge
-                }
+            if usesTypographyBridge {
+                content
+                    .toolbarBackground(backgroundColor, for: .navigationBar)
+                    .toolbarBackground(.visible, for: .navigationBar)
+                    .background {
+                        typographyBridge
+                    }
+            } else {
+                content
+                    .toolbarBackground(backgroundColor, for: .navigationBar)
+                    .toolbarBackground(.visible, for: .navigationBar)
+                    .tint(tintColor ?? foregroundColor)
+            }
         case .transparent:
-            content
-                .toolbarBackground(.hidden, for: .navigationBar)
-                .background {
-                    typographyBridge
-                }
+            if usesTypographyBridge {
+                content
+                    .toolbarBackground(.hidden, for: .navigationBar)
+                    .background {
+                        typographyBridge
+                    }
+            } else {
+                content
+                    .toolbarBackground(.hidden, for: .navigationBar)
+                    .tint(tintColor ?? foregroundColor)
+            }
         }
+    }
+}
+
+/// Renders FreakUI navigation titles in SwiftUI before the first visible frame.
+/// Native title mutation remains only for large and automatic titles before
+/// iOS 26, where SwiftUI has no equivalent large-title toolbar placement.
+private struct FNavigationTitleModifier: ViewModifier {
+    let title: String
+    let displayMode: NavigationBarItem.TitleDisplayMode
+    let style: FNavigationBarStyle
+
+    private var inlineTitle: some View {
+        Text(title)
+            .font(.titleS(weight: .semibold))
+            .foregroundStyle(.primaryAccent)
+            .lineLimit(1)
+    }
+
+    private var largeTitle: some View {
+        Text(title)
+            .font(FreakFontResolver.textFont(pointSize: 34, weight: .bold))
+            .foregroundStyle(.primaryAccent)
+            .lineLimit(1)
+    }
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            configured(content, usesTypographyBridge: false)
+                .toolbar {
+                    ToolbarItem(placement: .title) {
+                        inlineTitle
+                    }
+
+                    ToolbarItem(placement: .largeTitle) {
+                        largeTitle
+                    }
+                }
+        } else if displayMode == .inline {
+            configured(content, usesTypographyBridge: false)
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        inlineTitle
+                    }
+                }
+        } else {
+            configured(content, usesTypographyBridge: true)
+        }
+    }
+
+    private func configured(
+        _ content: Content,
+        usesTypographyBridge: Bool
+    ) -> some View {
+        content
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(displayMode)
+            .modifier(
+                NavigationBarModifier(
+                    style: style,
+                    backgroundColor: .primaryBackground,
+                    foregroundColor: .primaryAccent,
+                    tintColor: .primaryAccent,
+                    withSeparator: false,
+                    usesTypographyBridge: usesTypographyBridge
+                )
+            )
     }
 }
 
@@ -82,14 +182,12 @@ public struct NavigationBarParentView: ViewModifier {
     
     public func body(content: Content) -> some View {
         content
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(displayMode)
-            .navigationBarStyle(
-                style,
-                backgroundColor: .primaryBackground,
-                foregroundColor: .primaryAccent,
-                actionsColor: .primaryAccent,
-                withSeparator: false
+            .modifier(
+                FNavigationTitleModifier(
+                    title: title,
+                    displayMode: displayMode,
+                    style: style
+                )
             )
     }
 }
@@ -112,14 +210,12 @@ public struct NavigationBarChildView: ViewModifier {
     
     public func body(content: Content) -> some View {
         content
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(displayMode)
-            .navigationBarStyle(
-                style,
-                backgroundColor: .primaryBackground,
-                foregroundColor: .primaryAccent,
-                actionsColor: .primaryAccent,
-                withSeparator: false
+            .modifier(
+                FNavigationTitleModifier(
+                    title: title,
+                    displayMode: displayMode,
+                    style: style
+                )
             )
             .background(.primaryBackground)
             .scrollContentBackground(.hidden)
@@ -144,14 +240,12 @@ public struct NavigationBarSheetView: ViewModifier {
     
     public func body(content: Content) -> some View {
         content
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(displayMode)
-            .navigationBarStyle(
-                style,
-                backgroundColor: .primaryBackground,
-                foregroundColor: .primaryAccent,
-                actionsColor: .primaryAccent,
-                withSeparator: false
+            .modifier(
+                FNavigationTitleModifier(
+                    title: title,
+                    displayMode: displayMode,
+                    style: style
+                )
             )
             .background(.primaryBackground)
             .scrollContentBackground(.hidden)
@@ -246,9 +340,8 @@ public struct LeftToolbar<ToolbarView: View>: ViewModifier {
 extension View {
     /// Applies a solid or transparent navigation bar background.
     ///
-    /// FreakUI preserves the native navigation bar. The active theme seeds its
-    /// initial typography and color, then this modifier reapplies the current
-    /// destination's appearance after SwiftUI finishes configuring it.
+    /// FreakUI preserves the native navigation bar and reapplies the configured
+    /// text family after SwiftUI finishes configuring the current destination.
     ///
     /// ```swift
     /// content
