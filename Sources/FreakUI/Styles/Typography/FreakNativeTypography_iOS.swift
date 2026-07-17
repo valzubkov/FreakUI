@@ -11,8 +11,14 @@ import UIKit
 /// preserving UIKit navigation, tab behavior, materials, and SF Symbols.
 @MainActor
 enum FreakNativeTypography {
-    static func configure() {
-        configureNavigationBar()
+    static func configure(
+        navigationForegroundColor: UIColor,
+        navigationTintColor: UIColor?
+    ) {
+        configureNavigationBar(
+            foregroundColor: navigationForegroundColor,
+            tintColor: navigationTintColor
+        )
         configureTabBar()
     }
 
@@ -77,16 +83,25 @@ enum FreakNativeTypography {
         navigationBar.setNeedsLayout()
     }
 
-    private static func configureNavigationBar() {
+    private static func configureNavigationBar(
+        foregroundColor: UIColor,
+        tintColor: UIColor?
+    ) {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithDefaultBackground()
-        applyNavigationTypography(to: appearance)
+        applyNavigationTypography(
+            to: appearance,
+            foregroundColor: foregroundColor
+        )
 
         let navigationBar = UINavigationBar.appearance()
         navigationBar.standardAppearance = appearance
         navigationBar.compactAppearance = appearance
         navigationBar.scrollEdgeAppearance = appearance
         navigationBar.compactScrollEdgeAppearance = appearance
+        navigationBar.titleTextAttributes = appearance.titleTextAttributes
+        navigationBar.largeTitleTextAttributes = appearance.largeTitleTextAttributes
+        navigationBar.tintColor = tintColor
     }
 
     private static func applyNavigationItemTypography(

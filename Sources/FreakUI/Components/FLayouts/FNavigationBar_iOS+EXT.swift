@@ -246,8 +246,9 @@ public struct LeftToolbar<ToolbarView: View>: ViewModifier {
 extension View {
     /// Applies a solid or transparent navigation bar background.
     ///
-    /// FreakUI preserves the native navigation bar and reapplies the configured
-    /// text family after SwiftUI finishes configuring the current destination.
+    /// FreakUI preserves the native navigation bar. The active theme seeds its
+    /// initial typography and color, then this modifier reapplies the current
+    /// destination's appearance after SwiftUI finishes configuring it.
     ///
     /// ```swift
     /// content
