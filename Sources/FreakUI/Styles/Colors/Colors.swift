@@ -18,20 +18,20 @@ extension ShapeStyle where Self == AdaptiveColor {
     
     public static var primaryBackground: Self {
         AdaptiveColor(
-            light: BackgroundColors.PrimaryLightBackground,
-            dark: BackgroundColors.PrimaryDarkBackground
+            light: ThemeManager.shared.lightPrimaryBackground,
+            dark: ThemeManager.shared.darkPrimaryBackground
         )
     }
     public static var secondaryBackground: Self {
         AdaptiveColor(
-            light: BackgroundColors.SecondaryLightBackground,
-            dark: BackgroundColors.SecondaryDarkBackground
+            light: ThemeManager.shared.lightSecondaryBackground,
+            dark: ThemeManager.shared.darkSecondaryBackground
         )
     }
     public static var tertiaryBackground: Self {
         AdaptiveColor(
-            light: BackgroundColors.TertiaryLightBackground,
-            dark: BackgroundColors.TertiaryDarkBackground
+            light: ThemeManager.shared.lightTertiaryBackground,
+            dark: ThemeManager.shared.darkTertiaryBackground
         )
     }
     
@@ -57,14 +57,20 @@ extension ShapeStyle where Self == AdaptiveColor {
     
     public static var primaryFont: Self {
         AdaptiveColor(
-            light: FontColors.PrimaryBlackFont,
-            dark: FontColors.PrimaryWhiteFont
+            light: ThemeManager.shared.lightPrimaryFont,
+            dark: ThemeManager.shared.darkPrimaryFont
         )
     }
     public static var secondaryFont: Self {
         AdaptiveColor(
-            light: FontColors.SecondaryBlackFont,
-            dark: FontColors.SecondaryWhiteFont
+            light: ThemeManager.shared.lightSecondaryFont,
+            dark: ThemeManager.shared.darkSecondaryFont
+        )
+    }
+    public static var tertiaryFont: Self {
+        AdaptiveColor(
+            light: ThemeManager.shared.lightTertiaryFont,
+            dark: ThemeManager.shared.darkTertiaryFont
         )
     }
     public static var primaryInvertedFont: Self {
@@ -116,20 +122,20 @@ extension Color {
     
     public static var primaryBackground: Self {
         Self (
-            light: BackgroundColors.PrimaryLightBackground,
-            dark: BackgroundColors.PrimaryDarkBackground
+            light: ThemeManager.shared.lightPrimaryBackground,
+            dark: ThemeManager.shared.darkPrimaryBackground
         )
     }
     public static var secondaryBackground: Self {
         Self (
-            light: BackgroundColors.SecondaryLightBackground,
-            dark: BackgroundColors.SecondaryDarkBackground
+            light: ThemeManager.shared.lightSecondaryBackground,
+            dark: ThemeManager.shared.darkSecondaryBackground
         )
     }
     public static var tertiaryBackground: Self {
         Self (
-            light: BackgroundColors.TertiaryLightBackground,
-            dark: BackgroundColors.TertiaryDarkBackground
+            light: ThemeManager.shared.lightTertiaryBackground,
+            dark: ThemeManager.shared.darkTertiaryBackground
         )
     }
     
@@ -155,14 +161,20 @@ extension Color {
     
     public static var primaryFont: Self {
         Self (
-            light: FontColors.PrimaryBlackFont,
-            dark: FontColors.PrimaryWhiteFont
+            light: ThemeManager.shared.lightPrimaryFont,
+            dark: ThemeManager.shared.darkPrimaryFont
         )
     }
     public static var secondaryFont: Self {
         Self (
-            light: FontColors.SecondaryBlackFont,
-            dark: FontColors.SecondaryWhiteFont
+            light: ThemeManager.shared.lightSecondaryFont,
+            dark: ThemeManager.shared.darkSecondaryFont
+        )
+    }
+    public static var tertiaryFont: Self {
+        Self (
+            light: ThemeManager.shared.lightTertiaryFont,
+            dark: ThemeManager.shared.darkTertiaryFont
         )
     }
     public static var primaryInvertedFont: Self {
