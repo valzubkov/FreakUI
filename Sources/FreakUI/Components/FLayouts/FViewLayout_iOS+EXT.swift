@@ -20,6 +20,10 @@ public enum FViewLayoutHierarchy {
 /// ``FViewLayoutHierarchy``
 ///
 /// Choose `.parent` for main views, it can be easily wrapped with  `NavigationStack`. Choose `.child` for views, which are accessed form parent view. Choose `.sheet` for sheet views.
+/// Navigation titles use ``Color/primaryFont`` by default. Pass `titleColor`
+/// to override the title without changing the accent color of navigation actions.
+/// On iOS 26, use an explicit `.inline` or `.large` display mode when the
+/// override must be guaranteed; `.automatic` remains system-rendered.
 ///
 /// ```swift
 /// NavigationStack(path: $path) {
@@ -27,6 +31,7 @@ public enum FViewLayoutHierarchy {
 ///       hierarchy: .parent,
 ///       title: "Home",
 ///       displayMode: .large,
+///       titleColor: .primaryAccent,
 ///       navigationBarStyle: .solid
 ///   ) {
 ///      // content
@@ -41,6 +46,7 @@ public struct FViewLayout<Content: View>: View {
     private let heirarchy: FViewLayoutHierarchy
     private let title: String
     private let displayMode: NavigationBarItem.TitleDisplayMode
+    private let titleColor: Color
     private let navigationBarStyle: FNavigationBarStyle
     private let content: Content
     
@@ -48,12 +54,14 @@ public struct FViewLayout<Content: View>: View {
         hierarchy: FViewLayoutHierarchy,
         title: String,
         displayMode: NavigationBarItem.TitleDisplayMode,
+        titleColor: Color = .primaryFont,
         navigationBarStyle: FNavigationBarStyle = .solid,
         @ViewBuilder content: () -> Content
     ) {
         self.heirarchy = hierarchy
         self.title = title
         self.displayMode = displayMode
+        self.titleColor = titleColor
         self.navigationBarStyle = navigationBarStyle
         self.content = content()
     }
@@ -72,6 +80,7 @@ public struct FViewLayout<Content: View>: View {
             .navigationBarParentView(
                 title: title,
                 displayMode: displayMode,
+                titleColor: titleColor,
                 style: navigationBarStyle
             )
         case .child:
@@ -81,6 +90,7 @@ public struct FViewLayout<Content: View>: View {
             .navigationBarChildView(
                 title: title,
                 displayMode: displayMode,
+                titleColor: titleColor,
                 style: navigationBarStyle
             )
         case .sheet:
@@ -91,6 +101,7 @@ public struct FViewLayout<Content: View>: View {
                 .navigationBarSheetView(
                     title: title,
                     displayMode: displayMode,
+                    titleColor: titleColor,
                     style: navigationBarStyle
                 )
             }
@@ -103,4 +114,3 @@ public struct FViewLayout<Content: View>: View {
 }
 
 #endif
-
