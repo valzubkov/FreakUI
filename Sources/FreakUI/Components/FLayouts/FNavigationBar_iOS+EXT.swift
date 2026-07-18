@@ -106,19 +106,20 @@ public struct NavigationBarModifier: ViewModifier {
 private struct FNavigationTitleModifier: ViewModifier {
     let title: String
     let displayMode: NavigationBarItem.TitleDisplayMode
+    let titleColor: Color
     let style: FNavigationBarStyle
 
     private var inlineTitle: some View {
         Text(title)
             .font(.titleS(weight: .semibold))
-            .foregroundStyle(.primaryAccent)
+            .foregroundStyle(titleColor)
             .lineLimit(1)
     }
 
     private var largeTitle: some View {
         Text(title)
             .font(FreakFontResolver.textFont(pointSize: 34, weight: .bold))
-            .foregroundStyle(.primaryAccent)
+            .foregroundStyle(titleColor)
             .lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -166,7 +167,7 @@ private struct FNavigationTitleModifier: ViewModifier {
                 NavigationBarModifier(
                     style: style,
                     backgroundColor: .primaryBackground,
-                    foregroundColor: .primaryAccent,
+                    foregroundColor: titleColor,
                     tintColor: .primaryAccent,
                     withSeparator: false,
                     usesTypographyBridge: usesTypographyBridge
@@ -179,15 +180,18 @@ private struct FNavigationTitleModifier: ViewModifier {
 public struct NavigationBarParentView: ViewModifier {
     private let title: String
     private let displayMode: NavigationBarItem.TitleDisplayMode
+    private let titleColor: Color
     private let style: FNavigationBarStyle
     
     public init(
         title: String,
         displayMode: NavigationBarItem.TitleDisplayMode,
+        titleColor: Color = .primaryFont,
         style: FNavigationBarStyle = .solid
     ) {
         self.title = title
         self.displayMode = displayMode
+        self.titleColor = titleColor
         self.style = style
     }
     
@@ -197,6 +201,7 @@ public struct NavigationBarParentView: ViewModifier {
                 FNavigationTitleModifier(
                     title: title,
                     displayMode: displayMode,
+                    titleColor: titleColor,
                     style: style
                 )
             )
@@ -207,15 +212,18 @@ public struct NavigationBarParentView: ViewModifier {
 public struct NavigationBarChildView: ViewModifier {
     private let title: String
     private let displayMode: NavigationBarItem.TitleDisplayMode
+    private let titleColor: Color
     private let style: FNavigationBarStyle
     
     public init(
         title: String,
         displayMode: NavigationBarItem.TitleDisplayMode,
+        titleColor: Color = .primaryFont,
         style: FNavigationBarStyle = .solid
     ) {
         self.title = title
         self.displayMode = displayMode
+        self.titleColor = titleColor
         self.style = style
     }
     
@@ -225,6 +233,7 @@ public struct NavigationBarChildView: ViewModifier {
                 FNavigationTitleModifier(
                     title: title,
                     displayMode: displayMode,
+                    titleColor: titleColor,
                     style: style
                 )
             )
@@ -237,15 +246,18 @@ public struct NavigationBarChildView: ViewModifier {
 public struct NavigationBarSheetView: ViewModifier {
     private let title: String
     private let displayMode: NavigationBarItem.TitleDisplayMode
+    private let titleColor: Color
     private let style: FNavigationBarStyle
     
     public init(
         title: String,
         displayMode: NavigationBarItem.TitleDisplayMode,
+        titleColor: Color = .primaryFont,
         style: FNavigationBarStyle = .solid
     ) {
         self.title = title
         self.displayMode = displayMode
+        self.titleColor = titleColor
         self.style = style
     }
     
@@ -255,6 +267,7 @@ public struct NavigationBarSheetView: ViewModifier {
                 FNavigationTitleModifier(
                     title: title,
                     displayMode: displayMode,
+                    titleColor: titleColor,
                     style: style
                 )
             )
@@ -382,11 +395,13 @@ extension View {
     public func navigationBarParentView(
         title: String,
         displayMode: NavigationBarItem.TitleDisplayMode,
+        titleColor: Color = .primaryFont,
         style: FNavigationBarStyle = .solid
     ) -> some View {
         self.modifier(NavigationBarParentView(
             title: title,
             displayMode: displayMode,
+            titleColor: titleColor,
             style: style
         ))
     }
@@ -395,11 +410,13 @@ extension View {
     public func navigationBarChildView(
         title: String,
         displayMode: NavigationBarItem.TitleDisplayMode,
+        titleColor: Color = .primaryFont,
         style: FNavigationBarStyle = .solid
     ) -> some View {
         self.modifier(NavigationBarChildView(
             title: title,
             displayMode: displayMode,
+            titleColor: titleColor,
             style: style
         ))
     }
@@ -408,11 +425,13 @@ extension View {
     public func navigationBarSheetView(
         title: String,
         displayMode: NavigationBarItem.TitleDisplayMode,
+        titleColor: Color = .primaryFont,
         style: FNavigationBarStyle = .solid
     ) -> some View {
         self.modifier(NavigationBarSheetView(
             title: title,
             displayMode: displayMode,
+            titleColor: titleColor,
             style: style
         ))
     }
