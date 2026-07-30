@@ -38,6 +38,7 @@ private struct FPreviewModel: Identifiable, Hashable {
     let value: Double
 }
 
+// Internal
 private enum FPreviewChoice: String, CaseIterable, Hashable {
     case first = "First"
     case second = "Second"
