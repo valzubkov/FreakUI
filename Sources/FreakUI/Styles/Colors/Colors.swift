@@ -8,210 +8,145 @@
 import SwiftUI
 
 @MainActor
-extension ShapeStyle where Self == AdaptiveColor {
-    public static var primaryAccent: Self {
-        AdaptiveColor(
-            light: ThemeManager.shared.lightAccent,
-            dark: ThemeManager.shared.darkAccent
+public extension ShapeStyle where Self == FAdaptiveColor {
+    /// Theme-resolved accent shape style.
+    static var primaryAccent: Self {
+        FAdaptiveColor(light: FThemeManager.shared.lightAccent, dark: FThemeManager.shared.darkAccent)
+    }
+
+    /// Theme-resolved primary-background shape style.
+    static var primaryBackground: Self {
+        FAdaptiveColor(
+            light: FThemeManager.shared.lightPrimaryBackground,
+            dark: FThemeManager.shared.darkPrimaryBackground
         )
     }
-    
-    public static var primaryBackground: Self {
-        AdaptiveColor(
-            light: ThemeManager.shared.lightPrimaryBackground,
-            dark: ThemeManager.shared.darkPrimaryBackground
+
+    /// Theme-resolved secondary-background shape style.
+    static var secondaryBackground: Self {
+        FAdaptiveColor(
+            light: FThemeManager.shared.lightSecondaryBackground,
+            dark: FThemeManager.shared.darkSecondaryBackground
         )
     }
-    public static var secondaryBackground: Self {
-        AdaptiveColor(
-            light: ThemeManager.shared.lightSecondaryBackground,
-            dark: ThemeManager.shared.darkSecondaryBackground
+
+    /// Theme-resolved tertiary-background shape style.
+    static var tertiaryBackground: Self {
+        FAdaptiveColor(
+            light: FThemeManager.shared.lightTertiaryBackground,
+            dark: FThemeManager.shared.darkTertiaryBackground
         )
     }
-    public static var tertiaryBackground: Self {
-        AdaptiveColor(
-            light: ThemeManager.shared.lightTertiaryBackground,
-            dark: ThemeManager.shared.darkTertiaryBackground
-        )
+
+    /// Theme-resolved primary-foreground shape style.
+    static var primaryFont: Self {
+        FAdaptiveColor(light: FThemeManager.shared.lightPrimaryFont, dark: FThemeManager.shared.darkPrimaryFont)
     }
-    
-    public static var loadingBackground: Self {
-        AdaptiveColor(
-            light: BackgroundColors.PrimaryDarkBackground,
-            dark: BackgroundColors.PrimaryDarkBackground
-        )
+
+    /// Theme-resolved secondary-foreground shape style.
+    static var secondaryFont: Self {
+        FAdaptiveColor(light: FThemeManager.shared.lightSecondaryFont, dark: FThemeManager.shared.darkSecondaryFont)
     }
-    
-    public static var negativeBackground: Self {
-        AdaptiveColor(
-            light: AccentColors.DarkRed,
-            dark: AccentColors.DarkRed
-        )
+
+    /// Theme-resolved tertiary-foreground shape style.
+    static var tertiaryFont: Self {
+        FAdaptiveColor(light: FThemeManager.shared.lightTertiaryFont, dark: FThemeManager.shared.darkTertiaryFont)
     }
-    public static var positiveBackground: Self {
-        AdaptiveColor(
-            light: AccentColors.DarkGreen,
-            dark: AccentColors.DarkGreen
-        )
+
+    /// Primary foreground for inverted surfaces.
+    static var primaryInvertedFont: Self {
+        FAdaptiveColor(light: FontColors.primaryWhiteFont, dark: FontColors.primaryBlackFont)
     }
-    
-    public static var primaryFont: Self {
-        AdaptiveColor(
-            light: ThemeManager.shared.lightPrimaryFont,
-            dark: ThemeManager.shared.darkPrimaryFont
-        )
+
+    /// Secondary foreground for inverted surfaces.
+    static var secondaryInvertedFont: Self {
+        FAdaptiveColor(light: FontColors.secondaryWhiteFont, dark: FontColors.secondaryBlackFont)
     }
-    public static var secondaryFont: Self {
-        AdaptiveColor(
-            light: ThemeManager.shared.lightSecondaryFont,
-            dark: ThemeManager.shared.darkSecondaryFont
-        )
+
+    /// Theme-resolved green semantic shape style.
+    static var primaryGreen: Self {
+        FAdaptiveColor(light: FThemeManager.shared.lightGreen, dark: FThemeManager.shared.darkGreen)
     }
-    public static var tertiaryFont: Self {
-        AdaptiveColor(
-            light: ThemeManager.shared.lightTertiaryFont,
-            dark: ThemeManager.shared.darkTertiaryFont
-        )
+
+    /// Theme-resolved yellow semantic shape style.
+    static var primaryYellow: Self {
+        FAdaptiveColor(light: FThemeManager.shared.lightYellow, dark: FThemeManager.shared.darkYellow)
     }
-    public static var primaryInvertedFont: Self {
-        AdaptiveColor(
-            light: FontColors.PrimaryWhiteFont,
-            dark: FontColors.PrimaryBlackFont
-        )
-    }
-    public static var secondaryInvertedFont: Self {
-        AdaptiveColor(
-            light: FontColors.SecondaryWhiteFont,
-            dark: FontColors.SecondaryBlackFont
-        )
-    }
-    public static var primaryStaticFont: Self {
-        AdaptiveColor(
-            light: FontColors.PrimaryBlackFont,
-            dark: FontColors.PrimaryBlackFont
-        )
-    }
-    
-    public static var primaryGreen: Self {
-        AdaptiveColor(
-            light: ThemeManager.shared.lightGreen,
-            dark: ThemeManager.shared.darkGreen
-        )
-    }
-    public static var primaryYellow: Self {
-        AdaptiveColor(
-            light: ThemeManager.shared.lightYellow,
-            dark: ThemeManager.shared.darkYellow
-        )
-    }
-    public static var primaryRed: Self {
-        AdaptiveColor(
-            light: ThemeManager.shared.lightRed,
-            dark: ThemeManager.shared.darkRed
-        )
+
+    /// Theme-resolved red semantic shape style.
+    static var primaryRed: Self {
+        FAdaptiveColor(light: FThemeManager.shared.lightRed, dark: FThemeManager.shared.darkRed)
     }
 }
 
-extension Color {
-    public static var primaryAccent: Self {
+@MainActor
+public extension Color {
+    /// Theme-resolved accent color.
+    static var primaryAccent: Self {
+        Self(light: FThemeManager.shared.lightAccent, dark: FThemeManager.shared.darkAccent)
+    }
+
+    /// Theme-resolved primary-background color.
+    static var primaryBackground: Self {
         Self(
-            light: ThemeManager.shared.lightAccent,
-            dark: ThemeManager.shared.darkAccent
+            light: FThemeManager.shared.lightPrimaryBackground,
+            dark: FThemeManager.shared.darkPrimaryBackground
         )
     }
-    
-    public static var primaryBackground: Self {
-        Self (
-            light: ThemeManager.shared.lightPrimaryBackground,
-            dark: ThemeManager.shared.darkPrimaryBackground
+
+    /// Theme-resolved secondary-background color.
+    static var secondaryBackground: Self {
+        Self(
+            light: FThemeManager.shared.lightSecondaryBackground,
+            dark: FThemeManager.shared.darkSecondaryBackground
         )
     }
-    public static var secondaryBackground: Self {
-        Self (
-            light: ThemeManager.shared.lightSecondaryBackground,
-            dark: ThemeManager.shared.darkSecondaryBackground
+
+    /// Theme-resolved tertiary-background color.
+    static var tertiaryBackground: Self {
+        Self(
+            light: FThemeManager.shared.lightTertiaryBackground,
+            dark: FThemeManager.shared.darkTertiaryBackground
         )
     }
-    public static var tertiaryBackground: Self {
-        Self (
-            light: ThemeManager.shared.lightTertiaryBackground,
-            dark: ThemeManager.shared.darkTertiaryBackground
-        )
+
+    /// Theme-resolved primary-foreground color.
+    static var primaryFont: Self {
+        Self(light: FThemeManager.shared.lightPrimaryFont, dark: FThemeManager.shared.darkPrimaryFont)
     }
-    
-    public static var loadingBackground: Self {
-        Self (
-            light: BackgroundColors.PrimaryDarkBackground,
-            dark: BackgroundColors.PrimaryDarkBackground
-        )
+
+    /// Theme-resolved secondary-foreground color.
+    static var secondaryFont: Self {
+        Self(light: FThemeManager.shared.lightSecondaryFont, dark: FThemeManager.shared.darkSecondaryFont)
     }
-    
-    public static var negativeBackground: Self {
-        Self (
-            light: AccentColors.DarkRed,
-            dark: AccentColors.DarkRed
-        )
+
+    /// Theme-resolved tertiary-foreground color.
+    static var tertiaryFont: Self {
+        Self(light: FThemeManager.shared.lightTertiaryFont, dark: FThemeManager.shared.darkTertiaryFont)
     }
-    public static var positiveBackground: Self {
-        Self (
-            light: AccentColors.DarkGreen,
-            dark: AccentColors.DarkGreen
-        )
+
+    /// Primary foreground color for inverted surfaces.
+    static var primaryInvertedFont: Self {
+        Self(light: FontColors.primaryWhiteFont, dark: FontColors.primaryBlackFont)
     }
-    
-    public static var primaryFont: Self {
-        Self (
-            light: ThemeManager.shared.lightPrimaryFont,
-            dark: ThemeManager.shared.darkPrimaryFont
-        )
+
+    /// Secondary foreground color for inverted surfaces.
+    static var secondaryInvertedFont: Self {
+        Self(light: FontColors.secondaryWhiteFont, dark: FontColors.secondaryBlackFont)
     }
-    public static var secondaryFont: Self {
-        Self (
-            light: ThemeManager.shared.lightSecondaryFont,
-            dark: ThemeManager.shared.darkSecondaryFont
-        )
+
+    /// Theme-resolved green semantic color.
+    static var primaryGreen: Self {
+        Self(light: FThemeManager.shared.lightGreen, dark: FThemeManager.shared.darkGreen)
     }
-    public static var tertiaryFont: Self {
-        Self (
-            light: ThemeManager.shared.lightTertiaryFont,
-            dark: ThemeManager.shared.darkTertiaryFont
-        )
+
+    /// Theme-resolved yellow semantic color.
+    static var primaryYellow: Self {
+        Self(light: FThemeManager.shared.lightYellow, dark: FThemeManager.shared.darkYellow)
     }
-    public static var primaryInvertedFont: Self {
-        Self (
-            light: FontColors.PrimaryWhiteFont,
-            dark: FontColors.PrimaryBlackFont
-        )
-    }
-    public static var secondaryInvertedFont: Self {
-        Self (
-            light: FontColors.SecondaryWhiteFont,
-            dark: FontColors.SecondaryBlackFont
-        )
-    }
-    public static var primaryStaticFont: Self {
-        Self (
-            light: FontColors.PrimaryBlackFont,
-            dark: FontColors.PrimaryBlackFont
-        )
-    }
-    
-    public static var primaryGreen: Self {
-        Self (
-            light: ThemeManager.shared.lightGreen,
-            dark: ThemeManager.shared.darkGreen
-        )
-    }
-    public static var primaryYellow: Self {
-        Self (
-            light: ThemeManager.shared.lightYellow,
-            dark: ThemeManager.shared.darkYellow
-        )
-    }
-    public static var primaryRed: Self {
-        Self (
-            light: ThemeManager.shared.lightRed,
-            dark: ThemeManager.shared.darkRed
-        )
+
+    /// Theme-resolved red semantic color.
+    static var primaryRed: Self {
+        Self(light: FThemeManager.shared.lightRed, dark: FThemeManager.shared.darkRed)
     }
 }

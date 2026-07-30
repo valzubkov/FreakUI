@@ -2,64 +2,53 @@
 //  ToolbarItems.swift
 //  FreakUI
 //
-//  Created by Valentine Zubkov on 01.12.2024.
-//
 
 import SwiftUI
 
-/// Button for the `Toolbar`, that accepts the changes in the 'sheet'
-///
-///  > Important:
-/// This object is expected to be updated and restructured in the future, use with caution.
-public struct ToolbarAccept: View {
-    @Environment(\.isEnabled) private var isEnabled: Bool
-    
-    let text: String
-    let onPressed: () -> Void
-    
-    public init(
-        text: String,
-        onPressed: @escaping () -> Void
-    ) {
-        self.text = text
-        self.onPressed = onPressed
-    }
-    
-    public var body: some View {
-        VStack {
-            Button(action: onPressed) {
-                Text(text)
-                    .foregroundStyle(isEnabled ? .primaryAccent : Color.primaryAccent.opacity(0.3))
-            }
-            .disabled(!isEnabled)
-        }
-    }
+/// The semantic role of a text-only toolbar action.
+public enum FToolbarActionStyle: CaseIterable, Sendable {
+    case primary
+    case dismiss
 }
 
-/// Button for the `Toolbar`, that dismisses the 'sheet'
-///
-///  > Important:
-/// This object is expected to be updated and restructured in the future, use with caution.
-public struct ToolbarDismiss: View {
-    let text: String
-    let onPressed: () -> Void
-    
+/// A text-only action intended for navigation and window toolbars.
+public struct FToolbarAction: View {
+    @Environment(\.isEnabled) private var isEnabled
+
+    private let title: String
+    private let style: FToolbarActionStyle
+    private let haptic: FHapticImpact?
+    private let action: @MainActor () -> Void
+
+    /// Creates a toolbar action with optional interaction feedback.
     public init(
-        text: String,
-        onPressed: @escaping () -> Void
+        _ title: String,
+        style: FToolbarActionStyle = .primary,
+        haptic: FHapticImpact? = nil,
+        action: @escaping @MainActor () -> Void
     ) {
-        self.text = text
-        self.onPressed = onPressed
+        self.title = title
+        self.style = style
+        self.haptic = haptic
+        self.action = action
     }
-    
+
     public var body: some View {
-        VStack {
-            Button {
-                onPressed()
-            } label: {
-                Text(text)
-                    .foregroundStyle(.primaryAccent)
-            }
+        Button {
+            if let haptic { FHapticManager.shared.play(haptic) }
+            action()
+        } label: {
+            Text(title)
+                .foregroundStyle(foregroundColor)
+                .fMinimumHitTarget()
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var foregroundColor: Color {
+        guard isEnabled else { return .primaryAccent.opacity(0.3) }
+        return switch style {
+        case .primary, .dismiss: .primaryAccent
         }
     }
 }

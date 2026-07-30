@@ -7,7 +7,8 @@
 
 import SwiftUI
 
-public enum RadiusScale {
+/// Controls application-wide FreakUI corner roundness.
+public enum FRadiusScale: CaseIterable, Sendable, Equatable {
     case none
     case extraSmall
     case small
@@ -21,7 +22,7 @@ public enum RadiusScale {
 public extension CGFloat {
     /// XS: 0, S: 0, M: 0, L: 0, XL: 0
     static var radiusNone: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none, .extraSmall, .small, .medium, .large, .extraLarge, .rounded:
             return 0
         }
@@ -29,7 +30,7 @@ public extension CGFloat {
 
     /// XS: 1, S: 1, M: 1, L: 1, XL: 1
     static var radiusFixed1: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none, .extraSmall, .small, .medium, .large, .extraLarge, .rounded:
             return 1
         }
@@ -37,7 +38,7 @@ public extension CGFloat {
 
     /// XS: 6, S: 8, M: 16, L: 24, XL: 28
     static var radiusStandard: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none:
             return 0
         case .extraSmall:
@@ -57,7 +58,7 @@ public extension CGFloat {
 
     /// XS: 0, S: 2, M: 4, L: 6, XL: 8
     static var radius4XS: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none:
             return 0
         case .extraSmall:
@@ -77,7 +78,7 @@ public extension CGFloat {
 
     /// XS: 2, S: 4, M: 6, L: 8, XL: 10
     static var radius3XS: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none:
             return 0
         case .extraSmall:
@@ -97,7 +98,7 @@ public extension CGFloat {
 
     /// XS: 4, S: 6, M: 8, L: 10, XL: 12
     static var radius2XS: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none:
             return 0
         case .extraSmall:
@@ -117,7 +118,7 @@ public extension CGFloat {
 
     /// XS: 6, S: 8, M: 10, L: 12, XL: 14
     static var radiusXS: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none:
             return 0
         case .extraSmall:
@@ -137,7 +138,7 @@ public extension CGFloat {
 
     /// XS: 8, S: 10, M: 12, L: 14, XL: 16
     static var radiusS: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none:
             return 0
         case .extraSmall:
@@ -157,7 +158,7 @@ public extension CGFloat {
 
     /// XS: 10, S: 12, M: 14, L: 16, XL: 18
     static var radiusM: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none:
             return 0
         case .extraSmall:
@@ -177,7 +178,7 @@ public extension CGFloat {
 
     /// XS: 12, S: 14, M: 16, L: 18, XL: 20
     static var radiusL: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none:
             return 0
         case .extraSmall:
@@ -197,7 +198,7 @@ public extension CGFloat {
 
     /// XS: 14, S: 16, M: 18, L: 20, XL: 22
     static var radiusXL: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none:
             return 0
         case .extraSmall:
@@ -215,9 +216,61 @@ public extension CGFloat {
         }
     }
 
+    /// XS: 16, S: 18, M: 20, L: 22, XL: 24
+    static var radius2XL: Self {
+        switch FThemeManager.shared.radiusScale {
+        case .none: 0
+        case .extraSmall: 16
+        case .small: 18
+        case .medium: 20
+        case .large: 22
+        case .extraLarge: 24
+        case .rounded: 100
+        }
+    }
+
+    /// XS: 18, S: 20, M: 22, L: 24, XL: 26
+    static var radius3XL: Self {
+        switch FThemeManager.shared.radiusScale {
+        case .none: 0
+        case .extraSmall: 18
+        case .small: 20
+        case .medium: 22
+        case .large: 24
+        case .extraLarge: 26
+        case .rounded: 100
+        }
+    }
+
+    /// XS: 20, S: 22, M: 24, L: 26, XL: 28
+    static var radius4XL: Self {
+        switch FThemeManager.shared.radiusScale {
+        case .none: 0
+        case .extraSmall: 20
+        case .small: 22
+        case .medium: 24
+        case .large: 26
+        case .extraLarge: 28
+        case .rounded: 100
+        }
+    }
+
+    /// XS: 22, S: 24, M: 26, L: 28, XL: 30
+    static var radius5XL: Self {
+        switch FThemeManager.shared.radiusScale {
+        case .none: 0
+        case .extraSmall: 22
+        case .small: 24
+        case .medium: 26
+        case .large: 28
+        case .extraLarge: 30
+        case .rounded: 100
+        }
+    }
+
     /// XS: 32, S: 32, M: 32, L: 32, XL: 32
     static var radiusFixed32: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none, .extraSmall, .small, .medium, .large, .extraLarge, .rounded:
             return 32
         }
@@ -225,7 +278,7 @@ public extension CGFloat {
 
     /// XS: 48, S: 48, M: 48, L: 48, XL: 48
     static var radiusFixed48: Self {
-        switch ThemeManager.shared.radiusScale {
+        switch FThemeManager.shared.radiusScale {
         case .none, .extraSmall, .small, .medium, .large, .extraLarge, .rounded:
             return 48
         }

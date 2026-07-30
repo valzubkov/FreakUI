@@ -11,7 +11,7 @@ import SwiftUI
 public extension CGFloat {
     /// XS: 14, S: 18, M: 22, L: 26, XL: 30
     static var height4XS: Self {
-        switch ThemeManager.shared.spacingScale {
+        switch FThemeManager.shared.spacingScale {
         case .extraSmall:
             return 14
         case .small:
@@ -27,7 +27,7 @@ public extension CGFloat {
 
     /// XS: 18, S: 22, M: 26, L: 30, XL: 34
     static var height3XS: Self {
-        switch ThemeManager.shared.spacingScale {
+        switch FThemeManager.shared.spacingScale {
         case .extraSmall:
             return 18
         case .small:
@@ -43,7 +43,7 @@ public extension CGFloat {
 
     /// XS: 22, S: 26, M: 30, L: 34, XL: 38
     static var height2XS: Self {
-        switch ThemeManager.shared.spacingScale {
+        switch FThemeManager.shared.spacingScale {
         case .extraSmall:
             return 22
         case .small:
@@ -59,7 +59,7 @@ public extension CGFloat {
 
     /// XS: 26, S: 30, M: 34, L: 38, XL: 42
     static var heightXS: Self {
-        switch ThemeManager.shared.spacingScale {
+        switch FThemeManager.shared.spacingScale {
         case .extraSmall:
             return 26
         case .small:
@@ -75,7 +75,7 @@ public extension CGFloat {
 
     /// XS: 30, S: 34, M: 38, L: 42, XL: 46
     static var heightS: Self {
-        switch ThemeManager.shared.spacingScale {
+        switch FThemeManager.shared.spacingScale {
         case .extraSmall:
             return 30
         case .small:
@@ -91,7 +91,7 @@ public extension CGFloat {
 
     /// XS: 34, S: 38, M: 42, L: 46, XL: 50
     static var heightM: Self {
-        switch ThemeManager.shared.spacingScale {
+        switch FThemeManager.shared.spacingScale {
         case .extraSmall:
             return 34
         case .small:
@@ -107,7 +107,7 @@ public extension CGFloat {
 
     /// XS: 38, S: 42, M: 46, L: 50, XL: 54
     static var heightL: Self {
-        switch ThemeManager.shared.spacingScale {
+        switch FThemeManager.shared.spacingScale {
         case .extraSmall:
             return 38
         case .small:
@@ -123,7 +123,7 @@ public extension CGFloat {
 
     /// XS: 42, S: 46, M: 50, L: 54, XL: 58
     static var heightXL: Self {
-        switch ThemeManager.shared.spacingScale {
+        switch FThemeManager.shared.spacingScale {
         case .extraSmall:
             return 42
         case .small:
@@ -139,7 +139,7 @@ public extension CGFloat {
 
     /// XS: 46, S: 50, M: 54, L: 58, XL: 62
     static var height2XL: Self {
-        switch ThemeManager.shared.spacingScale {
+        switch FThemeManager.shared.spacingScale {
         case .extraSmall:
             return 46
         case .small:
@@ -155,7 +155,7 @@ public extension CGFloat {
 
     /// XS: 50, S: 54, M: 58, L: 62, XL: 66
     static var height3XL: Self {
-        switch ThemeManager.shared.spacingScale {
+        switch FThemeManager.shared.spacingScale {
         case .extraSmall:
             return 50
         case .small:
@@ -166,6 +166,28 @@ public extension CGFloat {
             return 62
         case .extraLarge:
             return 66
+        }
+    }
+
+    /// XS: 54, S: 58, M: 62, L: 66, XL: 70
+    static var height4XL: Self {
+        switch FThemeManager.shared.spacingScale {
+        case .extraSmall: 54
+        case .small: 58
+        case .medium: 62
+        case .large: 66
+        case .extraLarge: 70
+        }
+    }
+
+    /// XS: 58, S: 62, M: 66, L: 70, XL: 74
+    static var height5XL: Self {
+        switch FThemeManager.shared.spacingScale {
+        case .extraSmall: 58
+        case .small: 62
+        case .medium: 66
+        case .large: 70
+        case .extraLarge: 74
         }
     }
 }

@@ -7,12 +7,12 @@
 
 import SwiftUI
 
-/// Shared visual size for FreakUI components.
+/// The shared seven-step visual scale used by FreakUI components.
 ///
-/// A component size defines its visual hierarchy, such as typography, paddings, gaps and icon scale. It does not define a fixed width or height.
-///
-/// Use ``FHorizontalSizingMode`` and ``FVerticalSizingMode`` to control how a component is laid out by its parent.
-public enum FComponentSize {
+/// A component size controls component-specific typography, padding, gaps,
+/// icon scale, and other visual metrics. It does not independently prescribe
+/// the component's width or height.
+public enum FComponentSize: CaseIterable, Sendable, Equatable {
     case extraExtraSmall
     case extraSmall
     case small
@@ -22,126 +22,148 @@ public enum FComponentSize {
     case extraExtraLarge
 }
 
-extension FComponentSize: CaseIterable {
-    nonisolated(unsafe) public static var allCases: [FComponentSize] = [
-        .extraExtraSmall,
-        .extraSmall,
-        .small,
-        .medium,
-        .large,
-        .extraLarge,
-        .extraExtraLarge
-    ]
-
-    public var displayName: String {
+extension FComponentSize {
+    var displayName: String {
         switch self {
-        case .extraExtraSmall:
-            return "Extra Extra Small"
-        case .extraSmall:
-            return "Extra Small"
-        case .small:
-            return "Small"
-        case .medium:
-            return "Medium"
-        case .large:
-            return "Large"
-        case .extraLarge:
-            return "Extra Large"
-        case .extraExtraLarge:
-            return "Extra Extra Large"
+        case .extraExtraSmall: "Extra Extra Small"
+        case .extraSmall: "Extra Small"
+        case .small: "Small"
+        case .medium: "Medium"
+        case .large: "Large"
+        case .extraLarge: "Extra Large"
+        case .extraExtraLarge: "Extra Extra Large"
+        }
+    }
+
+    var smaller: FComponentSize {
+        switch self {
+        case .extraExtraSmall: .extraExtraSmall
+        case .extraSmall: .extraExtraSmall
+        case .small: .extraSmall
+        case .medium: .small
+        case .large: .medium
+        case .extraLarge: .large
+        case .extraExtraLarge: .extraLarge
         }
     }
 }
 
-/// Horizontal sizing mode for FreakUI components.
-///
-/// Use `.fixed` together with a `width` parameter.
-public enum FHorizontalSizingMode {
+/// Controls how a FreakUI component occupies horizontal space.
+public enum FHorizontalSizingMode: Sendable, Equatable {
+    /// Uses only the width required by the component's contents.
     case hugContents
+
+    /// Expands to the maximum width proposed by the parent.
     case fillContainer
-    case fixed
+
+    /// Uses the supplied width in points.
+    case fixed(CGFloat)
 }
 
-extension FHorizontalSizingMode: CaseIterable {
-    nonisolated(unsafe) public static var allCases: [FHorizontalSizingMode] = [
-        .hugContents,
-        .fillContainer,
-        .fixed
-    ]
+/// Controls how a FreakUI component occupies vertical space.
+public enum FVerticalSizingMode: Sendable, Equatable {
+    /// Uses only the height required by the component's contents.
+    case hugContents
 
-    public var displayName: String {
+    /// Expands to the maximum height proposed by the parent.
+    case fillContainer
+
+    /// Uses the supplied height in points.
+    case fixed(CGFloat)
+}
+
+/// Aligns content inside a FreakUI component that has additional horizontal space.
+public enum FContentAlignment: CaseIterable, Sendable, Equatable {
+    case left
+    case center
+    case right
+}
+
+extension FContentAlignment {
+    var alignment: Alignment {
         switch self {
-        case .hugContents:
-            return "Hug"
-        case .fillContainer:
-            return "Fill"
-        case .fixed:
-            return "Fixed"
+        case .left: .leading
+        case .center: .center
+        case .right: .trailing
         }
     }
-}
 
-/// Vertical sizing mode for FreakUI components.
-///
-/// Use `.fixed` together with a `height` parameter. `.fillContainer` should be used only when the parent provides a bounded height.
-public enum FVerticalSizingMode {
-    case hugContents
-    case fillContainer
-    case fixed
-}
-
-extension FVerticalSizingMode: CaseIterable {
-    nonisolated(unsafe) public static var allCases: [FVerticalSizingMode] = [
-        .hugContents,
-        .fillContainer,
-        .fixed
-    ]
-
-    public var displayName: String {
+    var horizontalAlignment: HorizontalAlignment {
         switch self {
-        case .hugContents:
-            return "Hug"
-        case .fillContainer:
-            return "Fill"
-        case .fixed:
-            return "Fixed"
+        case .left: .leading
+        case .center: .center
+        case .right: .trailing
         }
     }
 }
 
 extension View {
-    /// Applies FreakUI horizontal and vertical sizing modes to a view.
     @ViewBuilder
     func fSizing(
-        horizontalSizingMode: FHorizontalSizingMode,
-        verticalSizingMode: FVerticalSizingMode,
-        width: CGFloat? = nil,
-        height: CGFloat? = nil,
+        horizontal: FHorizontalSizingMode,
+        vertical: FVerticalSizingMode,
         alignment: Alignment = .center
     ) -> some View {
-        switch (horizontalSizingMode, verticalSizingMode) {
+        switch (horizontal, vertical) {
         case (.hugContents, .hugContents):
             self
         case (.fillContainer, .hugContents):
-            self.frame(maxWidth: .infinity, alignment: alignment)
-        case (.fixed, .hugContents):
-            self.frame(width: width, alignment: alignment)
+            frame(maxWidth: .infinity, alignment: alignment)
+        case let (.fixed(width), .hugContents):
+            frame(width: fNonnegative(width), alignment: alignment)
         case (.hugContents, .fillContainer):
-            self.frame(maxHeight: .infinity, alignment: alignment)
+            frame(maxHeight: .infinity, alignment: alignment)
         case (.fillContainer, .fillContainer):
-            self.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
-        case (.fixed, .fillContainer):
-            self
-                .frame(width: width)
+            frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
+        case let (.fixed(width), .fillContainer):
+            frame(width: fNonnegative(width))
                 .frame(maxHeight: .infinity, alignment: alignment)
-        case (.hugContents, .fixed):
-            self.frame(height: height, alignment: alignment)
-        case (.fillContainer, .fixed):
-            self
-                .frame(height: height)
+        case let (.hugContents, .fixed(height)):
+            frame(height: fNonnegative(height), alignment: alignment)
+        case let (.fillContainer, .fixed(height)):
+            frame(height: fNonnegative(height))
                 .frame(maxWidth: .infinity, alignment: alignment)
-        case (.fixed, .fixed):
-            self.frame(width: width, height: height, alignment: alignment)
+        case let (.fixed(width), .fixed(height)):
+            frame(
+                width: fNonnegative(width),
+                height: fNonnegative(height),
+                alignment: alignment
+            )
         }
     }
+
+    @ViewBuilder
+    func fHorizontalSizing(
+        _ mode: FHorizontalSizingMode,
+        alignment: Alignment = .center
+    ) -> some View {
+        switch mode {
+        case .hugContents:
+            self
+        case .fillContainer:
+            frame(maxWidth: .infinity, alignment: alignment)
+        case let .fixed(width):
+            frame(width: fNonnegative(width), alignment: alignment)
+        }
+    }
+
+    @ViewBuilder
+    func fVerticalSizing(
+        _ mode: FVerticalSizingMode,
+        alignment: Alignment = .center
+    ) -> some View {
+        switch mode {
+        case .hugContents:
+            self
+        case .fillContainer:
+            frame(maxHeight: .infinity, alignment: alignment)
+        case let .fixed(height):
+            frame(height: fNonnegative(height), alignment: alignment)
+        }
+    }
+}
+
+private func fNonnegative(_ value: CGFloat) -> CGFloat {
+    assert(value >= 0, "FreakUI fixed dimensions must be nonnegative.")
+    return max(0, value)
 }
