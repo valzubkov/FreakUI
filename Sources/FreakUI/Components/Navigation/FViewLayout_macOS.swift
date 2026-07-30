@@ -62,7 +62,7 @@ public struct FViewLayout<Content: View>: View {
                         Spacer(minLength: 0)
                         FButton(
                             style: .ghost,
-                            size: .large,
+                            size: .medium,
                             horizontalSizingMode: .hugContents,
                             rightIcon: "xmark",
                             accessibilityLabel: "Close",
