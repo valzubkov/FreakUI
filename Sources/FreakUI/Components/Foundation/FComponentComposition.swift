@@ -21,7 +21,7 @@ struct FInteractiveContent<Content: View>: View {
             content
         case .action, .navigation:
             Button { interaction.perform() } label: {
-                content.fMinimumHitTarget()
+                content
             }
                 .buttonStyle(.plain)
         }

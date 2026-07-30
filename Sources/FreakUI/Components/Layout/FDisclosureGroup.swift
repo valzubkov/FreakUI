@@ -71,7 +71,6 @@ public struct FDisclosureGroup<Details: View>: View {
                     if chevronPlacement == .right { chevron }
                 }
                 .contentShape(Rectangle())
-                .fMinimumHitTarget()
             }
             .buttonStyle(.plain)
             .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")

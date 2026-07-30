@@ -40,7 +40,6 @@ public struct FToolbarAction: View {
         } label: {
             Text(title)
                 .foregroundStyle(foregroundColor)
-                .fMinimumHitTarget()
         }
         .buttonStyle(.plain)
     }

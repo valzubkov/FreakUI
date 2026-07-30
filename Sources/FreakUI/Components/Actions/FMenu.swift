@@ -98,7 +98,6 @@ public struct FMenu<MenuContent: View>: View {
                     customColor: customColor
                 )
             )
-            .fMinimumHitTarget()
         }
         .menuStyle(.button)
     }

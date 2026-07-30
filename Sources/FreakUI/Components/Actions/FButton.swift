@@ -336,7 +336,6 @@ public struct FButton: View {
                     customColor: customColor
                 )
             )
-            .fMinimumHitTarget()
         }
     }
 

@@ -83,7 +83,6 @@ public struct FCounter: View {
                 .frame(width: size.controlHeight, height: size.controlHeight)
                 .background(.secondaryBackground)
                 .clipShape(RoundedRectangle(cornerRadius: size.cornerRadius))
-                .fMinimumHitTarget()
         }
         .buttonStyle(.plain)
         .disabled(disabled)

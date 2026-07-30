@@ -76,7 +76,6 @@ public struct FTag: View {
                     Image(systemName: "xmark")
                         .font(size.iconFont)
                         .frame(minWidth: 24, minHeight: 24)
-                        .fMinimumHitTarget()
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Remove \(label)")
