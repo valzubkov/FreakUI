@@ -24,5 +24,5 @@ public enum FNavigationTitleDisplayMode: CaseIterable, Sendable {
 public enum FViewLayoutRole: CaseIterable, Sendable, Equatable {
     case parent
     case child
-    case modal
+    case sheet
 }

@@ -7,10 +7,10 @@ import SwiftUI
 
 #if os(iOS)
 
-/// The established FreakUI navigation layout for parent, child, and modal content.
+/// The established FreakUI navigation layout for parent, child, and sheet content.
 ///
 /// The role determines the navigation relationship and whether FreakUI creates
-/// a navigation stack for modal content. Add modal actions with ``fLeftToolbar``
+/// a navigation stack for sheet content. Add sheet actions with ``fLeftToolbar``
 /// and ``fRightToolbar`` when the interface requires them.
 public struct FViewLayout<Content: View>: View {
     private let role: FViewLayoutRole
@@ -21,7 +21,7 @@ public struct FViewLayout<Content: View>: View {
     private let backgroundColor: Color
     private let content: Content
 
-    /// Creates a parent, child, or modal layout.
+    /// Creates a parent, child, or sheet layout.
     public init(
         role: FViewLayoutRole,
         title: String,
@@ -59,7 +59,7 @@ public struct FViewLayout<Content: View>: View {
                     titleColor: titleColor,
                     style: navigationBarStyle
                 )
-        case .modal:
+        case .sheet:
             NavigationStack {
                 backgroundOwnedContent
                     .fModalNavigationBar(

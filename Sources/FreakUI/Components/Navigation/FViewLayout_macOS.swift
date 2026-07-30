@@ -7,12 +7,13 @@ import SwiftUI
 
 #if os(macOS)
 
-/// The established FreakUI navigation layout for parent, child, and modal content.
+/// The established FreakUI navigation layout for parent, child, and sheet content.
 ///
-/// The role determines the navigation relationship and whether FreakUI creates
-/// a navigation stack for modal content. Add modal actions with ``fLeftToolbar``
-/// and ``fRightToolbar`` when the interface requires them.
+/// Sheet layouts include the established FreakUI header and dismiss themselves
+/// through the provided close button.
 public struct FViewLayout<Content: View>: View {
+    @Environment(\.dismiss) private var dismiss
+
     private let role: FViewLayoutRole
     private let title: String
     private let displayMode: FNavigationTitleDisplayMode
@@ -21,12 +22,12 @@ public struct FViewLayout<Content: View>: View {
     private let backgroundColor: Color
     private let content: Content
 
-    /// Creates a parent, child, or modal layout.
+    /// Creates a parent, child, or sheet layout.
     public init(
         role: FViewLayoutRole,
         title: String,
         displayMode: FNavigationTitleDisplayMode,
-        titleColor: Color = .primaryFont,
+        titleColor: Color = .primaryAccent,
         navigationBarStyle: FNavigationBarStyle = .solid,
         backgroundColor: Color = .primaryBackground,
         @ViewBuilder content: () -> Content
@@ -47,23 +48,32 @@ public struct FViewLayout<Content: View>: View {
             backgroundOwnedContent
                 .navigationTitle(title)
                 .fNavigationBarStyle(navigationBarStyle, backgroundColor: backgroundColor)
-        case .modal:
-            NavigationStack {
-                ZStack {
-                    backgroundColor.ignoresSafeArea()
-                    VStack(alignment: .leading, spacing: .paddingStandard) {
+        case .sheet:
+            ZStack {
+                backgroundColor.ignoresSafeArea()
+                VStack(alignment: .leading, spacing: .paddingStandard) {
+                    HStack(alignment: .center, spacing: .paddingS) {
                         FTitle(
                             title,
                             style: .title,
                             size: .medium,
                             labelColor: titleColor
                         )
-                        content
+                        Spacer(minLength: 0)
+                        FButton(
+                            style: .ghost,
+                            size: .large,
+                            horizontalSizingMode: .hugContents,
+                            rightIcon: "xmark",
+                            accessibilityLabel: "Close",
+                            action: { dismiss() }
+                        )
                     }
-                    .padding(.horizontal, .paddingFixed72)
-                    .padding(.top, .paddingFixed32)
-                    .padding(.bottom, .paddingFixed48)
+                    content
                 }
+                .padding(.horizontal, .paddingFixed72)
+                .padding(.top, .paddingFixed32)
+                .padding(.bottom, .paddingFixed48)
             }
         }
     }
