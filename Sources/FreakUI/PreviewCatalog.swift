@@ -126,30 +126,33 @@ private struct FComponentCatalog: View {
                 FToggle(isOn: $enabled, label: "Enabled", description: "Native switch metrics")
                 FPicker(
                     selection: $selection,
-                    options: FPreviewChoice.allCases,
                     presentation: .segmented,
-                    labelPresentation: .visible(placement: .top)
+                    label: .visible("Choice", placement: .top)
                 ) {
-                    Text("Choice")
-                } optionContent: { Text($0.rawValue) }
+                    ForEach(FPreviewChoice.allCases, id: \.self) { choice in
+                        Text(choice.rawValue).tag(choice)
+                    }
+                }
                 FPicker(
                     selection: $selection,
-                    options: FPreviewChoice.allCases,
                     presentation: .menu,
-                    labelPresentation: .visible(placement: .left)
+                    label: .visible("Menu choice", placement: .left)
                 ) {
-                    Text("Menu choice")
-                } optionContent: { Text($0.rawValue) }
+                    ForEach(FPreviewChoice.allCases, id: \.self) { choice in
+                        Text(choice.rawValue).tag(choice)
+                    }
+                }
                 #if os(iOS)
                 FPicker(
                     selection: $selection,
-                    options: FPreviewChoice.allCases,
                     presentation: .wheel,
-                    labelPresentation: .accessibilityOnly("Wheel choice"),
+                    label: .accessibilityOnly("Wheel choice"),
                     verticalSizingMode: .fixed(120)
                 ) {
-                    Text("Wheel choice")
-                } optionContent: { Text($0.rawValue) }
+                    ForEach(FPreviewChoice.allCases, id: \.self) { choice in
+                        Text(choice.rawValue).tag(choice)
+                    }
+                }
                 #endif
                 FDisclosureGroup(label: "Details", icon: "info.circle") { Text("Expanded content") }
                 FInput(text: $input, label: .visible("Name"))

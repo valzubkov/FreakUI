@@ -12,73 +12,55 @@ public enum FPickerPresentation: CaseIterable, Sendable, Equatable {
     case wheel
 }
 
-/// Places a visible picker label to the left or above the control.
-public enum FPickerLabelPlacement: CaseIterable, Sendable, Equatable {
-    case left
-    case top
-}
-
-/// Supplies a visible picker label or an accessibility-only label.
-public enum FPickerLabelPresentation: Sendable {
-    case visible(placement: FPickerLabelPlacement = .left)
-    case accessibilityOnly(String)
-}
-
-/// A data-driven native picker with explicit presentation and controllable height.
+/// A native picker with FreakUI presentation, sizing, and controllable height.
 ///
 /// Use `verticalSizingMode: .fixed(...)` to control a wheel picker's visible
 /// height on iOS. The same strict sizing API remains available to every
 /// presentation; wheel requests fall back to menu presentation on macOS.
-public struct FPicker<Options, Label, OptionContent>: View
-where Options: RandomAccessCollection, Options.Element: Hashable, Label: View, OptionContent: View {
-    @Binding private var selection: Options.Element
+public struct FPicker<SelectionValue, OptionsContent>: View
+where SelectionValue: Hashable, OptionsContent: View {
+    @Binding private var selection: SelectionValue
 
-    private let options: Options
     private let presentation: FPickerPresentation
-    private let labelPresentation: FPickerLabelPresentation
+    private let label: FFormLabel
     private let size: FComponentSize
     private let horizontalSizingMode: FHorizontalSizingMode
     private let verticalSizingMode: FVerticalSizingMode
-    private let label: Label
-    private let optionContent: (Options.Element) -> OptionContent
+    private let optionsContent: OptionsContent
 
-    /// Creates a picker from hashable options and a bound selected option.
+    /// Creates a picker whose client-owned option views supply their native selection tags.
     public init(
-        selection: Binding<Options.Element>,
-        options: Options,
+        selection: Binding<SelectionValue>,
         presentation: FPickerPresentation = .menu,
-        labelPresentation: FPickerLabelPresentation = .visible(),
+        label: FFormLabel,
         size: FComponentSize = .medium,
         horizontalSizingMode: FHorizontalSizingMode = .fillContainer,
         verticalSizingMode: FVerticalSizingMode = .hugContents,
-        @ViewBuilder label: () -> Label,
-        @ViewBuilder optionContent: @escaping (Options.Element) -> OptionContent
+        @ViewBuilder options: () -> OptionsContent
     ) {
         self._selection = selection
-        self.options = options
         self.presentation = presentation
-        self.labelPresentation = labelPresentation
+        self.label = label
         self.size = size
         self.horizontalSizingMode = horizontalSizingMode
         self.verticalSizingMode = verticalSizingMode
-        self.label = label()
-        self.optionContent = optionContent
+        self.optionsContent = options()
     }
 
     public var body: some View {
         Group {
-            switch labelPresentation {
-            case let .visible(placement):
+            switch label {
+            case let .visible(label, placement):
                 if placement == .left {
                     HStack(spacing: size.horizontalPadding) {
-                        label.font(size.bodyFont)
+                        labelText(label)
                         if usesAvailableWidth { Spacer(minLength: 0) }
-                        picker(accessibilityLabel: nil)
+                        picker(accessibilityLabel: label)
                     }
                 } else {
                     VStack(alignment: .leading, spacing: size.compactGap) {
-                        label.font(size.bodyFont)
-                        picker(accessibilityLabel: nil)
+                        labelText(label)
+                        picker(accessibilityLabel: label)
                     }
                 }
             case let .accessibilityOnly(accessibilityLabel):
@@ -88,14 +70,19 @@ where Options: RandomAccessCollection, Options.Element: Hashable, Label: View, O
         .fSizing(horizontal: horizontalSizingMode, vertical: verticalSizingMode, alignment: .leading)
     }
 
+    private func labelText(_ label: String) -> some View {
+        Text(label)
+            .font(size.bodyFont)
+            .foregroundStyle(.primaryFont)
+            .accessibilityHidden(true)
+    }
+
     @ViewBuilder
-    private func picker(accessibilityLabel: String?) -> some View {
+    private func picker(accessibilityLabel: String) -> some View {
         let picker = Picker(selection: $selection) {
-            ForEach(Array(options), id: \.self) { option in
-                optionContent(option).tag(option)
-            }
+            optionsContent
         } label: {
-            Text(accessibilityLabel ?? "Selection")
+            Text(accessibilityLabel)
         }
         .font(size.bodyFont)
         .tint(.primaryAccent)
