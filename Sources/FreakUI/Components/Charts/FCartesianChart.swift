@@ -113,6 +113,47 @@ public extension View {
         )
     }
 
+    /// Styles a client-owned plot using exact client-supplied x-axis values
+    /// and system-generated y-axis values.
+    func fCartesianChart<XValue: Plottable>(
+        size: FComponentSize = .medium,
+        horizontalSizingMode: FHorizontalSizingMode = .fillContainer,
+        verticalSizingMode: FVerticalSizingMode = .fixed(280),
+        scrolling: FCartesianScrolling,
+        xAxisValues: [XValue],
+        xAxisAppearance: FCartesianAxisAppearance = .valuesAndGrid,
+        xAxisPlacement: FCartesianXAxisPlacement = .below,
+        xGridLineStyle: FCartesianGridLineStyle = .dashed,
+        yAxisAppearance: FCartesianAxisAppearance = .valuesAndGrid,
+        yAxisPlacement: FCartesianYAxisPlacement = .left,
+        yGridLineStyle: FCartesianGridLineStyle = .solid,
+        axisValueColor: Color? = nil,
+        tickColor: Color? = nil,
+        gridLineColor: Color? = nil,
+        appearance: FSurfaceAppearance = .filled
+    ) -> some View {
+        modifier(
+            FCartesianChartModifier<XValue, Double>(
+                size: size,
+                horizontalSizingMode: horizontalSizingMode,
+                verticalSizingMode: verticalSizingMode,
+                scrolling: scrolling,
+                xValues: xAxisValues,
+                xAxisAppearance: xAxisAppearance,
+                xAxisPlacement: xAxisPlacement,
+                xGridLineStyle: xGridLineStyle,
+                yValues: nil,
+                yAxisAppearance: yAxisAppearance,
+                yAxisPlacement: yAxisPlacement,
+                yGridLineStyle: yGridLineStyle,
+                axisValueColor: axisValueColor,
+                tickColor: tickColor,
+                gridLineColor: gridLineColor,
+                appearance: appearance
+            )
+        )
+    }
+
     /// Styles a client-owned plot using exact client-supplied values for both axes.
     func fCartesianChart<XValue: Plottable, YValue: Plottable>(
         size: FComponentSize = .medium,
