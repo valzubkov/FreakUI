@@ -41,7 +41,6 @@ public struct FToolbarAction: View {
             Text(title)
                 .foregroundStyle(foregroundColor)
         }
-        .buttonStyle(.plain)
     }
 
     private var foregroundColor: Color {
