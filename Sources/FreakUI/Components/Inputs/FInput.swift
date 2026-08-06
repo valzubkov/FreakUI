@@ -47,6 +47,9 @@ public enum FInputCapitalization: CaseIterable, Sendable {
 }
 
 /// A single-line string or numeric input with locale-aware formatter bindings.
+///
+/// iOS uses the configured FreakUI surface. macOS preserves the native text
+/// field geometry, border, and focus ring; `appearance` has no visual effect.
 public struct FInput: View {
     @Binding private var text: String
 
@@ -187,6 +190,7 @@ public struct FInput: View {
     }
 
     private func field(accessibilityLabel: String) -> some View {
+        #if os(iOS)
         TextField("", text: $text, prompt: prompt.map { Text($0) })
             .font(typography == .text ? size.bodyFont : size.numberFont)
             .foregroundStyle(.primaryFont)
@@ -197,6 +201,13 @@ public struct FInput: View {
             .autocorrectionDisabled(autocorrectionDisabled)
             .fSurface(appearance, cornerRadius: size.cornerRadius)
             .accessibilityLabel(accessibilityLabel)
+        #else
+        TextField("", text: $text, prompt: prompt.map { Text($0) })
+            .font(typography == .text ? size.bodyFont : size.numberFont)
+            .foregroundStyle(.primaryFont)
+            .autocorrectionDisabled(autocorrectionDisabled)
+            .accessibilityLabel(accessibilityLabel)
+        #endif
     }
 }
 
