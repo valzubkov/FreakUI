@@ -1,8 +1,18 @@
 # FreakUI
 
-FreakUI is a dependency-free, multi-platform SwiftUI design framework from The Freak Company. It provides opinionated components, theme tokens, data presentation, charts, navigation styling, and interaction patterns for iOS and macOS applications.
+FreakUI is a dependency-free, multi-platform SwiftUI framework from The Freak Company. It provides opinionated components, theme tokens, data presentation, charts, navigation styling, and interaction patterns for iOS and macOS applications.
 
-The package is currently preparing its `0.5.0-beta` open-source release. Its API is intentionally evolving before `1.0.0`.
+`0.5.0-beta` is the first fully open-source, MIT-licensed public beta. It is intentionally breaking from `0.5.0-alpha`, and the API may continue to evolve before `1.0.0`.
+
+## Included
+
+- Theme, semantic color, spacing, radius, typography, formatting, accessibility, and haptic foundations
+- Actions, menus, inputs, pickers, selectors, toggles, counters, and sliders
+- Content, data-display, table, list, dashboard, and transaction components
+- Progress, proportion, pie, donut, and Cartesian chart presentation
+- Callouts, empty states, alerts, toasts, sections, containers, and multi-platform navigation helpers
+
+FreakUI owns domain-neutral interface contracts. Application models, business rules, data access, subscriptions, and product-specific composition remain in the client application.
 
 ## Requirements
 
@@ -19,7 +29,7 @@ In Xcode, open **File → Add Package Dependencies** and enter:
 https://github.com/valzubkov/FreakUI.git
 ```
 
-For the beta release, select the exact `0.5.0-beta` version when it becomes available.
+Select the exact `0.5.0-beta` version for the public beta.
 
 From another Swift package:
 
@@ -106,7 +116,7 @@ FreakUI uses one seven-step `FComponentSize` scale for component hierarchy and s
 
 - [Complete documentation](https://freakui.com/docs) — guides, component examples, and richer usage patterns
 - Xcode Quick Help — concise API purpose, options, and parameter guidance at the call site
-- [GitHub Releases](https://github.com/valzubkov/FreakUI/releases) — release notes corresponding to the website changelog
+- [GitHub Releases](https://github.com/valzubkov/FreakUI/releases) — compatibility notes, breaking changes, and migration guidance corresponding to the website changelog
 
 The website is the canonical human-readable changelog. This repository intentionally does not duplicate it in a `CHANGELOG.md`.
 
