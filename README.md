@@ -14,6 +14,10 @@ FreakUI is a dependency-free, multi-platform SwiftUI framework from The Freak Co
 
 FreakUI owns domain-neutral interface contracts. Application models, business rules, data access, subscriptions, and product-specific composition remain in the client application.
 
+## Documentation
+
+This README is a quick start. The [complete documentation](https://freakui.com/docs) includes setup guides, component examples, and fuller usage patterns. Xcode Quick Help provides concise API guidance at the call site, while [GitHub Releases](https://github.com/valzubkov/FreakUI/releases) covers compatibility, breaking changes, and migration guidance.
+
 ## Requirements
 
 - Swift 6.2+
@@ -23,15 +27,22 @@ FreakUI owns domain-neutral interface contracts. Application models, business ru
 
 ## Installation
 
-In Xcode, open **File → Add Package Dependencies** and enter:
+### Add to an app with Swift Package Manager
 
-```text
-https://github.com/valzubkov/FreakUI.git
-```
+Use Xcode's Swift Package Manager integration:
 
-Select the exact `0.5.0-beta` version for the public beta.
+1. Open **File → Add Package Dependencies**.
+2. Enter the FreakUI repository URL:
 
-From another Swift package:
+   ```text
+   https://github.com/valzubkov/FreakUI.git
+   ```
+
+3. Select the exact `0.5.0-beta` version for the public beta.
+
+### Add to another Swift package
+
+If the project using FreakUI is itself a Swift package, edit its `Package.swift`. First, add FreakUI to the package-level `dependencies` array:
 
 ```swift
 dependencies: [
@@ -42,12 +53,14 @@ dependencies: [
 ]
 ```
 
-Then add `FreakUI` to the target that uses it:
+Then add the FreakUI product to each target that imports it:
 
 ```swift
 .target(
     name: "YourApp",
-    dependencies: ["FreakUI"]
+    dependencies: [
+        .product(name: "FreakUI", package: "FreakUI")
+    ]
 )
 ```
 
@@ -83,6 +96,8 @@ struct YourApp: App {
 
 Theme colors accept opaque `#RGB` and `#RRGGBB` strings. Invalid values fall back individually and produce a debug diagnostic.
 
+A complete theme can also provide separate text and number typography plus Light and Dark Mode values for semantic colors, backgrounds, and foregrounds. See the [complete documentation](https://freakui.com/docs) for the full theme reference and configuration examples.
+
 ## First use
 
 ```swift
@@ -112,14 +127,6 @@ struct ContentView: View {
 
 FreakUI uses one seven-step `FComponentSize` scale for component hierarchy and strict `FHorizontalSizingMode` / `FVerticalSizingMode` values for layout. Surface-owning components share `FSurfaceAppearance`, while action and navigation behavior share `FInteraction`.
 
-## Documentation
-
-- [Complete documentation](https://freakui.com/docs) — guides, component examples, and richer usage patterns
-- Xcode Quick Help — concise API purpose, options, and parameter guidance at the call site
-- [GitHub Releases](https://github.com/valzubkov/FreakUI/releases) — compatibility notes, breaking changes, and migration guidance corresponding to the website changelog
-
-The website is the canonical human-readable changelog. This repository intentionally does not duplicate it in a `CHANGELOG.md`.
-
 ## License and brand
 
-Source code is available under the [MIT License](LICENSE). The FreakUI and The Freak Company names and logos are covered separately by [BRAND.md](BRAND.md).
+Source code is available under the [MIT License](LICENSE). The FreakUI and The Freak Company names and logos are covered separately by the [brand notice](BRAND.md).
