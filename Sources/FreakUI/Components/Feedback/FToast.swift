@@ -14,7 +14,7 @@ public enum FToastStyle: CaseIterable, Sendable {
     case error
 }
 
-/// Selects the style default, a custom SF Symbol name, or no toast icon.
+/// Selects the style's default icon, a custom SF Symbol name, or no toast icon.
 public enum FToastIcon: Sendable {
     case styleDefault
     case custom(String)

@@ -6,7 +6,7 @@
 import Charts
 import SwiftUI
 
-/// Defines how much categorical, numeric, or temporal x-domain is visible while scrolling.
+/// Defines how much of a categorical, numeric, or temporal x-domain is visible while scrolling.
 public enum FCartesianVisibleDomain: Sendable {
     case categories(Int)
     case numeric(Double)

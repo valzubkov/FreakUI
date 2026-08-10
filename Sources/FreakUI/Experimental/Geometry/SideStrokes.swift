@@ -15,7 +15,7 @@ enum StrokeSide: Sendable {
     case all
 }
 
-/// For not-rounded corners
+/// For corners without rounding.
 ///
 ///  > Important:
 /// Internal experimental geometry retained for a future path-based redesign.
@@ -63,7 +63,7 @@ struct SideStrokeShape: Shape {
     }
 }
 
-/// For rounded corners
+/// For rounded corners.
 ///
 ///  > Important:
 /// Internal experimental geometry retained for a future path-based redesign.

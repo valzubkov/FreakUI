@@ -50,7 +50,7 @@ public extension View {
         modifier(FOnFirstAppear(action: action))
     }
 
-    /// Applies independent FreakUI-compatible edge paddings.
+    /// Applies independent FreakUI-compatible edge padding.
     func paddings(
         left: CGFloat,
         right: CGFloat,

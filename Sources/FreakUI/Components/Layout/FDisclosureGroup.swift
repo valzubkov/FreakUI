@@ -17,7 +17,7 @@ public enum FDisclosureChevronPlacement: CaseIterable, Sendable, Equatable {
     case right
 }
 
-/// A custom disclosure surface with predictable paddings and chevron placement.
+/// A custom disclosure surface with predictable padding and chevron placement.
 public struct FDisclosureGroup<Details: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 

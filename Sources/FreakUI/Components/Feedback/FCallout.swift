@@ -13,7 +13,7 @@ public enum FCalloutType: CaseIterable, Sendable {
     case success
 }
 
-/// Selects the type default, a custom SF Symbol name, or no icon.
+/// Selects the type's default icon, a custom SF Symbol name, or no icon.
 public enum FCalloutIcon: Sendable {
     case automatic
     case custom(String)

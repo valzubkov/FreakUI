@@ -101,7 +101,7 @@ struct NavigationBarModifier: ViewModifier {
 /// visible frame. Each iOS 26 display mode installs only its matching toolbar
 /// placement to avoid the system rendering inline and large custom titles at
 /// the same time. Automatic titles remain native because their mode is inherited.
-/// Native title mutation remains only before iOS 26 where SwiftUI has no
+/// Native title mutation remains only before iOS 26, where SwiftUI has no
 /// equivalent large-title toolbar placement.
 private struct FNavigationTitleModifier: ViewModifier {
     let title: String
@@ -277,13 +277,13 @@ struct NavigationBarSheetView: ViewModifier {
     }
 }
 
-/// Place content in the right toolbar of the navigation bar
+/// Places content in the right toolbar of the navigation bar.
 ///
 /// The toolbar does not add a surface to its content. Use `.glass` or
 /// `.glassProminent` on ``FButton`` or ``FMenu`` when a glass surface is needed.
 ///
 /// > Note:
-/// Having `NavigationView` or `NavigationStack` is required
+/// A `NavigationView` or `NavigationStack` is required.
 ///
 /// ```swift
 /// NavigationStack {
@@ -292,7 +292,7 @@ struct NavigationBarSheetView: ViewModifier {
 ///       // content
 ///     }
 /// }
-///```
+/// ```
 struct RightToolbar<ToolbarView: View>: ViewModifier {
     private let toolbarContent: () -> ToolbarView
     
@@ -319,13 +319,13 @@ struct RightToolbar<ToolbarView: View>: ViewModifier {
     }
 }
 
-/// Place content in the left toolbar of the navigation bar
+/// Places content in the left toolbar of the navigation bar.
 ///
 /// The toolbar does not add a surface to its content. Use `.glass` or
 /// `.glassProminent` on ``FButton`` or ``FMenu`` when a glass surface is needed.
 ///
 /// > Note:
-/// Having `NavigationView` or `NavigationStack` is required
+/// A `NavigationView` or `NavigationStack` is required.
 ///
 /// ```swift
 /// NavigationStack {
@@ -334,7 +334,7 @@ struct RightToolbar<ToolbarView: View>: ViewModifier {
 ///       // content
 ///     }
 /// }
-///```
+/// ```
 struct LeftToolbar<ToolbarView: View>: ViewModifier {
     private let toolbarContent: () -> ToolbarView
     

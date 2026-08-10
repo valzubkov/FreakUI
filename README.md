@@ -47,6 +47,7 @@ A minimal theme defines spacing, radius, and the Light and Dark Mode accent colo
 
 ```swift
 import FreakUI
+import SwiftUI
 
 struct AppTheme: FTheme {
     let spacingScale: FSpacingScale = .medium

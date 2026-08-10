@@ -118,7 +118,7 @@ public final class FThemeManager {
         currentTheme?.radiusScale ?? .medium
     }
 
-    /// Active typography, or the system FreakUI typography before configuration.
+    /// Active typography, or FreakUI's system typography before configuration.
     public var typography: FTypography {
         currentTheme?.typography ?? .system
     }

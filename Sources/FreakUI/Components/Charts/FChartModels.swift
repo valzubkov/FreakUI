@@ -9,7 +9,7 @@ import SwiftUI
 public struct FChartValue: Identifiable, Sendable {
     /// Stable identity for collection rendering.
     public let id: UUID
-    /// Category text shown by a legend and accessibility.
+    /// Category text shown in a legend and used for accessibility.
     public let label: String
     /// Numeric magnitude represented by the chart.
     public let value: Double

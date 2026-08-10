@@ -12,7 +12,7 @@ enum DiagonalPosition: Sendable {
     case left
 }
 
-/// Rectangle, positioned in the diagonal
+/// A rectangle positioned diagonally.
 ///
 ///  > Important:
 /// Internal experimental geometry retained for a future path-based redesign.
@@ -51,7 +51,7 @@ struct DiagonalRectangle: Shape {
     }
 }
 
-/// Line, positioned in the diagonal
+/// A line positioned diagonally.
 ///
 ///  > Important:
 /// Internal experimental geometry retained for a future path-based redesign.
